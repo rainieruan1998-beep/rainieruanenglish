@@ -1,0 +1,372 @@
+import React, { useEffect, useMemo, useRef, useState } from "react";
+import { Sun, Moon, Play, Pause, RotateCcw, Sparkles, Plus, X } from "lucide-react";
+
+/* ---------------- Dữ liệu ---------------- */
+const QUOTES = [
+  ["Small steps every day grow into a mighty tree of fluency.", "Mỗi ngày một bước nhỏ sẽ lớn thành cây tiếng Anh vững chãi."],
+  ["Every new word is a little star in your English sky.", "Mỗi từ mới là một ngôi sao nhỏ trên bầu trời tiếng Anh của bạn."],
+  ["Mistakes are proof that you are trying.", "Sai lầm là bằng chứng bạn đang cố gắng."],
+  ["Progress, not perfection.", "Tiến bộ quan trọng hơn hoàn hảo."],
+  ["You don't have to be fast, just don't stop.", "Không cần nhanh, chỉ cần đừng dừng lại."],
+  ["Today's effort is tomorrow's confidence.", "Nỗ lực hôm nay là sự tự tin ngày mai."],
+  ["Every expert was once a beginner.", "Chuyên gia nào cũng từng là người mới bắt đầu."],
+  ["Your future self will thank you.", "Bạn của tương lai sẽ cảm ơn bạn hôm nay."],
+  ["Consistency is your superpower.", "Sự đều đặn là siêu năng lực của bạn."],
+  ["Believe in yourself and keep going.", "Tin vào bản thân và tiếp tục bước đi."],
+  ["Water your dreams every day.", "Hãy tưới nước cho ước mơ mỗi ngày."],
+  ["One day or day one. You decide.", "Một ngày nào đó, hay ngày đầu tiên. Bạn chọn."],
+];
+
+const STAGES = [
+  { at: 0, name: "Hạt giống", icon: "🌰" },
+  { at: 0.12, name: "Nảy mầm", icon: "🌱" },
+  { at: 0.3, name: "Cây non", icon: "🌿" },
+  { at: 0.62, name: "Trưởng thành", icon: "🌳" },
+  { at: 0.86, name: "Cây Điều Ước", icon: "🏮" },
+];
+const stageOf = (g) => STAGES.reduce((s, x, i) => (g >= x.at ? i : s), 0);
+
+const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+const ramp = (g, a, b) => clamp((g - a) / (b - a));
+const ease = (t) => 1 - Math.pow(1 - t, 3);
+
+/* Đám mây lá răng cưa: đi quanh ellipse, mỗi đoạn là một vòm cong + răng nhỏ */
+function leafBlob(cx, cy, rx, ry, n = 14, seed = 1) {
+  let d = "";
+  const pts = [];
+  for (let i = 0; i <= n; i++) {
+    const a = (i / n) * Math.PI * 2;
+    const j = 1 + 0.06 * Math.sin(seed * 3.1 + i * 2.3);
+    pts.push([cx + Math.cos(a) * rx * j, cy + Math.sin(a) * ry * j]);
+  }
+  d = `M${pts[0][0].toFixed(1)} ${pts[0][1].toFixed(1)}`;
+  for (let i = 1; i < pts.length; i++) {
+    const [x0, y0] = pts[i - 1], [x1, y1] = pts[i];
+    const mx = (x0 + x1) / 2, my = (y0 + y1) / 2;
+    const nx = mx - cx, ny = my - cy, L = Math.hypot(nx, ny) || 1;
+    const bulge = Math.min(rx, ry) * 0.32;
+    const qx = mx + (nx / L) * bulge, qy = my + (ny / L) * bulge;
+    // răng cưa nhỏ ở giữa vòm
+    const tx = mx + (nx / L) * bulge * 0.62, ty = my + (ny / L) * bulge * 0.62;
+    d += ` Q${((x0 + qx) / 2 + (nx / L) * 3).toFixed(1)} ${((y0 + qy) / 2 + (ny / L) * 3).toFixed(1)} ${tx.toFixed(1)} ${ty.toFixed(1)}`;
+    d += ` Q${((x1 + qx) / 2 + (nx / L) * 3).toFixed(1)} ${((y1 + qy) / 2 + (ny / L) * 3).toFixed(1)} ${x1.toFixed(1)} ${y1.toFixed(1)}`;
+  }
+  return d + "Z";
+}
+
+const CANOPY = {
+  dark: [[400, 248, 215, 112], [228, 272, 96, 68], [572, 272, 96, 68], [400, 300, 165, 60], [312, 220, 120, 80], [488, 220, 120, 80]],
+  mid: [[300, 205, 112, 74], [500, 205, 112, 74], [400, 178, 124, 78], [238, 250, 80, 54], [562, 250, 80, 54], [400, 262, 120, 52]],
+  light: [[400, 120, 96, 54], [318, 146, 80, 48], [482, 146, 80, 48], [258, 188, 58, 38], [542, 188, 58, 38]],
+};
+
+/* Điểm dọc theo đường cong Bezier bậc 2 */
+const qpt = (p0, p1, p2, t) => [
+  (1 - t) * (1 - t) * p0[0] + 2 * (1 - t) * t * p1[0] + t * t * p2[0],
+  (1 - t) * (1 - t) * p0[1] + 2 * (1 - t) * t * p1[1] + t * t * p2[1],
+];
+const STRINGS = [
+  [[262, 168], [400, 218], [538, 166]],
+  [[226, 232], [400, 296], [574, 228]],
+  [[214, 296], [400, 352], [586, 292]],
+];
+const BASE_TAGS = [[262, 210], [338, 196], [452, 190], [528, 212], [296, 262], [404, 244], [506, 266], [236, 304], [356, 300], [572, 300]];
+const EXTRA_TAGS = [[300, 160], [500, 158], [380, 150], [430, 300], [270, 250], [470, 238], [330, 318], [560, 244], [220, 262], [590, 268], [420, 210], [350, 250], [460, 318], [250, 330], [540, 330], [400, 130], [320, 230], [480, 290], [210, 230], [610, 230]];
+const RIBBONS = [[236, 318, 0], [572, 316, 1], [300, 330, 2], [508, 332, 3], [272, 178, 4], [530, 176, 5], [400, 152, 6]];
+const LANTERNS = [[248, 286], [556, 284], [342, 226], [462, 222], [404, 318]];
+
+/* ---------------- Bầu trời ---------------- */
+function useStars(n) {
+  return useMemo(
+    () => Array.from({ length: n }, () => ({ x: Math.random() * 100, y: Math.random() * 78, r: Math.random() * 1.4 + 0.3, d: Math.random() * 4, s: 2 + Math.random() * 3 })),
+    [n]
+  );
+}
+
+function NightSky() {
+  const stars = useStars(130);
+  const [shoots, setShoots] = useState([]);
+  useEffect(() => {
+    let alive = true, tm;
+    const spawn = () => {
+      if (!alive) return;
+      const id = Math.random().toString(36).slice(2);
+      setShoots((s) => [...s.slice(-3), { id, x: 5 + Math.random() * 60, y: 3 + Math.random() * 30, len: 100 + Math.random() * 90 }]);
+      tm = setTimeout(spawn, 2500 + Math.random() * 3500);
+    };
+    tm = setTimeout(spawn, 1200);
+    return () => { alive = false; clearTimeout(tm); };
+  }, []);
+  return (
+    <div className="absolute inset-0 overflow-hidden" style={{ background: "radial-gradient(ellipse at 50% 110%, #1e293b 0%, #0b1020 55%, #04060b 100%)" }}>
+      <div className="absolute milky" />
+      {stars.map((s, i) => (
+        <span key={i} className="absolute rounded-full bg-white twinkle"
+          style={{ left: s.x + "%", top: s.y + "%", width: s.r * 2, height: s.r * 2, animationDelay: s.d + "s", animationDuration: s.s + "s" }} />
+      ))}
+      {shoots.map((s) => (
+        <span key={s.id} className="absolute shoot" style={{ left: s.x + "%", top: s.y + "%", width: s.len }}
+          onAnimationEnd={() => setShoots((a) => a.filter((x) => x.id !== s.id))} />
+      ))}
+    </div>
+  );
+}
+
+function Cloud({ className, style }) {
+  return (
+    <svg viewBox="0 0 200 80" className={className} style={style} aria-hidden="true">
+      <path d="M30 62 C8 62 6 38 28 36 C30 18 58 12 70 28 C80 8 118 8 126 32 C146 22 172 32 168 50 C190 52 190 66 170 66 Z" fill="#fff" opacity=".95" />
+      <path d="M40 60 C60 66 140 66 166 60" stroke="#dbeafe" strokeWidth="3" fill="none" />
+    </svg>
+  );
+}
+function DaySky() {
+  return (
+    <div className="absolute inset-0 overflow-hidden" style={{ background: "linear-gradient(180deg,#1d6ed8 0%,#56a8f7 45%,#a6d8ff 78%,#e6f5ff 100%)" }}>
+      <div className="absolute rounded-full" style={{ right: "10%", top: "8%", width: 140, height: 140, background: "radial-gradient(circle,#fffbe6 0 30%,rgba(255,240,180,.5) 45%,rgba(255,240,180,0) 70%)" }} />
+      <Cloud className="absolute cloud" style={{ top: "8%", width: 220, animationDuration: "95s", animationDelay: "-20s" }} />
+      <Cloud className="absolute cloud" style={{ top: "22%", width: 160, animationDuration: "120s", animationDelay: "-70s" }} />
+      <Cloud className="absolute cloud" style={{ top: "14%", width: 260, animationDuration: "140s", animationDelay: "-110s" }} />
+      <Cloud className="absolute cloud" style={{ top: "32%", width: 130, animationDuration: "85s", animationDelay: "-40s" }} />
+    </div>
+  );
+}
+
+/* ---------------- Cây ---------------- */
+function Tree({ g, night, wishes, narrow }) {
+  const st = stageOf(g);
+  const sapling = ease(ramp(g, 0.3, 0.62));       // thân + cành lớn dần
+  const mature = ramp(g, 0.55, 0.7);              // bồn đá, biển gỗ
+  const dec = ramp(g, 0.86, 1);                   // đồ trang trí
+  const scale = 0.32 + 0.68 * sapling;
+  const layer = (a, b) => ease(ramp(g, a, b));
+  const lDark = layer(0.34, 0.5), lMid = layer(0.42, 0.58), lLight = layer(0.5, 0.64);
+  const tags = [...BASE_TAGS.map((p) => ({ p, w: null })), ...wishes.slice(0, EXTRA_TAGS.length).map((w, i) => ({ p: EXTRA_TAGS[i], w }))];
+  const glowOp = night ? 0.95 : 0.55;
+
+  return (
+    <svg viewBox={narrow ? "130 -50 540 620" : "0 -70 800 670"} className={narrow ? "absolute left-0 right-0 w-full" : "absolute inset-0 w-full h-full"} style={narrow ? { top: 120, height: "calc(100% - 300px)" } : undefined} preserveAspectRatio="xMidYMax meet" role="img" aria-label={`Cây điều ước – giai đoạn ${STAGES[st].name}`}>
+      <defs>
+        <linearGradient id="mound" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#7bc752" /><stop offset="1" stopColor="#2e6f3e" /></linearGradient>
+        <linearGradient id="bark" x1="0" x2="1"><stop offset="0" stopColor="#5a3418" /><stop offset=".45" stopColor="#9a6233" /><stop offset=".7" stopColor="#8a5528" /><stop offset="1" stopColor="#4a2a12" /></linearGradient>
+        <radialGradient id="glow"><stop offset="0" stopColor="#ffe9a8" stopOpacity=".95" /><stop offset=".4" stopColor="#ffd36e" stopOpacity=".45" /><stop offset="1" stopColor="#ffd36e" stopOpacity="0" /></radialGradient>
+        <radialGradient id="seedglow"><stop offset="0" stopColor="#fff7cc" /><stop offset="1" stopColor="#fff7cc" stopOpacity="0" /></radialGradient>
+        <linearGradient id="stone" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#cbd5e1" /><stop offset="1" stopColor="#64748b" /></linearGradient>
+      </defs>
+
+      {/* mô đất cỏ */}
+      <path d="M110 560 C150 512 250 496 400 494 C550 496 650 512 690 560 Z" fill="url(#mound)" stroke="#1b4325" strokeWidth="2" />
+      {[[160, 540], [215, 520], [610, 528], [650, 545], [470, 506], [330, 506]].map(([x, y], i) => (
+        <path key={i} d={`M${x} ${y} l-5 -12 M${x + 4} ${y} l1 -15 M${x + 8} ${y} l6 -11`} stroke="#1b4325" strokeWidth="1.6" strokeLinecap="round" fill="none" />
+      ))}
+
+      {/* bồn đá & biển gỗ */}
+      <g style={{ opacity: mature, transition: "opacity .4s" }}>
+        <g transform="translate(296 512)">
+          <ellipse cx="0" cy="6" rx="30" ry="9" fill="#334155" opacity=".35" />
+          <path d="M-28 -6 Q-26 12 0 14 Q26 12 28 -6 Z" fill="url(#stone)" stroke="#1e293b" strokeWidth="1.5" />
+          <ellipse cx="0" cy="-6" rx="28" ry="7" fill="#94a3b8" stroke="#1e293b" strokeWidth="1.5" />
+          <ellipse cx="0" cy="-5" rx="21" ry="4.5" fill={night ? "#38bdf8" : "#7dd3fc"} opacity=".85" />
+          <ellipse cx="-7" cy="-6" rx="5" ry="1.2" fill="#fff" opacity=".8" />
+        </g>
+        <g transform="translate(232 506)">
+          <rect x="-3" y="-40" width="6" height="42" rx="2" fill="#7c4a22" stroke="#3b2210" strokeWidth="1.2" />
+          <path d="M-34 -58 L26 -58 L36 -48 L26 -38 L-34 -38 Z" fill="#b07a45" stroke="#3b2210" strokeWidth="1.5" />
+          <path d="M-30 -52 L22 -52 M-30 -44 L18 -44" stroke="#8a5a2e" strokeWidth=".8" />
+          <text x="-2" y="-44" textAnchor="middle" fontSize="10" fontWeight="700" fill="#3b2210" fontFamily="system-ui">Wish Tree</text>
+        </g>
+      </g>
+
+      {/* hạt giống */}
+      {st === 0 && (
+        <g>
+          <circle cx="400" cy="500" r={26} fill="url(#seedglow)" className="pulse" />
+          <ellipse cx="400" cy="500" rx={8 + g * 20} ry={5.5 + g * 12} fill="#a16207" stroke="#3b2210" strokeWidth="1.4" />
+          <path d="M395 497 q5 -3 10 0" stroke="#fde68a" strokeWidth="1.4" fill="none" />
+        </g>
+      )}
+      {/* nảy mầm */}
+      {st === 1 && (() => { const s = ramp(g, 0.12, 0.3), h = 12 + 50 * s; return (
+        <g className="sway-sm" style={{ transformOrigin: "400px 500px" }}>
+          <circle cx="400" cy="498" r="18" fill="url(#seedglow)" opacity=".5" />
+          <path d={`M400 500 Q396 ${500 - h * 0.6} 402 ${500 - h}`} stroke="#3f8f3a" strokeWidth={3 + 3 * s} fill="none" strokeLinecap="round" />
+          <path d={`M402 ${500 - h} q-22 -16 -30 -2 q14 12 30 2Z`} fill="#7bc752" stroke="#1b4325" strokeWidth="1.2" transform={`scale(${0.6 + 0.6 * s})`} style={{ transformOrigin: `402px ${500 - h}px` }} />
+          <path d={`M402 ${500 - h} q22 -16 30 -2 q-14 12 -30 2Z`} fill="#4a9c46" stroke="#1b4325" strokeWidth="1.2" transform={`scale(${0.6 + 0.6 * s})`} style={{ transformOrigin: `402px ${500 - h}px` }} />
+        </g>); })()}
+
+      {/* thân, cành, tán */}
+      {st >= 2 && (
+        <g transform={`translate(400 500) scale(${scale}) translate(-400 -500)`}>
+          <g className="sway" style={{ transformOrigin: "400px 500px" }}>
+            {/* rễ */}
+            <path d="M352 500 C330 498 312 504 296 512 M366 502 C352 510 340 516 330 522 M448 500 C470 498 488 504 506 512 M434 502 C448 510 460 516 470 522" stroke="#4a2a12" strokeWidth="7" strokeLinecap="round" fill="none" />
+            {/* thân xoắn */}
+            <path d="M346 502 C366 470 372 440 366 410 C360 382 380 362 384 336 L416 336 C420 360 440 380 432 410 C426 440 432 470 454 502 Z" fill="url(#bark)" stroke="#3b2210" strokeWidth="2" />
+            {[["M372 492 C382 460 376 430 380 400 C384 380 392 366 394 346"], ["M398 496 C402 466 396 436 402 410 C406 390 400 370 404 348"], ["M424 492 C418 462 426 432 420 404 C416 384 414 364 410 346"], ["M386 470 C392 455 388 440 392 428"], ["M414 468 C410 452 416 438 412 424"]].map(([d], i) => (
+              <path key={i} d={d} stroke="#4a2a12" strokeWidth={i < 3 ? 1.8 : 1.2} fill="none" opacity=".75" strokeLinecap="round" />
+            ))}
+            <ellipse cx="410" cy="430" rx="7" ry="10" fill="#5a3418" stroke="#3b2210" strokeWidth="1.5" />
+            <ellipse cx="410" cy="431" rx="4" ry="6.5" fill="#2b1608" />
+
+            {/* lớp lá nền */}
+            <g style={{ opacity: lDark, transform: `scale(${0.7 + 0.3 * lDark})`, transformOrigin: "400px 300px" }}><g className="sway-leaf" style={{ transformOrigin: "400px 500px" }}>
+              {CANOPY.dark.map(([cx, cy, rx, ry], i) => <path key={i} d={leafBlob(cx, cy, rx, ry, 16, i)} fill="#2e6f3e" stroke="#1b4325" strokeWidth="2" strokeLinejoin="round" />)}
+            </g></g>
+            <g style={{ opacity: lMid, transform: `scale(${0.7 + 0.3 * lMid})`, transformOrigin: "400px 260px" }}><g className="sway-leaf2" style={{ transformOrigin: "400px 500px" }}>
+              {CANOPY.mid.map(([cx, cy, rx, ry], i) => <path key={i} d={leafBlob(cx, cy, rx, ry, 14, i + 7)} fill="#4a9c46" stroke="#1b4325" strokeWidth="2" strokeLinejoin="round" />)}
+              {CANOPY.mid.map(([cx, cy, rx, ry], i) => <path key={"t" + i} d={`M${cx - rx * 0.4} ${cy - ry * 0.1} q6 -8 12 0 M${cx + rx * 0.15} ${cy + ry * 0.2} q6 -8 12 0`} stroke="#2e6f3e" strokeWidth="1.6" fill="none" strokeLinecap="round" />)}
+            </g></g>
+            {/* cành chính (vẽ trên lớp nền, dưới lớp giữa) */}
+            {[["M392 344 C350 320 300 304 230 284", 15], ["M408 344 C450 320 500 302 572 282", 15], ["M394 340 C376 300 344 262 300 214", 12], ["M406 340 C424 300 456 262 500 214", 12], ["M400 340 C400 300 402 250 400 188", 11]].map(([d, w], i) => (
+              <g key={i} style={{ opacity: ramp(g, 0.32 + i * 0.03, 0.5 + i * 0.03) }}>
+                <path d={d} stroke="#3b2210" strokeWidth={w + 3} strokeLinecap="round" fill="none" />
+                <path d={d} stroke="url(#bark)" strokeWidth={w} strokeLinecap="round" fill="none" />
+              </g>
+            ))}
+            <g style={{ opacity: lLight, transform: `scale(${0.7 + 0.3 * lLight})`, transformOrigin: "400px 160px" }}><g className="sway-leaf3" style={{ transformOrigin: "400px 500px" }}>
+              {CANOPY.light.map(([cx, cy, rx, ry], i) => <path key={i} d={leafBlob(cx, cy, rx, ry, 12, i + 13)} fill="#7bc752" stroke="#1b4325" strokeWidth="2" strokeLinejoin="round" />)}
+              {CANOPY.light.map(([cx, cy, rx, ry], i) => <path key={"h" + i} d={`M${cx - rx * 0.35} ${cy - ry * 0.25} q8 -10 16 0`} stroke="#c5ec8f" strokeWidth="2" fill="none" strokeLinecap="round" />)}
+            </g></g>
+
+            {/* trang trí */}
+            {dec > 0 && (
+              <g>
+                {/* dây đèn */}
+                {STRINGS.map((s, si) => (
+                  <g key={si} style={{ opacity: ramp(dec, si * 0.12, 0.3 + si * 0.12) }}>
+                    <path d={`M${s[0][0]} ${s[0][1]} Q${s[1][0]} ${s[1][1]} ${s[2][0]} ${s[2][1]}`} stroke="#b45309" strokeWidth="1.6" fill="none" />
+                    {Array.from({ length: 11 }, (_, k) => { const [x, y] = qpt(s[0], s[1], s[2], 0.05 + k * 0.09); return (
+                      <g key={k}>
+                        <circle cx={x} cy={y + 3} r="10" fill="url(#glow)" opacity={glowOp} className="twinkle" style={{ animationDelay: (k * 0.37 + si) % 3 + "s", animationDuration: "2.6s" }} />
+                        <circle cx={x} cy={y + 3} r="2.8" fill="#fde68a" stroke="#b45309" strokeWidth=".6" />
+                      </g>); })}
+                  </g>
+                ))}
+                {/* dải lụa đỏ */}
+                {RIBBONS.map(([x, y, p], i) => (
+                  <g key={i} style={{ opacity: ramp(dec, 0.2 + i * 0.05, 0.45 + i * 0.05) }}>
+                    <circle cx={x} cy={y} r="3.2" fill="#991b1b" />
+                    {[-1, 1].map((d) => (
+                      <path key={d} className="ribbon" style={{ transformOrigin: `${x}px ${y}px`, animationDelay: -(p * 0.7 + (d > 0 ? 0.4 : 0)) + "s", animationDuration: 2.6 + (p % 3) * 0.4 + "s" }}
+                        d={`M${x} ${y} C${x + d * 10} ${y + 22} ${x - d * 8} ${y + 40} ${x + d * 6} ${y + 62} C${x + d * 14} ${y + 76} ${x + d * 2} ${y + 86} ${x + d * 10} ${y + 98}`}
+                        stroke={d > 0 ? "#dc2626" : "#ef4444"} strokeWidth="3.4" fill="none" strokeLinecap="round" />
+                    ))}
+                  </g>
+                ))}
+                {/* thẻ điều ước */}
+                {tags.map(({ p: [x, y], w }, i) => (
+                  <g key={i} className="tag" style={{ transformOrigin: `${x}px ${y}px`, animationDelay: -(i * 0.53) + "s", opacity: w ? 1 : ramp(dec, 0.3 + (i % 10) * 0.05, 0.5 + (i % 10) * 0.05) }}>
+                    {w && <title>{w}</title>}
+                    <line x1={x} y1={y} x2={x} y2={y + 12} stroke="#78350f" strokeWidth="1" />
+                    <rect x={x - 7} y={y + 12} width="14" height="26" rx="1.5" fill={w ? "#e11d48" : "#dc2626"} stroke="#facc15" strokeWidth="1.1" />
+                    <path d={`M${x - 4} ${y + 19} h8 M${x - 4} ${y + 24} h8 M${x - 4} ${y + 29} h5`} stroke="#fde68a" strokeWidth=".8" />
+                    <path d={`M${x - 3} ${y + 38} l-1 7 M${x} ${y + 38} l0 8 M${x + 3} ${y + 38} l1 7`} stroke="#facc15" strokeWidth="1.1" strokeLinecap="round" />
+                  </g>
+                ))}
+                {/* đèn lồng */}
+                {LANTERNS.map(([x, y], i) => (
+                  <g key={i} className="tag" style={{ transformOrigin: `${x}px ${y}px`, animationDelay: -(i * 0.8) + "s", animationDuration: "3.4s", opacity: ramp(dec, 0.4 + i * 0.08, 0.6 + i * 0.08) }}>
+                    <line x1={x} y1={y} x2={x} y2={y + 10} stroke="#78350f" strokeWidth="1.2" />
+                    <circle cx={x} cy={y + 26} r="30" fill="url(#glow)" opacity={glowOp} className="pulse" style={{ animationDelay: i * 0.5 + "s" }} />
+                    <rect x={x - 7} y={y + 10} width="14" height="4" rx="1" fill="#facc15" stroke="#78350f" strokeWidth=".8" />
+                    <ellipse cx={x} cy={y + 26} rx="12" ry="14" fill="#dc2626" stroke="#7f1d1d" strokeWidth="1.2" />
+                    <ellipse cx={x} cy={y + 26} rx="5" ry="12" fill="#fbbf24" opacity=".55" />
+                    <path d={`M${x - 11} ${y + 26} h22`} stroke="#facc15" strokeWidth=".8" />
+                    <rect x={x - 7} y={y + 38} width="14" height="4" rx="1" fill="#facc15" stroke="#78350f" strokeWidth=".8" />
+                    <path d={`M${x} ${y + 42} l0 9 M${x - 3} ${y + 42} l-1 7 M${x + 3} ${y + 42} l1 7`} stroke="#facc15" strokeWidth="1" />
+                  </g>
+                ))}
+              </g>
+            )}
+          </g>
+        </g>
+      )}
+    </svg>
+  );
+}
+
+/* ---------------- Ứng dụng ---------------- */
+const LS = "rainie_wishtree_v1";
+function load() { try { return JSON.parse(localStorage.getItem(LS) || "{}"); } catch { return {}; } }
+function save(d) { try { localStorage.setItem(LS, JSON.stringify(d)); } catch {} }
+
+export default function App() {
+  const init = useMemo(load, []);
+  const [g, setG] = useState(init.g ?? 0);
+  const [auto, setAuto] = useState(init.g == null);
+  const [night, setNight] = useState(() => { const h = new Date().getHours(); return h >= 18 || h < 6; });
+  const [q, setQ] = useState(() => Math.floor(Math.random() * QUOTES.length));
+  const [wishes, setWishes] = useState(init.wishes || []);
+  const [asking, setAsking] = useState(false);
+  const [text, setText] = useState("");
+  const raf = useRef(0);
+  const [narrow, setNarrow] = useState(() => window.innerWidth < 640);
+  useEffect(() => { const f = () => setNarrow(window.innerWidth < 640); addEventListener("resize", f); return () => removeEventListener("resize", f); }, []);
+
+  useEffect(() => { save({ g, wishes }); }, [g, wishes]);
+  useEffect(() => {
+    if (!auto) return;
+    let last = 0;
+    const step = (t) => {
+      if (last) setG((v) => { const n = Math.min(1, v + (t - last) / 14000); if (n >= 1) setAuto(false); return n; });
+      last = t; raf.current = requestAnimationFrame(step);
+    };
+    raf.current = requestAnimationFrame(step);
+    return () => cancelAnimationFrame(raf.current);
+  }, [auto]);
+
+  const st = stageOf(g);
+  const hang = () => {
+    const w = text.trim() || "Học tiếng Anh thật giỏi";
+    setWishes((a) => [...a, w].slice(-EXTRA_TAGS.length));
+    setText(""); setAsking(false);
+    if (g < 1) { setAuto(false); setG(1); }
+  };
+
+  return (
+    <div className={`relative w-full h-full overflow-hidden select-none ${night ? "text-slate-50" : "text-slate-900"}`}>
+      <div className={`absolute inset-0 transition-opacity duration-1000 ${night ? "opacity-100" : "opacity-0"}`}><NightSky /></div>
+      <div className={`absolute inset-0 transition-opacity duration-1000 ${night ? "opacity-0" : "opacity-100"}`}><DaySky /></div>
+      <Tree g={g} night={night} wishes={wishes} narrow={narrow} />
+
+      {/* thanh điều khiển */}
+      <div className="absolute top-3 left-3 right-3 flex flex-wrap items-center justify-between gap-2 pointer-events-none">
+        <div className="glass pointer-events-auto flex flex-wrap items-center gap-2 px-3 py-2">
+          <span className="text-sm font-bold text-amber-200 min-w-[150px]">{STAGES[st].icon} Giai đoạn {st + 1}: {STAGES[st].name}</span>
+          <input type="range" min="0" max="1000" value={Math.round(g * 1000)} aria-label="Mức phát triển"
+            onChange={(e) => { setAuto(false); setG(+e.target.value / 1000); }} className="w-32 accent-rose-400 cursor-pointer" />
+          <button className="gbtn" onClick={() => { if (g >= 1) setG(0); setAuto((a) => !a); }}>
+            {auto ? <Pause size={14} /> : <Play size={14} />} {auto ? "Tạm dừng" : "Tự lớn từ hạt"}
+          </button>
+          <button className="gbtn" onClick={() => { setG(0); setAuto(true); }} title="Trồng lại từ hạt"><RotateCcw size={14} /></button>
+        </div>
+        <div className="glass pointer-events-auto px-2 py-2">
+          <button className="gbtn" onClick={() => setNight((n) => !n)}>
+            {night ? <Sun size={14} /> : <Moon size={14} />} {night ? "Bầu trời Anime" : "Bầu trời Galaxy"}
+          </button>
+        </div>
+      </div>
+
+      {/* thông điệp & treo điều ước */}
+      <div className="absolute bottom-3 left-3 right-3 flex flex-wrap items-end justify-between gap-2 pointer-events-none">
+        <button className="glass pointer-events-auto text-left max-w-md px-4 py-3 rounded-2xl hover:-translate-y-0.5 transition-transform" onClick={() => setQ((q + 1) % QUOTES.length)}>
+          <span className="flex items-center gap-1 text-[11px] font-semibold uppercase tracking-wider text-sky-300"><Sparkles size={12} /> Thông điệp hôm nay · bấm để đổi</span>
+          <span className="block text-[15px] font-semibold leading-snug text-white mt-1">{QUOTES[q][0]}</span>
+          <span className="block text-[13px] text-slate-300 mt-0.5">{QUOTES[q][1]}</span>
+        </button>
+        <div className="glass pointer-events-auto flex items-center gap-2 px-3 py-2">
+          {asking ? (
+            <>
+              <input autoFocus value={text} maxLength={60} onChange={(e) => setText(e.target.value)} onKeyDown={(e) => e.key === "Enter" && hang()}
+                placeholder="Điều ước của bạn…" className="bg-white/15 border border-white/25 rounded-full px-3 py-1.5 text-sm text-white placeholder:text-slate-300 outline-none w-48" />
+              <button className="gbtn bg-rose-500/90 border-rose-300" onClick={hang}><Plus size={14} /> Treo</button>
+              <button className="gbtn" onClick={() => setAsking(false)} aria-label="Huỷ"><X size={14} /></button>
+            </>
+          ) : (
+            <button className="gbtn bg-rose-500/90 border-rose-300" onClick={() => setAsking(true)}>🏮 Treo thêm điều ước{wishes.length ? ` (${wishes.length})` : ""}</button>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}

@@ -1,0 +1,30 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+html,body,#root{height:100%;margin:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#04060b}
+@layer components{
+ .glass{@apply rounded-full border border-white/20 shadow-xl;background:rgba(15,23,42,.55);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+ .gbtn{@apply inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-white/15 px-3 py-1.5 text-[13px] font-semibold text-white transition hover:bg-white/25}
+}
+.twinkle{animation:twinkle 3s ease-in-out infinite}
+@keyframes twinkle{0%,100%{opacity:.25}50%{opacity:1}}
+.pulse{animation:pulse 2.8s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:.45}50%{opacity:1}}
+.milky{left:-10%;top:5%;width:120%;height:45%;transform:rotate(-14deg);background:radial-gradient(ellipse at center,rgba(167,139,250,.28) 0%,rgba(96,165,250,.18) 35%,rgba(15,23,42,0) 70%);filter:blur(8px)}
+.shoot{height:2px;transform:rotate(25deg);transform-origin:left center;background:linear-gradient(90deg,rgba(255,255,255,0),#fff);border-radius:2px;animation:shoot 1.3s ease-out forwards}
+@keyframes shoot{0%{opacity:0;translate:0 0}10%{opacity:1}100%{opacity:0;translate:420px 200px}}
+.cloud{left:-25%;animation:cloud linear infinite}
+@keyframes cloud{from{transform:translateX(0)}to{transform:translateX(150vw)}}
+.sway{animation:sway 6s ease-in-out infinite alternate}
+@keyframes sway{from{transform:rotate(-.6deg)}to{transform:rotate(.6deg)}}
+.sway-sm{animation:sway 3s ease-in-out infinite alternate}
+.sway-leaf{animation:leaf 4.2s ease-in-out infinite alternate}
+.sway-leaf2{animation:leaf 3.6s ease-in-out infinite alternate-reverse}
+.sway-leaf3{animation:leaf 3.1s ease-in-out infinite alternate}
+@keyframes leaf{from{transform:rotate(-.5deg) translateX(-1.5px)}to{transform:rotate(.5deg) translateX(1.5px)}}
+.tag{animation:tag 2.4s ease-in-out infinite alternate}
+@keyframes tag{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}
+.ribbon{animation:ribbon 2.8s ease-in-out infinite alternate}
+@keyframes ribbon{0%{transform:rotate(-9deg) skewX(4deg)}100%{transform:rotate(11deg) skewX(-5deg)}}
+@media (prefers-reduced-motion:reduce){.twinkle,.pulse,.shoot,.cloud,.sway,.sway-sm,.sway-leaf,.sway-leaf2,.sway-leaf3,.tag,.ribbon{animation:none!important}}
