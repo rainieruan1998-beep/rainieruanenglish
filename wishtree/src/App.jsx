@@ -66,14 +66,14 @@ const qpt = (p0, p1, p2, t) => [
   (1 - t) * (1 - t) * p0[1] + 2 * (1 - t) * t * p1[1] + t * t * p2[1],
 ];
 const STRINGS = [
-  [[250, 160], [325, 150], [400, 146], [475, 150], [550, 160]],
-  [[214, 224], [292, 228], [370, 220], [430, 220], [508, 228], [586, 224]],
-  [[226, 290], [308, 300], [400, 304], [492, 300], [574, 290]],
+  [[244, 166], [296, 156], [348, 150], [400, 148], [452, 150], [504, 156], [556, 166]],
+  [[206, 228], [260, 230], [314, 226], [368, 222], [432, 222], [486, 226], [540, 230], [594, 228]],
+  [[220, 292], [276, 300], [338, 304], [400, 306], [462, 304], [524, 300], [580, 292]],
 ];
-const SAG = 20;
-const BASE_WISHES = ["Nói tiếng Anh thật tự tin", "Đạt IELTS 7.0", "Mỗi ngày học 20 từ mới", "Xem phim không cần phụ đề", "Du lịch nước ngoài tự giao tiếp", "Viết email tiếng Anh chuyên nghiệp", "Phỏng vấn tiếng Anh thành công", "Đọc hết một cuốn sách tiếng Anh", "Kết bạn với người nước ngoài", "Kiên trì học mỗi ngày"];
-const BASE_TAGS = [[262, 210], [338, 196], [452, 190], [528, 212], [296, 262], [404, 244], [506, 266], [236, 304], [356, 300], [572, 300]];
-const EXTRA_TAGS = [[300, 160], [500, 158], [380, 150], [430, 300], [270, 250], [470, 238], [330, 318], [560, 244], [220, 262], [590, 268], [420, 210], [350, 250], [460, 318], [250, 330], [540, 330], [400, 130], [320, 230], [480, 290], [210, 230], [610, 230]];
+const SAG = 16;
+const BASE_WISHES = ["Nói tiếng Anh thật tự tin", "Đạt IELTS 7.0", "Mỗi ngày học 20 từ mới", "Xem phim không cần phụ đề", "Du lịch nước ngoài tự giao tiếp", "Viết email tiếng Anh chuyên nghiệp", "Phỏng vấn tiếng Anh thành công", "Đọc hết một cuốn sách tiếng Anh", "Kết bạn với người nước ngoài", "Kiên trì học mỗi ngày", "Hát trọn bài hát tiếng Anh yêu thích", "Thuyết trình bằng tiếng Anh", "Hiểu podcast tiếng Anh", "Đi du học", "Dạy tiếng Anh cho con", "Đạt B2 trong năm nay"];
+const BASE_TAGS = [[262, 210], [338, 196], [452, 190], [528, 212], [296, 262], [404, 244], [506, 266], [236, 304], [356, 300], [572, 300], [300, 160], [500, 160], [400, 176], [200, 250], [600, 250], [460, 318]];
+const EXTRA_TAGS = [[372, 150], [430, 300], [270, 250], [470, 238], [330, 318], [560, 244], [220, 262], [590, 268], [420, 210], [350, 250], [460, 318], [250, 330], [540, 330], [400, 130], [320, 230], [480, 290], [210, 230], [610, 230]];
 const RIBBONS = [[236, 318, 0], [572, 316, 1], [300, 330, 2], [508, 332, 3], [272, 178, 4], [530, 176, 5], [400, 152, 6]];
 const LANTERNS = [[248, 286], [556, 284], [342, 226], [462, 222], [404, 318]];
 
@@ -201,7 +201,10 @@ function Tree({ g, night, wishes, narrow, onTag }) {
         <g transform={`translate(400 500) scale(${scale}) translate(-400 -500)`}>
           <g className="sway" style={{ transformOrigin: "400px 500px" }}>
             {/* rễ */}
-            <path d="M352 500 C330 498 312 504 296 512 M366 502 C352 510 340 516 330 522 M448 500 C470 498 488 504 506 512 M434 502 C448 510 460 516 470 522" stroke="#4a2a12" strokeWidth="7" strokeLinecap="round" fill="none" />
+            {["M358 494 C340 500 316 506 282 522 C296 527 320 522 346 512 L366 502 Z", "M368 500 C360 510 348 520 330 532 C344 534 360 524 376 508 Z", "M442 494 C460 500 484 506 518 522 C504 527 480 522 454 512 L434 502 Z", "M432 500 C440 510 452 520 470 532 C456 534 440 524 424 508 Z", "M394 504 C394 514 390 524 384 534 C398 534 406 522 408 506 Z", "M352 492 C330 492 312 496 296 500 C310 504 330 502 354 500 Z", "M448 492 C470 492 488 496 504 500 C490 504 470 502 446 500 Z"].map((d, i) => (
+              <path key={i} d={d} fill="url(#bark)" stroke="#3b2210" strokeWidth="1.6" strokeLinejoin="round" />
+            ))}
+            <path d="M300 518 C318 512 334 508 350 504 M462 504 C478 508 494 512 512 518 M344 524 C354 516 362 510 370 506" stroke="#4a2a12" strokeWidth="1" fill="none" opacity=".6" />
             {/* thân xoắn */}
             <path d="M346 502 C366 470 372 440 366 410 C360 382 380 362 384 336 L416 336 C420 360 440 380 432 410 C426 440 432 470 454 502 Z" fill="url(#bark)" stroke="#3b2210" strokeWidth="2" />
             {[["M372 492 C382 460 376 430 380 400 C384 380 392 366 394 346"], ["M398 496 C402 466 396 436 402 410 C406 390 400 370 404 348"], ["M424 492 C418 462 426 432 420 404 C416 384 414 364 410 346"], ["M386 470 C392 455 388 440 392 428"], ["M414 468 C410 452 416 438 412 424"]].map(([d], i) => (
@@ -210,6 +213,7 @@ function Tree({ g, night, wishes, narrow, onTag }) {
             <ellipse cx="410" cy="430" rx="7" ry="10" fill="#5a3418" stroke="#3b2210" strokeWidth="1.5" />
             <ellipse cx="410" cy="431" rx="4" ry="6.5" fill="#2b1608" />
 
+            <g transform="translate(400 250) scale(1.1) translate(-400 -250)">
             {/* lớp lá nền */}
             <g style={{ opacity: lDark, transform: `scale(${0.7 + 0.3 * lDark})`, transformOrigin: "400px 300px" }}><g className="sway-leaf" style={{ transformOrigin: "400px 500px" }}>
               {CANOPY.dark.map(([cx, cy, rx, ry], i) => <path key={i} d={leafBlob(cx, cy, rx, ry, 16, i)} fill="#2e6f3e" stroke="#1b4325" strokeWidth="2" strokeLinejoin="round" />)}
@@ -230,14 +234,22 @@ function Tree({ g, night, wishes, narrow, onTag }) {
               {CANOPY.light.map(([cx, cy, rx, ry], i) => <path key={"h" + i} d={`M${cx - rx * 0.35} ${cy - ry * 0.25} q8 -10 16 0`} stroke="#c5ec8f" strokeWidth="2" fill="none" strokeLinecap="round" />)}
             </g></g>
 
+            </g>
+            {/* đèn quấn thân */}
+            {dec > 0 && [["M360 474 Q400 494 446 466", 0], ["M364 438 Q400 456 438 430", 1], ["M368 402 Q400 418 432 396", 2], ["M372 368 Q400 382 428 362", 3]].map(([d, k]) => { const nums = d.match(/[\d.]+/g).map(Number), P0 = [nums[0], nums[1]], P1 = [nums[2], nums[3]], P2 = [nums[4], nums[5]]; return (
+              <g key={k} style={{ opacity: ramp(dec, 0.1 + k * 0.08, 0.35 + k * 0.08) }}>
+                <path d={d} stroke="#b45309" strokeWidth="1.6" fill="none" />
+                {[0.1, 0.3, 0.5, 0.7, 0.9].map((t, j) => { const [x, y] = qpt(P0, P1, P2, t); return (<g key={j}><circle cx={x} cy={y + 2} r="9" fill="url(#glow)" opacity={glowOp} className="twinkle" style={{ animationDelay: ((j + k) * 0.45) % 3 + "s", animationDuration: "2.4s" }} /><circle cx={x} cy={y + 2} r="2.6" fill="#fde68a" stroke="#b45309" strokeWidth=".6" /></g>); })}
+              </g>); })}
+            <g transform="translate(400 250) scale(1.1) translate(-400 -250)">
             {/* trang trí */}
             {dec > 0 && (
               <g>
                 {/* dây đèn */}
                 {STRINGS.map((pts, si) => (
                   <g key={si} className="sway-leaf2" style={{ transformOrigin: "400px 500px", opacity: ramp(dec, si * 0.12, 0.3 + si * 0.12) }}>
-                    <path d={pts.slice(1).reduce((d, p, k) => { const q = pts[k]; return d + ` Q${(q[0] + p[0]) / 2} ${(q[1] + p[1]) / 2 + SAG} ${p[0]} ${p[1]}`; }, `M${pts[0][0]} ${pts[0][1]}`)} stroke="#b45309" strokeWidth="1.6" fill="none" />
-                    {pts.slice(1).flatMap((p, k) => { const q = pts[k], m = [(q[0] + p[0]) / 2, (q[1] + p[1]) / 2 + SAG]; return [0.2, 0.5, 0.8].map((t, j) => { const [x, y] = qpt(q, m, p, t); return (
+                    <path d={pts.slice(1).reduce((d, p, k) => { const q = pts[k]; return d + ` Q${(q[0] + p[0]) / 2} ${(q[1] + p[1]) / 2 + (k % 2 ? -SAG : SAG)} ${p[0]} ${p[1]}`; }, `M${pts[0][0]} ${pts[0][1]}`)} stroke="#b45309" strokeWidth="1.6" fill="none" />
+                    {pts.slice(1).flatMap((p, k) => { const q = pts[k], m = [(q[0] + p[0]) / 2, (q[1] + p[1]) / 2 + (k % 2 ? -SAG : SAG)]; return [0.25, 0.75].map((t, j) => { const [x, y] = qpt(q, m, p, t); return (
                       <g key={k + "-" + j}>
                         <circle cx={x} cy={y + 3} r="10" fill="url(#glow)" opacity={glowOp} className="twinkle" style={{ animationDelay: ((k * 3 + j) * 0.37 + si) % 3 + "s", animationDuration: "2.6s" }} />
                         <circle cx={x} cy={y + 3} r="2.8" fill="#fde68a" stroke="#b45309" strokeWidth=".6" />
@@ -259,7 +271,7 @@ function Tree({ g, night, wishes, narrow, onTag }) {
                 ))}
                 {/* thẻ điều ước */}
                 {tags.map(({ p: [x, y], w, mine }, i) => (
-                  <g key={i} className="tag cursor-pointer" onClick={() => onTag && onTag({ w, mine })} style={{ transformOrigin: `${x}px ${y}px`, animationDelay: -(i * 0.53) + "s", opacity: mine ? 1 : ramp(dec, 0.3 + (i % 10) * 0.05, 0.5 + (i % 10) * 0.05) }}>
+                  <g key={i} className="tag cursor-pointer" onClick={() => onTag && onTag({ w, mine })} style={{ transformOrigin: `${x}px ${y}px`, animationDelay: -(i * 0.53) + "s", opacity: mine ? 1 : ramp(dec, 0.3 + (i % 16) * 0.03, 0.5 + (i % 16) * 0.03) }}>
                     <title>{w}</title><rect x={x - 12} y={y} width="24" height="50" fill="transparent" />
                     <line x1={x} y1={y} x2={x} y2={y + 12} stroke="#78350f" strokeWidth="1" />
                     <rect x={x - 7} y={y + 12} width="14" height="26" rx="1.5" fill={mine ? "#e11d48" : "#dc2626"} stroke="#facc15" strokeWidth="1.1" />
@@ -282,6 +294,7 @@ function Tree({ g, night, wishes, narrow, onTag }) {
                 ))}
               </g>
             )}
+            </g>
           </g>
         </g>
       )}
