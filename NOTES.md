@@ -27,7 +27,7 @@ Rainie có thể bỏ file `T01.json`…`T20.json` (output script Gemini: `{id, 
 Mỗi lần chạy: kiểm tra IPA/nghĩa/ví dụ, bỏ từ trùng với kho, sửa lỗi, rồi đưa vào web (ví dụ tạo `src/vocabjson.js` đẩy vào KB). Sau khi đã đưa vào, chuyển file sang `vocab/done/`.
 
 ## Tiến độ (cập nhật cuối mỗi lần chạy)
-- LX 5 phần: B1 xong 83/83. B2 xong Unit 49–54 (36 bài, file lx8–lx10). Tiếp theo: B2 Unit 55 → Unit 60, rồi C1 Unit 61–72.
+- LX 5 phần: B1 xong 83/83. B2 xong Unit 49–56 (48 bài, file lx8–lx11). Tiếp theo: B2 Unit 57 → Unit 60, rồi C1 Unit 61–72.
 - Chủ đề từ vựng còn mỏng: T01 Bản thân & Gia đình (43), T05 Thời trang (40), T15 Truyền thông (50), T20 Vấn đề toàn cầu (40).
 
 ## Cây Điều Ước (React)
