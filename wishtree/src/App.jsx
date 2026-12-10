@@ -332,68 +332,93 @@ const SPELLS = ["Hô biến!", "Bùm chíu bùm!", "Ước gì được nấy!",
 function SceneFairy({ x, y, waving, onClick }) {
   return (
     <g style={{ transform: `translate(${x}px, ${y}px)`, transition: "transform 1.3s cubic-bezier(.45,.05,.3,1)" }} className="cursor-pointer" onClick={onClick}>
-      <g className="fairy-float"><g transform="scale(.62)">
+      <g className="fairy-float"><g transform="scale(.64)">
         <defs>
-          <linearGradient id="rbw" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#f9a8d4" /><stop offset=".25" stopColor="#fde68a" /><stop offset=".5" stopColor="#a7f3d0" /><stop offset=".75" stopColor="#bae6fd" /><stop offset="1" stopColor="#ddd6fe" /></linearGradient>
-          <linearGradient id="rhair" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#fdba9f" /><stop offset=".55" stopColor="#f9a8b4" /><stop offset="1" stopColor="#f472b6" /></linearGradient>
-          <radialGradient id="riris" cx="50%" cy="35%" r="70%"><stop offset="0" stopColor="#6ee7b7" /><stop offset=".55" stopColor="#0d9488" /><stop offset="1" stopColor="#134e4a" /></radialGradient>
-          <radialGradient id="rglow"><stop offset="0" stopColor="#fff" stopOpacity=".9" /><stop offset="1" stopColor="#fde68a" stopOpacity="0" /></radialGradient>
-          <filter id="wglow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="2.2" result="b" /><feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge></filter>
+          <linearGradient id="rbw" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#fbcfe8" /><stop offset=".3" stopColor="#fef3c7" /><stop offset=".55" stopColor="#ccfbf1" /><stop offset=".8" stopColor="#dbeafe" /><stop offset="1" stopColor="#ede9fe" /></linearGradient>
+          <linearGradient id="rhair" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#ffc9b0" /><stop offset=".5" stopColor="#ffa8bd" /><stop offset="1" stopColor="#f78fb3" /></linearGradient>
+          <linearGradient id="rskin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#fff1e8" /><stop offset="1" stopColor="#ffe2d4" /></linearGradient>
+          <radialGradient id="riris" cx="45%" cy="30%" r="75%"><stop offset="0" stopColor="#a7f3d0" /><stop offset=".45" stopColor="#2dd4bf" /><stop offset="1" stopColor="#115e59" /></radialGradient>
+          <radialGradient id="rglow"><stop offset="0" stopColor="#fff" stopOpacity=".95" /><stop offset="1" stopColor="#fde68a" stopOpacity="0" /></radialGradient>
+          <radialGradient id="raura"><stop offset="0" stopColor="#fff" stopOpacity=".45" /><stop offset=".6" stopColor="#fbcfe8" stopOpacity=".15" /><stop offset="1" stopColor="#fbcfe8" stopOpacity="0" /></radialGradient>
+          <linearGradient id="rpetal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#ffe4ef" /><stop offset="1" stopColor="#f9a8d4" /></linearGradient>
+          <linearGradient id="rmint" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#e0fbf1" /><stop offset="1" stopColor="#86efac" /></linearGradient>
+          <filter id="wglow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="2" result="b" /><feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge></filter>
         </defs>
-        {/* tóc sau gợn sóng */}
-        <path d="M46 50 C34 74 44 92 34 110 C46 112 42 128 32 140 C48 140 56 126 58 110 L96 110 C98 126 106 140 122 140 C112 128 108 112 120 110 C110 92 120 74 108 50 Z" fill="url(#rhair)" stroke="#e1577a" strokeWidth=".9" strokeOpacity=".5" />
+        <circle cx="76" cy="96" r="70" fill="url(#raura)" className="pulse" />
         {/* cánh bướm ngũ sắc */}
-        <g filter="url(#wglow)" opacity=".78">
+        <g filter="url(#wglow)" opacity=".85">
           <g className="wing-l" style={{ transformOrigin: "74px 98px" }}>
-            <path d="M72 94 C46 46 8 52 12 80 C16 102 50 104 72 98 Z" fill="url(#rbw)" stroke="#fff" strokeOpacity=".8" />
-            <path d="M72 102 C50 110 30 132 44 140 C58 146 66 122 74 106 Z" fill="url(#rbw)" stroke="#fff" strokeOpacity=".8" />
+            <path d="M72 94 C58 56 24 36 10 56 C0 74 24 96 70 99 Z" fill="url(#rbw)" stroke="#fff" strokeWidth="1.2" />
+            <path d="M72 102 C52 104 28 120 34 138 C42 154 64 130 74 106 Z" fill="url(#rbw)" stroke="#fff" strokeWidth="1.2" />
+            <path d="M70 95 C54 80 34 64 16 58 M70 97 C50 90 30 84 14 76 M72 104 C58 114 46 126 40 136" stroke="#fff" strokeWidth=".8" fill="none" opacity=".8" />
           </g>
           <g className="wing-r" style={{ transformOrigin: "78px 98px" }}>
-            <path d="M80 94 C106 46 144 52 140 80 C136 102 102 104 80 98 Z" fill="url(#rbw)" stroke="#fff" strokeOpacity=".8" />
-            <path d="M80 102 C102 110 122 132 108 140 C94 146 86 122 78 106 Z" fill="url(#rbw)" stroke="#fff" strokeOpacity=".8" />
+            <path d="M80 94 C94 56 128 36 142 56 C152 74 128 96 82 99 Z" fill="url(#rbw)" stroke="#fff" strokeWidth="1.2" />
+            <path d="M80 102 C100 104 124 120 118 138 C110 154 88 130 78 106 Z" fill="url(#rbw)" stroke="#fff" strokeWidth="1.2" />
+            <path d="M82 95 C98 80 118 64 136 58 M82 97 C102 90 122 84 138 76 M80 104 C94 114 106 126 112 136" stroke="#fff" strokeWidth=".8" fill="none" opacity=".8" />
           </g>
+          {[[22, 62], [130, 62], [40, 128], [112, 128], [30, 84], [122, 84]].map(([x, y], i) => <circle key={i} cx={x} cy={y} r={i < 2 ? 2.2 : 1.4} fill="#fff" />)}
         </g>
-        {/* váy cánh hoa xếp tầng */}
-        {[[52, 122], [64, 128], [76, 130], [88, 128], [100, 122]].map(([px, py], i) => <path key={"m" + i} d={`M${px} ${py - 22} C${px - 10} ${py - 6} ${px - 6} ${py + 10} ${px} ${py + 14} C${px + 6} ${py + 10} ${px + 10} ${py - 6} ${px} ${py - 22} Z`} fill="#a7f3d0" stroke="#34d399" strokeWidth=".9" />)}
-        {[[58, 112], [70, 116], [82, 116], [94, 112]].map(([px, py], i) => <path key={"p" + i} d={`M${px} ${py - 18} C${px - 9} ${py - 4} ${px - 5} ${py + 8} ${px} ${py + 12} C${px + 5} ${py + 8} ${px + 9} ${py - 4} ${px} ${py - 18} Z`} fill="#fbcfe8" stroke="#f472b6" strokeWidth=".9" />)}
-        <path d="M64 92 Q76 86 88 92 L90 104 Q76 108 62 104 Z" fill="#fbcfe8" stroke="#f472b6" strokeWidth="1" />
-        <circle cx="76" cy="100" r="2.6" fill="#34d399" />
-        <path d="M68 140 l-1 16 M84 140 l1 16" stroke="#ffe4d6" strokeWidth="4.6" strokeLinecap="round" />
-        <ellipse cx="66" cy="158" rx="4.6" ry="2.6" fill="#6ee7b7" /><ellipse cx="86" cy="158" rx="4.6" ry="2.6" fill="#6ee7b7" />
-        {/* tay & đũa (bên trái) */}
-        <path d="M90 98 Q100 108 96 118" stroke="#ffe4d6" strokeWidth="5" strokeLinecap="round" fill="none" />
-        <g className={waving ? "wand-wave" : "wand-idle"} style={{ transformOrigin: "62px 98px" }}>
-          <path d="M62 98 Q50 92 42 80" stroke="#ffe4d6" strokeWidth="5" strokeLinecap="round" fill="none" />
-          <line x1="42" y1="80" x2="24" y2="50" stroke="#fbbf24" strokeWidth="2.4" strokeLinecap="round" />
-          <circle cx="22" cy="46" r="15" fill="url(#rglow)" className="pulse" />
-          <path d="M22 35 l3.2 7.4 8 .8 -6 5.3 1.8 7.8 -7 -4.1 -7 4.1 1.8 -7.8 -6 -5.3 8 -.8 Z" fill="#fde047" stroke="#ca8a04" strokeWidth="1" />
-          {[0, 1, 2, 3, 4, 5].map((i) => <circle key={i} cx={18 + (i % 3) * 4} cy="52" r={1.4 + (i % 2) * .6} fill="#fde047" className="dust" style={{ animationDelay: i * 0.35 + "s" }} />)}
+        {/* tóc sau dài gợn sóng */}
+        <path d="M46 44 C30 66 42 88 32 106 C24 120 36 132 30 148 C46 146 52 132 56 120 C58 130 64 138 72 140 L82 140 C90 138 96 130 98 120 C102 132 108 146 124 148 C118 132 130 120 122 106 C112 88 124 66 108 44 Z" fill="url(#rhair)" />
+        <path d="M40 70 C36 84 42 96 36 108 M114 70 C118 84 112 96 118 108" stroke="#fff" strokeWidth="1.4" opacity=".45" fill="none" strokeLinecap="round" />
+        {/* váy cánh hoa */}
+        {[[50, 124], [62, 130], [76, 132], [90, 130], [102, 124]].map(([px, py], i) => <path key={"m" + i} d={`M${px} ${py - 22} C${px - 11} ${py - 6} ${px - 7} ${py + 10} ${px} ${py + 15} C${px + 7} ${py + 10} ${px + 11} ${py - 6} ${px} ${py - 22} Z`} fill="url(#rmint)" stroke="#5eead4" strokeWidth=".7" />)}
+        {[[57, 114], [69, 118], [83, 118], [95, 114]].map(([px, py], i) => <path key={"p" + i} d={`M${px} ${py - 18} C${px - 10} ${py - 4} ${px - 6} ${py + 8} ${px} ${py + 13} C${px + 6} ${py + 8} ${px + 10} ${py - 4} ${px} ${py - 18} Z`} fill="url(#rpetal)" stroke="#f9a8d4" strokeWidth=".7" />)}
+        <path d="M65 90 Q76 86 87 90 L89 104 Q76 108 63 104 Z" fill="url(#rpetal)" stroke="#f9a8d4" strokeWidth=".8" />
+        <circle cx="62" cy="93" r="5" fill="#ffe4ef" stroke="#f9a8d4" strokeWidth=".7" /><circle cx="90" cy="93" r="5" fill="#ffe4ef" stroke="#f9a8d4" strokeWidth=".7" />
+        <path d="M71 104 q5 3 10 0" stroke="#5eead4" strokeWidth="1.6" fill="none" strokeLinecap="round" />
+        {[[60, 130], [76, 138], [92, 130], [68, 120], [84, 120]].map(([x, y], i) => <path key={i} d={`M${x} ${y - 2.4} l.7 1.7 1.7 .7 -1.7 .7 -.7 1.7 -.7 -1.7 -1.7 -.7 1.7 -.7 Z`} fill="#fff" />)}
+        {/* chân */}
+        <path d="M70 142 C69 150 68 156 66 162 M82 142 C84 150 88 154 92 158" stroke="#ffe2d4" strokeWidth="4.4" strokeLinecap="round" fill="none" />
+        <ellipse cx="65" cy="164" rx="4.4" ry="2.4" fill="#f9a8d4" /><ellipse cx="93" cy="159" rx="4.4" ry="2.4" fill="#f9a8d4" transform="rotate(-25 93 159)" />
+        {/* tay phải đặt nhẹ */}
+        <path d="M92 96 Q100 106 96 116" stroke="#ffe2d4" strokeWidth="4.6" strokeLinecap="round" fill="none" />
+        {/* tay trái cầm đũa */}
+        <g className={waving ? "wand-wave" : "wand-idle"} style={{ transformOrigin: "62px 96px" }}>
+          <path d="M62 96 Q50 90 42 80" stroke="#ffe2d4" strokeWidth="4.6" strokeLinecap="round" fill="none" />
+          <line x1="42" y1="80" x2="25" y2="50" stroke="#fcd34d" strokeWidth="2.2" strokeLinecap="round" />
+          <circle cx="22" cy="46" r="16" fill="url(#rglow)" className="pulse" />
+          <path d="M22 34.5 l3.4 7.6 8.2 .9 -6.2 5.5 1.9 8 -7.3 -4.3 -7.3 4.3 1.9 -8 -6.2 -5.5 8.2 -.9 Z" fill="#fde047" stroke="#f59e0b" strokeWidth="1" />
+          <circle cx="20" cy="44" r="1.6" fill="#fff" />
+          {[0, 1, 2, 3, 4, 5, 6, 7].map((i) => <circle key={i} cx={16 + (i % 4) * 3.5} cy="54" r={1 + (i % 3) * .5} fill={i % 2 ? "#fde047" : "#fff"} className="dust" style={{ animationDelay: i * 0.27 + "s" }} />)}
         </g>
-        {/* mặt */}
-        <path d="M54 56 C54 36 64 28 76 28 C88 28 98 36 98 56 C98 74 89 86 76 86 C63 86 54 74 54 56 Z" fill="#ffeadf" stroke="#e8a98a" strokeWidth="1" />
-        {[[66, 0], [86, 1]].map(([ex, k]) => (
+        {/* đầu */}
+        <path d="M54 54 C54 34 64 26 77 26 C90 26 100 34 100 54 C100 70 92 81 77 83 C62 81 54 70 54 54 Z" fill="url(#rskin)" stroke="#f0b8a0" strokeWidth=".8" />
+        
+        {/* mắt anime */}
+        {[[67, 0], [87, 1]].map(([ex, k]) => (
           <g key={k}>
-            <ellipse cx={ex} cy="61" rx="6.4" ry="8.4" fill="#fff" />
-            <ellipse cx={ex} cy="62" rx="5.4" ry="7.6" fill="url(#riris)" />
-            <ellipse cx={ex} cy="63" rx="2.4" ry="3.6" fill="#042f2e" />
-            <ellipse cx={ex - 2} cy="58.5" rx="2.1" ry="2.6" fill="#fff" />
-            <circle cx={ex + 2.2} cy="66" r="1" fill="#fff" />
-            <path d={`M${ex - 7} ${k ? 54 : 53} Q${ex} ${48.5} ${ex + 7} ${k ? 53 : 54}`} stroke="#5b2134" strokeWidth="2.4" fill="none" strokeLinecap="round" />
+            <ellipse cx={ex} cy="60" rx="7" ry="9.2" fill="#fff" />
+            <ellipse cx={ex} cy="61" rx="6.1" ry="8.5" fill="url(#riris)" />
+            <ellipse cx={ex} cy="62.5" rx="2.6" ry="3.8" fill="#134e4a" />
+            <ellipse cx={ex + (k ? -2.3 : -2.3)} cy="57" rx="2.6" ry="3.1" fill="#fff" />
+            <circle cx={ex + 2.4} cy="65.5" r="1.3" fill="#fff" opacity=".95" />
+            <path d={`M${ex - 2} 67 q2 1.4 4 0`} stroke="#ccfbf1" strokeWidth=".9" fill="none" />
+            <path d={`M${ex - 7.2} 59 C${ex - 6.6} 51 ${ex + 6.6} 51 ${ex + 7.2} 59`} stroke="#5b2134" strokeWidth="2.1" fill="none" strokeLinecap="round" />
+            <path d={k ? `M${ex + 6.6} 54.6 l2.6 -.8` : `M${ex - 6.6} 54.6 l-2.6 -.8`} stroke="#5b2134" strokeWidth="1.4" strokeLinecap="round" />
+            <path d={`M${ex - 4} 69.6 q4 1.4 8 0`} stroke="#c08497" strokeWidth=".8" fill="none" strokeLinecap="round" />
+            <path d={`M${ex - 4.5} 45.4 q4.5 -2.6 9 0`} stroke="#f0a3b6" strokeWidth=".9" fill="none" strokeLinecap="round" opacity=".7" />
           </g>
         ))}
-        <ellipse cx="61" cy="72" rx="4.4" ry="2.3" fill="#fda4af" opacity=".55" /><ellipse cx="91" cy="72" rx="4.4" ry="2.3" fill="#fda4af" opacity=".55" />
-        <path d="M72 74 Q76 78 80 74" stroke="#be123c" strokeWidth="1.5" fill="none" strokeLinecap="round" />
-        {/* tóc mái gợn sóng */}
-        <path d="M52 58 C48 32 64 20 77 20 C92 20 104 32 100 58 C98 50 94 44 90 42 C90 50 86 54 82 54 C84 46 80 40 78 38 C74 46 68 50 60 52 C62 46 62 42 60 40 C56 46 54 52 52 58 Z" fill="url(#rhair)" stroke="#e1577a" strokeWidth=".9" strokeOpacity=".6" />
-        <path d="M54 56 C46 66 50 78 44 88 C40 96 46 100 40 106 M98 56 C106 66 102 78 108 88 C112 96 106 100 112 106" stroke="url(#rhair)" strokeWidth="6" fill="none" strokeLinecap="round" />
-        <path d="M64 28 q8 -4 18 -2" stroke="#fff" strokeWidth="2" opacity=".6" fill="none" strokeLinecap="round" />
-        {/* hoa cài tóc */}
-        <g transform="translate(98 34)">
-          {[0, 72, 144, 216, 288].map((r) => <ellipse key={r} cx="0" cy="-4.4" rx="3" ry="4.6" fill="#fff" stroke="#f9a8d4" strokeWidth=".7" transform={`rotate(${r})`} />)}
-          <circle r="2.4" fill="#fde047" />
-        </g>
-        <rect x="52" y="160" width="48" height="13" rx="6.5" fill="#f472b6" opacity=".92" />
-        <text x="76" y="170" textAnchor="middle" fontSize="9" fontWeight="800" fill="#fff" fontFamily="system-ui">Rainie</text>
+        <ellipse cx="60" cy="70" rx="4.6" ry="2.4" fill="#fda4af" opacity=".6" /><ellipse cx="94" cy="70" rx="4.6" ry="2.4" fill="#fda4af" opacity=".6" />
+        <path d="M73 72.4 Q77 78 81 72.4 Q77 74.4 73 72.4 Z" fill="#f43f5e" /><path d="M75.4 75.2 q1.6 .9 3.2 0" stroke="#fda4af" strokeWidth="1" />
+        {/* tóc mái mềm */}
+        <path d="M50 58 C46 30 62 18 77 18 C93 18 108 30 104 58 C101 50 98 45 93 41 C93 48 90 52 86 55 C87 47 85 41 81 37 C78 45 72 50 63 53 C66 47 66 42 64 38 C58 44 54 50 50 58 Z" fill="url(#rhair)" />
+        <path d="M62 24 C68 20 78 19 86 22" stroke="#fff" strokeWidth="2.2" opacity=".55" fill="none" strokeLinecap="round" />
+        {/* lọn tóc hai bên xoăn nhẹ */}
+        <path d="M52 52 C44 64 50 76 44 86 C40 94 44 100 48 104 C42 104 36 98 38 90 C42 78 38 66 46 52 Z" fill="url(#rhair)" />
+        <path d="M102 52 C110 64 104 76 110 86 C114 94 110 100 106 104 C112 104 118 98 116 90 C112 78 116 66 108 52 Z" fill="url(#rhair)" />
+        {/* vòng hoa trên tóc */}
+        {[[60, 24, "#fff"], [72, 18, "#fbcfe8"], [86, 19, "#fff"], [98, 27, "#ccfbf1"]].map(([fx, fy, c], i) => (
+          <g key={i} transform={`translate(${fx} ${fy})`}>
+            {[0, 72, 144, 216, 288].map((r) => <ellipse key={r} cx="0" cy="-3.4" rx="2.4" ry="3.6" fill={c} stroke="#f9a8d4" strokeWidth=".5" transform={`rotate(${r})`} />)}
+            <circle r="1.8" fill="#fde047" />
+          </g>
+        ))}
+        <path d="M66 20 q2 -4 6 -4 M90 22 q4 -2 6 1" stroke="#4ade80" strokeWidth="1.6" fill="none" strokeLinecap="round" />
+        <rect x="53" y="166" width="46" height="13" rx="6.5" fill="#f472b6" opacity=".92" />
+        <text x="76" y="176" textAnchor="middle" fontSize="9" fontWeight="800" fill="#fff" fontFamily="system-ui">Rainie</text>
       </g></g>
     </g>
   );
