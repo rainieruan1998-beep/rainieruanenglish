@@ -60299,7 +60299,7 @@ function gardenCard(){const g=gS(),st=gStage(g.w),dr=gDrops(),nx=GSTAGE[st+1],cu
  else btn=`<div class="gbtns"><button class="go"${dr?"":" disabled"} data-act="gwater">💧 Tưới${dr?` <small>(còn ${dr} giọt)</small>`:""}</button>${dr>=10?`<button class="go gmany" data-act="gwater10">💧×10</button>`:""}</div>`;
  const W=g.wl.slice(-3).reverse().map(x=>typeof x==="string"?{t:"w",s:x}:x);
  return `<div class="tc gdn"><div class="th"><span class="ic" style="font-size:20px">🌳</span>Cây điều ước<small>${g.f?`${g.f} cây đã nở hoa`:"Cây đầu tiên"}</small></div>
- <div class="gbox"><div class="gplant${GPOP?" pop":""}" data-act="gscene" role="button" tabindex="0" title="Bấm để xem toàn cảnh cây điều ước"><span class="gzoom">⤢ Xem toàn cảnh</span>${GPOP?`<span class="gdrop">💧</span>`:""}${st===GMAX&&typeof GTREEIMG!=="undefined"?gImgAnim():(typeof WishTreeEmbed!=="undefined"?`<div class="wtr wtthumb" data-g="${typeof wtG==="function"?wtG(g.w):Math.min(1,g.w/100)}"></div>`:`<div class="gsway">${gSvg(st,g.f,1)}</div>`)}</div>
+ <div class="gbox"><div class="gplant${GPOP?" pop":""}" data-act="gscene" role="button" tabindex="0" aria-label="Xem toàn cảnh cây điều ước"><span class="gzoom">⤢ Xem toàn cảnh</span>${GPOP?`<span class="gdrop">💧</span>`:""}${st===GMAX&&typeof GTREEIMG!=="undefined"?gImgAnim():(typeof WishTreeEmbed!=="undefined"?`<div class="wtr wtthumb" data-g="${typeof wtG==="function"?wtG(g.w):Math.min(1,g.w/100)}"></div>`:`<div class="gsway">${gSvg(st,g.f,1)}</div>`)}</div>
  <div class="ginfo"><b>${cur[1]}</b><p>${cur[2]}</p><div class="pbar" title="${total}/100 lần tưới"><i style="width:${total}%"></i></div><small>${nx?`Đã tưới ${total}/100 · còn ${toNext} lần → “${nx[1]}”`:"Đã tưới đủ 100/100 lần"}</small>
  <small class="gtip">${dr?`💧 ${dr} giọt · ${GPER} XP = 1 giọt`:`Học thêm <b>${xpLeft} XP</b> để có giọt mới`}</small></div></div>
  ${W.length?`<div class="gwl">${W.map(w=>`<span>${w.t==="m"?"💌":"🎋"} ${esc(w.s)}</span>`).join("")}</div>`:""}
@@ -65806,7 +65806,7 @@ const lvl=(arr,d)=>arr.map(x=>Object.assign(x,{d}));
 const qRev=(w,pool)=>{const o=shuf([w,...shuf(pool.filter(x=>x[0]!==w[0]&&x[2]!==w[2])).slice(0,3)]);return{t:"mc",tag:"Chọn từ",q:`Từ nào có nghĩa “${w[2]}”?`,o:o.map(x=>x[0]),src:o,a:o.indexOf(w),w,f:"rev"}};
 const qIPA=(w,pool)=>{const o=shuf([w,...shuf(pool.filter(x=>x[1]!==w[1])).slice(0,3)]);return{t:"mc",tag:"Phiên âm",q:`Chọn phiên âm đúng của “${w[0]}”`,o:o.map(x=>x[1]),src:o,a:o.indexOf(w),w,f:"ipa"}};
 const qMatch=ws=>{const ix=ws.map((_,i)=>i);return{t:"match",tag:"Nối từ",q:"Nối từ tiếng Anh với nghĩa đúng",sub:"Bấm một từ bên trái, rồi bấm nghĩa của nó bên phải",ws,L:shuf(ix),R:shuf(ix),m:[],sel:null,err:0,f:"match"}};
-const VNRE=/[àáảãạăắằẳẵặâấầẩẫậđèéẻẽẹêếềểễệìíỉĩịòóỏõọôốồổỗộơớờởỡợùúủũụưứừửữựỳýỷỹỵ]/i,isTr=e=>Array.isArray(e)&&e[0]&&e[1]&&VNRE.test(e[1])&&!/→/.test(e[1]);
+const VNRE=/[àáảãạăắằẳẵặâấầẩẫậđèéẻẽẹêếềểễệìíỉĩịòóỏõọôốồổỗộơớờởỡợùúủũụưứừửữựỳýỷỹỵ]/i,isTr=e=>Array.isArray(e)&&e[0]&&e[1]&&VNRE.test(e[1])&&!/→|mẫu:|…|\.\.\./.test(e[1])&&!(/[?]\s*$/.test(e[0])&&!/[?]/.test(e[1]));
 const qTr1=(e,pool)=>{const o=shuf([e,...shuf(pool.filter(x=>isTr(x)&&x[1]!==e[1])).slice(0,3)]);return{t:"mc",tag:"Dịch câu",q:e[0],sub:"Câu này nghĩa là gì?",o:o.map(x=>x[1]),src:o,a:o.indexOf(e),ex:e,f:"tr1"}};
 const qTr2=(e,pool)=>{const o=shuf([e,...shuf(pool.filter(x=>isTr(x)&&x[0]!==e[0])).slice(0,3)]);return{t:"mc",tag:"Dịch câu",q:`Chọn câu tiếng Anh có nghĩa: “${e[1]}”`,o:o.map(x=>x[0]),src:o,a:o.indexOf(e),ex:e,f:"tr2"}};
 function buildQuiz(onlyAdv){
