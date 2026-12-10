@@ -11,7 +11,7 @@ npm i jsdom && node tools/qa.js index.html                     # phải in "erro
 pip install playwright --break-system-packages; python3 tools/qa2.py index.html   # bấm thử toàn bộ web; cần "errors": [] và "overflow": []
 ```
 Mọi file .js dùng chung một phạm vi script → tránh trùng tên `const`. Hàm có thể bọc lại kiểu `const _x=f; f=function(){_x(); …}`.
-Thêm file mới: thêm tên vào danh sách trong `src/build.py` (bài LX thêm sau `lx9.js`).
+Thêm file mới: thêm tên vào danh sách trong `src/build.py` (bài LX thêm sau file lx số lớn nhất).
 
 ## Định dạng nội dung
 - **Bài 5 phần (LX)**: `LX("B2","<tên bài đúng như trong lộ trình>",{v,g,f,e,l})` — xem `src/lx8.js`, `src/lx9.js`.
@@ -27,5 +27,5 @@ Rainie có thể bỏ file `T01.json`…`T20.json` (output script Gemini: `{id, 
 Mỗi lần chạy: kiểm tra IPA/nghĩa/ví dụ, bỏ từ trùng với kho, sửa lỗi, rồi đưa vào web (ví dụ tạo `src/vocabjson.js` đẩy vào KB). Sau khi đã đưa vào, chuyển file sang `vocab/done/`.
 
 ## Tiến độ (cập nhật cuối mỗi lần chạy)
-- LX 5 phần: B1 xong 83/83. B2 xong Unit 49–52 (24 bài). Tiếp theo: B2 Unit 53 (Kinh tế & Thương mại) → Unit 60, rồi C1 Unit 61–72.
+- LX 5 phần: B1 xong 83/83. B2 xong Unit 49–54 (36 bài, file lx8–lx10). Tiếp theo: B2 Unit 55 → Unit 60, rồi C1 Unit 61–72.
 - Chủ đề từ vựng còn mỏng: T01 Bản thân & Gia đình (43), T05 Thời trang (40), T15 Truyền thông (50), T20 Vấn đề toàn cầu (40).

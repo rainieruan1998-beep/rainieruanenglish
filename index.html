@@ -378,6 +378,9 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke
 .tvh{margin:18px 0 8px;font-size:17px}.tvh small{font-weight:600;opacity:.6;font-size:13px}.tvmore{margin-top:10px}
 .tvim p{line-height:1.6}.tvta{width:100%;min-height:150px;margin:10px 0;padding:12px;border-radius:12px;border:1.5px solid var(--line);font:13px/1.5 ui-monospace,monospace;background:var(--surf);color:inherit;box-sizing:border-box}
 .tvfile{cursor:pointer}.tvres{margin-top:12px;padding:12px 14px;border-radius:12px;background:light-dark(#ECFDF3,#053321);color:light-dark(#067647,#6CE9A6);line-height:1.6}.tvres.bad{background:light-dark(#FEF3F2,#55160C);color:light-dark(#B42318,#FDA29B)}.tvnote{font-size:13px;opacity:.75;margin-top:14px}
+.gbtns{display:grid;grid-template-columns:1fr auto;gap:8px}.gbtns .go{width:100%;flex:none;white-space:nowrap}.gbtns .gmany{width:auto;padding:0 16px}.gbtns .go:only-child{grid-column:1/-1}
+.gwish{display:grid;gap:8px}.gwish input{padding:10px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--surf);color:var(--ink);font:inherit}
+.gwl{display:flex;flex-direction:column;gap:4px;padding:0 6px;font-size:12.5px;color:var(--ink)}.gwl span{background:color-mix(in srgb,var(--surf) 70%,transparent);border-radius:10px;padding:4px 10px}
 </style>
 </head>
 <body>
@@ -60145,40 +60148,72 @@ function hqCards(){const R=KB(),nV=Object.keys(fullD()).length,nG=R.g.filter(x=>
  const L2=trk()==="ielts"?ie:life;
  return `<div class="hqh"><h2>Hôm nay học gì?</h2><span class="hqn">— Mỗi ngày một chút, đều đặn là được.</span></div><div class="hqr">${L2.map((c,i)=>{const [act,v]=c[0].split(":");return `<button class="hqc t-${c[1]}" data-act="${act}"${v?` data-v="${v}"`:""} style="--rot:${[-1.2,.8,-.6,1,-.9,.6,-.4,.9][i%8]}deg;animation-delay:${i*.05}s"><span class="tape"></span><span class="stamp">${c[3]}</span><b>${c[4]}</b><small>${c[5]}</small><span class="blob"></span><svg class="hqi" viewBox="0 0 96 96" aria-hidden="true">${HQI[c[2]]}</svg></button>`}).join("")}</div>`}
 
-/* ---------- Vườn hoa: tưới nước bằng XP ---------- */
-const GSTAGE=[[0,"Hạt giống","Gieo xong rồi! Tưới nước để hạt nảy mầm nhé."],[2,"Nảy mầm","Một mầm xanh nhỏ xíu đã nhú lên."],[5,"Cây non","Cây đang lớn, có hai lá đầu tiên."],[9,"Cây lớn","Cây cao hơn rồi, thêm nhiều lá."],[14,"Nụ hoa","Sắp nở rồi, cố thêm chút nữa!"],[20,"Nở hoa","Hoa nở rồi! Bạn học chăm quá 🌸"]];
+/* ---------- Cây điều ước: tưới nước bằng XP, 100 lần tưới thì nở hoa ---------- */
+const GSTAGE=[[0,"Hạt giống","Hạt điều ước đã gieo. Tưới nước để hạt nảy mầm nhé."],[5,"Nảy mầm","Một mầm xanh nhỏ xíu đã nhú lên khỏi đất."],[15,"Cây non","Thân cây đã cứng cáp, có những chiếc lá đầu tiên."],[30,"Cây nhỏ","Tán lá bắt đầu xòe ra, cây lớn từng ngày."],[50,"Cây lớn","Cây cao vượt đầu người, tán lá xanh mát."],[75,"Cây cổ thụ","Rễ to, thân sần sùi, tán rộng như chiếc ô khổng lồ. Sắp nở hoa rồi!"],[100,"Cây điều ước nở hoa","Cả cây nở rộ hoa hồng! Hãy treo một điều ước lên cành 🎋"]];
 const GCOL=[["#F472B6","#FBCFE8"],["#FB923C","#FED7AA"],["#A78BFA","#DDD6FE"],["#FACC15","#FEF08A"],["#F87171","#FECACA"],["#60A5FA","#BFDBFE"]];
-const GPER=10;let GPOP=0;
-function gS(){S.garden=S.garden||{w:0,u:0,f:0};return S.garden}
+const GPER=2,GFREE=20,GMAX=GSTAGE.length-1;let GPOP=0,GWISH=false;
+function gS(){S.garden=S.garden||{w:0,u:0,f:0};S.garden.wl=S.garden.wl||[];return S.garden}
 function gXP(){return Object.values(S.xp||{}).reduce((a,b)=>a+(+b||0),0)}
-function gDrops(){const g=gS();return Math.max(0,3+Math.floor(gXP()/GPER)-g.u)}
+function gDrops(){const g=gS();return Math.max(0,GFREE+Math.floor(gXP()/GPER)-g.u)}
 function gStage(w){let s=0;GSTAGE.forEach((x,i)=>{if(w>=x[0])s=i});return s}
-function gSvg(st,f,big){const [c1,c2]=GCOL[f%GCOL.length],sz=big?150:26,stem=["","M60 92 L60 82","M60 92 L60 70","M60 92 L60 56","M60 92 L60 44","M60 92 L60 42"][st];
- let h=`<svg viewBox="0 0 120 130" width="${sz}" height="${sz*130/120}" aria-hidden="true">`;
- if(big)h+=`<ellipse cx="60" cy="124" rx="40" ry="5" fill="rgba(0,0,0,.07)"/>`;
- h+=`<path d="M30 92 H90 L83 122 H37 Z" fill="#E8956B"/><rect x="26" y="86" width="68" height="10" rx="5" fill="#D97B50"/><ellipse cx="60" cy="88" rx="30" ry="4" fill="#7C4A2D"/>`;
- if(st===0)h+=`<ellipse cx="60" cy="86" rx="5" ry="3.4" fill="#A16207"/><path d="M57 85 q3 -2 6 0" stroke="#FDE68A" stroke-width="1" fill="none"/>`;
- if(st>=1)h+=`<path d="${stem}" stroke="#16A34A" stroke-width="4" stroke-linecap="round" fill="none"/>`;
- if(st===1)h+=`<path d="M60 83 q-9 -7 -12 -2 q6 5 12 2" fill="#4ADE80"/><path d="M60 83 q9 -7 12 -2 q-6 5 -12 2" fill="#22C55E"/>`;
- if(st>=2)h+=`<path d="M60 78 q-16 -10 -20 -2 q9 8 20 2" fill="#4ADE80"/><path d="M60 74 q16 -10 20 -2 q-9 8 -20 2" fill="#22C55E"/>`;
- if(st>=3)h+=`<path d="M60 64 q-14 -9 -18 -2 q8 7 18 2" fill="#22C55E"/><path d="M60 62 q14 -9 18 -2 q-8 7 -18 2" fill="#4ADE80"/>`;
- if(st===4)h+=`<ellipse cx="60" cy="40" rx="7" ry="10" fill="${c1}"/><path d="M53 44 q7 8 14 0 q-2 6 -7 7 q-5 -1 -7 -7" fill="#16A34A"/>`;
- if(st===5){for(let i=0;i<6;i++){const a=i*60;h+=`<ellipse cx="60" cy="27" rx="8" ry="13" fill="${i%2?c1:c2}" stroke="${c1}" stroke-width="1.2" transform="rotate(${a} 60 40)"/>`}
-  h+=`<circle cx="60" cy="40" r="8" fill="#FDE047" stroke="#F59E0B" stroke-width="1.5"/>`;if(big)h+=`<circle cx="57" cy="38" r="1.3" fill="#78350F"/><circle cx="63" cy="38" r="1.3" fill="#78350F"/><path d="M57 42 q3 2.5 6 0" stroke="#78350F" stroke-width="1.2" fill="none" stroke-linecap="round"/>`}
+let GSVGN=0;
+function gBow(x,y,c){return `<g transform="translate(${x} ${y})"><path d="M0 0 C-5 -5 -9 -1 -7 3 C-5 5 -2 3 0 0 Z M0 0 C5 -5 9 -1 7 3 C5 5 2 3 0 0 Z" fill="${c||"#DC2626"}"/><path d="M0 0 l-3 8 M0 0 l3 8" stroke="${c||"#DC2626"}" stroke-width="1.8" stroke-linecap="round"/><circle r="1.6" fill="#991B1B"/></g>`}
+function gStar(x,y,r,c){const pts=[];for(let i=0;i<10;i++){const a=Math.PI/5*i-Math.PI/2,rr=i%2?r*.45:r;pts.push((x+Math.cos(a)*rr).toFixed(1)+","+(y+Math.sin(a)*rr).toFixed(1))}return `<polygon points="${pts.join(" ")}" fill="${c||"#FACC15"}"/>`}
+function gSvg(st,f,big){const [c1,c2]=GCOL[f%GCOL.length],sz=big?150:26,id="g"+(GSVGN++);
+ let h=`<svg viewBox="0 0 120 130" width="${sz}" height="${sz*130/120}" aria-hidden="true"><defs>
+ <radialGradient id="${id}l" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#BEF264"/><stop offset=".45" stop-color="#4ADE80"/><stop offset="1" stop-color="#166534"/></radialGradient>
+ <radialGradient id="${id}d" cx="40%" cy="30%" r="75%"><stop offset="0" stop-color="#86EFAC"/><stop offset=".5" stop-color="#22C55E"/><stop offset="1" stop-color="#14532D"/></radialGradient>
+ <radialGradient id="${id}w" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#FEF9C3" stop-opacity=".95"/><stop offset="1" stop-color="#FEF9C3" stop-opacity="0"/></radialGradient>
+ <linearGradient id="${id}t" x1="0" x2="1"><stop offset="0" stop-color="#5B3418"/><stop offset=".55" stop-color="#9A6233"/><stop offset="1" stop-color="#6B3F1F"/></linearGradient>
+ <linearGradient id="${id}g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#86EFAC"/><stop offset="1" stop-color="#15803D"/></linearGradient></defs>`;
+ if(big)h+=`<ellipse cx="60" cy="124" rx="48" ry="5" fill="rgba(0,0,0,.10)"/>`;
+ if(st<3){h+=`<path d="M14 120 Q60 100 106 120 Z" fill="#8B5A3C"/><path d="M22 118 Q60 104 98 118" stroke="#6B4226" stroke-width="2" fill="none"/>`;
+  if(st>=1)h+=`<path d="M20 119 q4 -6 8 0 M90 119 q4 -6 8 0" stroke="#4ADE80" stroke-width="2.4" fill="none" stroke-linecap="round"/>`}
+ else h+=`<path d="M8 121 Q14 106 60 104 Q106 106 112 121 Z" fill="url(#${id}g)"/><path d="M12 119 l2 -4 l2 4 M24 113 l2 -4 l2 4 M92 113 l2 -4 l2 4 M104 118 l2 -4 l2 4" stroke="#15803D" stroke-width="1.4" fill="none"/>`;
+ if(st===0)h+=`<ellipse cx="60" cy="110" rx="5" ry="3.4" fill="#A16207"/><path d="M57 109 q3 -2 6 0" stroke="#FDE68A" stroke-width="1" fill="none"/><circle cx="68" cy="104" r="1.4" fill="#FDE68A"/>`;
+ if(st===1)h+=`<path d="M60 111 L60 98" stroke="#16A34A" stroke-width="3.5" stroke-linecap="round"/><path d="M60 100 q-10 -8 -14 -2 q7 6 14 2" fill="#4ADE80"/><path d="M60 100 q10 -8 14 -2 q-7 6 -14 2" fill="#22C55E"/>`;
+ if(st===2)h+=`<path d="M60 112 L60 78" stroke="#92400E" stroke-width="4.5" stroke-linecap="round"/><path d="M60 92 l-12 -8" stroke="#92400E" stroke-width="2.5" stroke-linecap="round"/>
+  <circle cx="60" cy="72" r="12" fill="url(#${id}l)"/><circle cx="49" cy="82" r="8" fill="url(#${id}d)"/><circle cx="70" cy="80" r="8" fill="url(#${id}d)"/>`;
+ if(st>=3){const k=st===3?.66:st===4?.84:1;
+  h+=`<g transform="translate(60 112) scale(${k}) translate(-60 -112)">`;
+  /* thân cong có rễ */
+  h+=`<path d="M50 112 C52 98 50 86 54 74 C55 68 52 62 48 56 L54 54 C57 60 59 64 61 66 C64 60 70 56 76 50 L80 54 C74 60 68 66 67 74 C66 86 70 100 72 112 C66 114 56 114 50 112 Z" fill="url(#${id}t)"/>`;
+  h+=`<path d="M53 76 C44 70 36 64 28 58 M67 72 C76 66 84 62 92 56" stroke="url(#${id}t)" stroke-width="3.2" fill="none" stroke-linecap="round"/>`;
+  if(st>=5)h+=`<path d="M50 112 q-8 1 -14 -2 M72 112 q8 1 14 -2" stroke="#6B3F1F" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M58 104 q2 -10 -1 -20 M64 98 q-1 -8 1 -14" stroke="#4A2A12" stroke-width="1.2" fill="none" opacity=".7"/>`;
+  /* tán lá nhiều lớp */
+  const B=[[20,44,12,"d"],[100,42,12,"d"],[32,48,14,"d"],[88,46,14,"d"],[34,30,16,"l"],[86,28,16,"l"],[60,24,22,"l"],[47,40,14,"d"],[74,38,14,"d"],[60,12,10,"l"],[46,17,10,"l"],[74,16,10,"l"]];
+  B.forEach(([x,y,r,t])=>{h+=`<circle cx="${x}" cy="${y}" r="${r}" fill="url(#${id}${t})"/>`});
+  h+=`<circle cx="52" cy="22" r="10" fill="url(#${id}w)"/><circle cx="80" cy="34" r="7" fill="url(#${id}w)"/><circle cx="30" cy="40" r="6" fill="url(#${id}w)"/>`;
+  if(st===4)h+=gStar(70,22,2.4)+gStar(40,46,2);
+  if(st>=5){h+=gStar(48,18,2.8)+gStar(86,28,2.4)+gStar(26,54,2.2)+gStar(66,46,2);
+   h+=`<path d="M28 56 Q50 72 72 58" stroke="#F59E0B" stroke-width="1" fill="none"/>`+[[38,62],[50,65],[62,62]].map(([x,y])=>`<path d="M${x} ${y} l0 5" stroke="#F59E0B" stroke-width="1"/>`+gStar(x,y+7,1.8)).join("")}
+  if(st===6){h+=gBow(58,40)+gBow(86,32)+gBow(30,44)+gBow(46,58)+gBow(78,54);
+   const P=[[44,28],[66,20],[78,48],[38,58],[90,52],[54,40],[24,40],[96,40],[60,8]];
+   P.forEach(([x,y],i)=>{h+=`<g transform="translate(${x} ${y})">${[0,72,144,216,288].map(a=>`<ellipse cx="0" cy="-2.6" rx="1.9" ry="3" fill="${i%2?c1:c2}" transform="rotate(${a})"/>`).join("")}<circle r="1.2" fill="#FDE047"/></g>`});
+   h+=gStar(10,22,3.2,"#FDE047")+gStar(110,14,2.6,"#FDE047")+gStar(104,84,2,"#5EEAD4")+gStar(14,88,2,"#5EEAD4")}
+  h+=`</g>`}
  return h+`</svg>`}
 function gardenCard(){const g=gS(),st=gStage(g.w),dr=gDrops(),nx=GSTAGE[st+1],cur=GSTAGE[st];
- const pct=nx?Math.round((g.w-cur[0])/(nx[0]-cur[0])*100):100,toNext=nx?nx[0]-g.w:0,xpLeft=GPER-(gXP()%GPER);
- const btn=st===5?`<button class="go" data-act="gpick">Hái hoa & gieo hạt mới →</button>`:`<button class="go"${dr?"":" disabled"} data-act="gwater">💧 Tưới nước${dr?` <small>(còn ${dr} giọt)</small>`:""}</button>`;
- return `<div class="tc gdn"><div class="th"><span class="ic" style="font-size:20px">🌱</span>Vườn của mình<small>${g.f?`${g.f} bông đã hái`:"Bông đầu tiên"}</small></div>
+ const pct=nx?Math.round((g.w-cur[0])/(nx[0]-cur[0])*100):100,toNext=nx?nx[0]-g.w:0,xpLeft=GPER-(gXP()%GPER),total=Math.min(100,g.w);
+ let btn;
+ if(st===GMAX)btn=GWISH?`<div class="gwish"><input id="gwi" maxlength="80" placeholder="Viết điều ước của bạn… (vd: Đạt IELTS 7.0)"><button class="go" data-act="gpick">🎋 Treo điều ước & trồng cây mới</button></div>`:`<button class="go" data-act="gwishopen">🎋 Treo điều ước lên cây</button>`;
+ else btn=`<div class="gbtns"><button class="go"${dr?"":" disabled"} data-act="gwater">💧 Tưới${dr?` <small>(còn ${dr} giọt)</small>`:""}</button>${dr>=10?`<button class="go gmany" data-act="gwater10">💧×10</button>`:""}</div>`;
+ const W=g.wl.slice(-3).reverse();
+ return `<div class="tc gdn"><div class="th"><span class="ic" style="font-size:20px">🌳</span>Cây điều ước<small>${g.f?`${g.f} cây đã nở hoa`:"Cây đầu tiên"}</small></div>
  <div class="gbox"><div class="gplant${GPOP?" pop":""}">${GPOP?`<span class="gdrop">💧</span>`:""}${gSvg(st,g.f,1)}</div>
- <div class="ginfo"><b>${cur[1]}</b><p>${cur[2]}</p>${nx?`<div class="pbar"><i style="width:${pct}%"></i></div><small>Còn ${toNext} lần tưới → “${nx[1]}”</small>`:""}
+ <div class="ginfo"><b>${cur[1]}</b><p>${cur[2]}</p><div class="pbar" title="${total}/100 lần tưới"><i style="width:${total}%"></i></div><small>${nx?`Đã tưới ${total}/100 · còn ${toNext} lần → “${nx[1]}”`:"Đã tưới đủ 100/100 lần"}</small>
  <small class="gtip">${dr?`💧 ${dr} giọt · ${GPER} XP = 1 giọt`:`Học thêm <b>${xpLeft} XP</b> để có giọt mới`}</small></div></div>
- ${g.f?`<div class="gshelf">${Array.from({length:Math.min(g.f,12)},(_,i)=>gSvg(5,i,0)).join("")}${g.f>12?`<small>+${g.f-12}</small>`:""}</div>`:""}${btn}</div>`}
+ ${W.length?`<div class="gwl">${W.map(w=>`<span>🎋 ${esc(w)}</span>`).join("")}</div>`:""}
+ ${g.f?`<div class="gshelf">${Array.from({length:Math.min(g.f,12)},(_,i)=>gSvg(6,i,0)).join("")}${g.f>12?`<small>+${g.f-12}</small>`:""}</div>`:""}${btn}</div>`}
+function gWaterN(n){const g=gS();n=Math.min(n,gDrops(),100-g.w);if(n<=0){toast(gDrops()?"Cây đã đủ nước rồi":"Hết nước rồi, học thêm để có giọt mới nhé",lastXY[0],lastXY[1]-10);return}
+ const before=gStage(g.w);g.u+=n;g.w+=n;const after=gStage(g.w);GPOP=1;save();try{sGood()}catch(_){}
+ if(after===GMAX){try{sWin();confetti(lastXY[0],lastXY[1],80)}catch(_){}}
+ toast(after>before?`Cây lên cấp: ${GSTAGE[after][1]}!`:`Đã tưới ${n>1?n+" lần ":""}💧`,lastXY[0],lastXY[1]-10)}
 function gardenAct(a){const g=gS();
- if(a==="gwater"){if(!gDrops()){toast("Hết nước rồi, học thêm để có giọt mới nhé",lastXY[0],lastXY[1]-10);return}
-  const before=gStage(g.w);g.u++;g.w++;const after=gStage(g.w);GPOP=1;save();try{sGood()}catch(_){}
-  toast(after>before?`Cây lên cấp: ${GSTAGE[after][1]}!`:"Đã tưới 💧",lastXY[0],lastXY[1]-10)}
- if(a==="gpick"){g.f++;g.w=0;save();try{sGood()}catch(_){}toast("Đã hái hoa! Gieo hạt mới nha 🌱",lastXY[0],lastXY[1]-10)}
+ if(a==="gwater")gWaterN(1);
+ if(a==="gwater10")gWaterN(10);
+ if(a==="gwishopen"){GWISH=true;gRender();setTimeout(()=>{const i=document.getElementById("gwi");if(i)i.focus()},50);return}
+ if(a==="gpick"){const i=document.getElementById("gwi"),w=(i&&i.value.trim())||"Học tiếng Anh thật giỏi";g.wl.push(w.slice(0,80));g.f++;g.w=0;GWISH=false;save();try{sGood()}catch(_){}toast("Đã treo điều ước! Trồng cây mới nha 🌱",lastXY[0],lastXY[1]-10)}
  gRender();setTimeout(()=>{GPOP=0},700)}
 function gRender(){const el=document.getElementById("gslot");if(el)el.innerHTML=gardenCard()}
 
@@ -63451,6 +63486,283 @@ e:[["mc","The report had many errors. You ___ it more carefully.",["should have 
 ["rw","Failing the exam turned out to be good for me because I changed careers. (blessing in disguise)","Failing the exam was a blessing in disguise because I changed careers.","Thành ngữ."]],
 l:["m","In 2019, a small Vietnamese startup launched a food delivery app that crashed on its very first day. Thousands of users couldn't place orders, and the team received hundreds of angry reviews. Looking back, the founder admits they made several mistakes. 'We should have tested the system with more users before launching,' she explains. 'We must have underestimated the demand, and we overlooked basic security checks.' Instead of blaming the developers, she took responsibility publicly and offered every affected user a discount. The team spent two months reflecting on what went wrong and rebuilding the app. The second launch was a success. 'In a way, the crash was a blessing in disguise,' she says. 'We learned the hard way, but we became a much more resilient company.'",[["What happened on the first day?",["The app crashed","The app won an award","Nobody downloaded it"],0,"Theo bài."],["What did the founder do instead of blaming the developers?",["Fired them","Took responsibility and offered discounts","Closed the company"],1,"Theo bài."],["How does she describe the crash now?",["A disaster","A blessing in disguise","A secret"],1,"Câu cuối."]]]});
 
+/* B2 · Unit 53–54 (12 bài) */
+LX("B2","Khởi nghiệp",{
+v:[["start-up","/ˈstɑːt ʌp/","n","công ty khởi nghiệp","She founded a tech start-up at 25.","Cô ấy lập công ty công nghệ khởi nghiệp năm 25 tuổi.",[]],
+["entrepreneur","/ˌɒntrəprəˈnɜː(r)/","n","doanh nhân khởi nghiệp","Young entrepreneurs need mentors.","Doanh nhân trẻ cần người dẫn dắt.",[["Adj","entrepreneurial","có tinh thần kinh doanh"],["N","entrepreneurship","tinh thần khởi nghiệp"]]],
+["venture capital","/ˌventʃə ˈkæpɪtl/","n","vốn đầu tư mạo hiểm","They raised venture capital to expand.","Họ huy động vốn mạo hiểm để mở rộng.",[]],
+["innovative","/ˈɪnəveɪtɪv/","adj","đổi mới, sáng tạo","The app offers an innovative solution.","Ứng dụng đưa ra giải pháp sáng tạo.",[["N","innovation","sự đổi mới"],["V","innovate","đổi mới"]]],
+["scale up","/ˌskeɪl ˈʌp/","phr v","mở rộng quy mô","It is hard to scale up quickly.","Mở rộng nhanh là rất khó.",[]],
+["profitable","/ˈprɒfɪtəbl/","adj","có lãi","The company became profitable in its third year.","Công ty có lãi vào năm thứ ba.",[["N","profitability","khả năng sinh lời"],["Adj","unprofitable","thua lỗ"]]],
+["pitch","/pɪtʃ/","n, v","bài thuyết trình gọi vốn","Her pitch impressed the investors.","Bài gọi vốn của cô ấy gây ấn tượng với nhà đầu tư.",[]],
+["economic","/ˌiːkəˈnɒmɪk/","adj","thuộc kinh tế","Start-ups drive economic growth.","Khởi nghiệp thúc đẩy tăng trưởng kinh tế.",[["Adj","economical","tiết kiệm"],["N","economy","nền kinh tế"]]]],
+g:["Word Form: cặp tính từ dễ nhầm economic / economical","economic = thuộc về kinh tế; economical = tiết kiệm, ít tốn kém. Cùng gốc nhưng khác nghĩa, không thay thế cho nhau.","economic growth / policy / crisis · an economical car / way of heating",[["The government announced new economic policies to support start-ups.","Chính phủ công bố chính sách kinh tế mới hỗ trợ khởi nghiệp."],["Renting an office is more economical than buying one.","Thuê văn phòng tiết kiệm hơn mua."]],"✗ an economic car (nghĩa sai) → ✓ an economical car."],
+f:["start + up.","entre- (giữa) + prendre (lấy, tiếng Pháp) → người đứng ra làm.","venture (mạo hiểm) + capital (vốn).","in- + nov (mới) → innovative.","scale (quy mô) + up.","profit + -able.","pitch: ném bóng → 'ném' ý tưởng cho nhà đầu tư.","economy → economic (kinh tế) / economical (tiết kiệm)."],
+e:[["mc","Vietnam has seen strong ___ growth in recent years.",["economic","economical","economy"],0,"Thuộc kinh tế."],
+["mc","Electric scooters are an ___ way to get around the city.",["economical","economic","economics"],0,"Tiết kiệm."],
+["mc","After two years, the start-up finally became ___.",["profitable","profit","profitably"],0,"Tính từ."],
+["mc","The founders gave a five-minute ___ to investors.",["pitch","pinch","peach"],0,"Bài gọi vốn."],
+["wf","Silicon Valley is famous for its culture of ___. (INNOVATE)","innovation","Danh từ."],
+["wf","She has a strong ___ spirit. (ENTREPRENEUR)","entrepreneurial","Tính từ."],
+["wf","Many new restaurants are ___ in their first year. (PROFIT)","unprofitable","Phủ định."],
+["wf","Schools should teach ___ to young people. (ENTREPRENEUR)","entrepreneurship","Danh từ."],
+["rw","This car uses very little fuel. (Dùng 'economical')","This car is very economical.","economical = tiết kiệm."],
+["rw","The company grew from 5 to 200 staff in two years. (Dùng 'scale up')","The company scaled up from 5 to 200 staff in two years.","Phrasal verb kinh doanh."]],
+l:["m","Vietnam has one of the most active start-up scenes in Southeast Asia. Young entrepreneurs are building innovative products in areas such as e-commerce, education technology and digital payments. However, starting a business is far from easy. Most founders spend months preparing a pitch before they can attract venture capital, and many start-ups fail because they try to scale up too quickly without a clear path to becoming profitable. Experts say that successful founders share a few habits: they solve a real problem, they listen carefully to customers, and they manage their money in an economical way, especially in the early stages. Importantly, they also learn from failure instead of giving up.",[["What do founders often prepare before attracting venture capital?",["A pitch","A shop","A website only"],0,"Theo bài."],["Why do many start-ups fail?",["They scale up too quickly","They are too small","They hire too few people"],0,"Theo bài."],["How do successful founders manage money early on?",["In an economical way","By borrowing a lot","By spending on advertising"],0,"Theo bài."]]]});
+
+LX("B2","Thị trường & đối thủ",{
+v:[["competitor","/kəmˈpetɪtə(r)/","n","đối thủ cạnh tranh","Our main competitor lowered its prices.","Đối thủ chính đã giảm giá.",[["V","compete","cạnh tranh"],["Adj","competitive","cạnh tranh"],["N","competition","sự cạnh tranh"]]],
+["market share","/ˌmɑːkɪt ˈʃeə(r)/","n","thị phần","They hold 30% of the market share.","Họ nắm 30% thị phần.",[]],
+["target market","/ˌtɑːɡɪt ˈmɑːkɪt/","n","thị trường mục tiêu","Our target market is university students.","Thị trường mục tiêu là sinh viên.",[]],
+["niche","/niːʃ/","n, adj","thị trường ngách","They found a profitable niche.","Họ tìm được ngách sinh lời.",[]],
+["brand loyalty","/ˌbrænd ˈlɔɪəlti/","n","lòng trung thành với thương hiệu","Apple has strong brand loyalty.","Apple có khách hàng rất trung thành.",[]],
+["dominate","/ˈdɒmɪneɪt/","v","thống trị","Two companies dominate the market.","Hai công ty thống trị thị trường.",[["Adj","dominant","chiếm ưu thế"],["N","dominance","sự thống trị"]]],
+["differentiate","/ˌdɪfəˈrenʃieɪt/","v","tạo khác biệt","We must differentiate our product.","Ta phải tạo khác biệt cho sản phẩm.",[["N","differentiation","sự khác biệt hóa"]]],
+["strategic","/strəˈtiːdʒɪk/","adj","chiến lược","It was a strategic decision.","Đó là quyết định chiến lược.",[["N","strategy","chiến lược"],["Adv","strategically","về mặt chiến lược"]]]],
+g:["Word Form: compete / competitive / competition / competitor / competitively","Một gốc tạo nhiều dạng; chọn theo vị trí: động từ, tính từ, danh từ sự việc, danh từ người, trạng từ. Chú ý cặp dễ nhầm competitive (cạnh tranh, có sức cạnh tranh) và competent (có năng lực).","compete (v) · competition (n) · competitor (n người) · competitive (adj) · competitively (adv)",[["The market is highly competitive, so we must price our products competitively.","Thị trường cạnh tranh cao nên phải định giá có sức cạnh tranh."],["Competition from foreign brands has increased.","Cạnh tranh từ thương hiệu ngoại đã tăng."]],"✗ a competition price → ✓ a competitive price."],
+f:["com- + pete (tìm kiếm) → cùng giành.","market + share.","target (mục tiêu) + market.","niche /niːʃ/: hốc tường → khoảng trống nhỏ.","brand + loyalty.","domin (chủ) + -ate.","differ + -entiate.","strategy → strategic (trọng âm -TE-)."],
+e:[["mc","Local coffee chains ___ with international brands.",["compete","competition","competitive"],0,"Động từ."],
+["mc","We offer ___ salaries to attract talent.",["competitive","competent","competing"],0,"Có sức cạnh tranh."],
+["mc","The company found a small but profitable ___.",["niche","nice","notch"],0,"Thị trường ngách."],
+["mc","Two firms ___ the smartphone market.",["dominate","dominant","dominance"],0,"Động từ."],
+["wf","Grab is a major ___ of Be in Vietnam. (COMPETE)","competitor","Người/công ty."],
+["wf","The ___ of online shopping is clear. (DOMINATE)","dominance","Danh từ."],
+["wf","Product ___ is the key to survival. (DIFFERENTIATE)","differentiation","Danh từ."],
+["wf","The store is ___ located near a university. (STRATEGY)","strategically","Trạng từ."],
+["rw","Many companies are fighting for customers in this market. (Dùng 'competition')","There is fierce competition for customers in this market.","Collocation 'fierce competition'."],
+["rw","Our product must be different from theirs. (Dùng 'differentiate')","We must differentiate our product from theirs.","differentiate A from B."]],
+l:["d","Manager: Let's look at the numbers. Our market share fell from 18% to 15% this year.\nAnalyst: Mainly because of the new competitor. They're pricing very competitively.\nManager: Should we cut our prices too?\nAnalyst: I wouldn't. A price war would hurt both of us. We should differentiate instead.\nManager: How?\nAnalyst: Our target market is young professionals. They care about design and fast delivery. We're stronger in both.\nManager: So we focus on quality and service rather than price.\nAnalyst: Exactly. We also have good brand loyalty. Seventy percent of customers buy from us again.\nManager: Good. Let's build a strategic plan around that.",[["How much did market share fall?",["From 18% to 15%","From 30% to 15%","From 15% to 10%"],0,"Theo bài."],["What does the analyst suggest instead of cutting prices?",["Differentiating the product","Closing shops","Hiring more staff"],0,"Theo bài."],["What percentage of customers buy again?",["Fifty","Seventy","Ninety"],1,"Theo bài."]]]});
+
+LX("B2","Tài chính doanh nghiệp",{
+v:[["revenue","/ˈrevənjuː/","n","doanh thu","Revenue rose by 20% last year.","Doanh thu tăng 20% năm ngoái.",[]],
+["expenditure","/ɪkˈspendɪtʃə(r)/","n","chi tiêu, khoản chi","We need to cut expenditure.","Cần cắt giảm chi tiêu.",[["V","expend","chi tiêu"]]],
+["cash flow","/ˈkæʃ fləʊ/","n","dòng tiền","Poor cash flow can kill a business.","Dòng tiền kém có thể giết chết doanh nghiệp.",[]],
+["asset","/ˈæset/","n","tài sản","The company's assets include land and equipment.","Tài sản gồm đất và thiết bị.",[]],
+["liability","/ˌlaɪəˈbɪləti/","n","nợ phải trả","Total liabilities exceed assets.","Tổng nợ vượt tài sản.",[["Adj","liable","chịu trách nhiệm pháp lý"]]],
+["shareholder","/ˈʃeəhəʊldə(r)/","n","cổ đông","Shareholders received a dividend.","Cổ đông nhận cổ tức.",[]],
+["financial","/faɪˈnænʃl/","adj","thuộc tài chính","The financial report is due Friday.","Báo cáo tài chính hạn thứ Sáu.",[["Adv","financially","về tài chính"],["N","finance","tài chính"]]],
+["bankrupt","/ˈbæŋkrʌpt/","adj","phá sản","The firm went bankrupt in 2020.","Công ty phá sản năm 2020.",[["N","bankruptcy","sự phá sản"]]]],
+g:["Word Form: cặp tính từ dễ nhầm historic/historical, sensible/sensitive, financial/fiscal","Cùng gốc nhưng khác nghĩa: historic = quan trọng trong lịch sử; historical = thuộc về lịch sử. sensible = hợp lý; sensitive = nhạy cảm. financial = tài chính nói chung; fiscal = tài khóa (thuế, ngân sách nhà nước).","a historic deal · historical data · a sensible budget · sensitive information · financial report · fiscal year",[["Signing the merger was a historic moment for the company.","Ký sáp nhập là thời khắc lịch sử của công ty."],["Analysts compared this year's revenue with historical data.","Nhà phân tích so sánh doanh thu năm nay với số liệu lịch sử."]],"✗ a sensitive budget → ✓ a sensible budget (ngân sách hợp lý)."],
+f:["re- + venue (đến) → tiền chảy đến.","ex- + pend (cân, trả) + -iture.","cash + flow.","asset: tài sản.","liable → liability.","share + holder.","finance → financial.","bank + rupt (vỡ) → vỡ ngân hàng = phá sản."],
+e:[["mc","Please keep this salary data confidential; it's very ___.",["sensitive","sensible","sensational"],0,"Nhạy cảm."],
+["mc","Cutting unnecessary costs is a ___ decision.",["sensible","sensitive","sensory"],0,"Hợp lý."],
+["mc","The company reported record ___ of $5 million.",["revenue","revenge","review"],0,"Doanh thu."],
+["mc","Our ___ year starts in April.",["fiscal","financial","physical"],0,"Năm tài khóa."],
+["wf","The company filed for ___ last month. (BANKRUPT)","bankruptcy","Danh từ."],
+["wf","She is ___ independent. (FINANCE)","financially","Trạng từ."],
+["wf","Total ___ on marketing doubled. (EXPEND)","expenditure","Danh từ."],
+["wf","Directors may be ___ for the company's debts. (LIABILITY)","liable","Tính từ."],
+["rw","The money coming in and going out is not stable. (Dùng 'cash flow')","The company's cash flow is unstable.","Thuật ngữ."],
+["rw","It was a very important day in the history of the company. (Dùng 'historic')","It was a historic day for the company.","historic = có ý nghĩa lịch sử."]],
+l:["m","Many small businesses fail not because they lack customers but because of poor cash flow. A company can show healthy revenue on paper while having no cash in the bank to pay suppliers or staff. This happens when customers pay late while expenditure, such as rent and salaries, must be paid every month. Financial advisers recommend a few sensible habits: send invoices immediately, agree clear payment terms, and keep a cash reserve covering at least three months of fixed costs. Owners should also understand the difference between assets and liabilities, and review their financial statements every month rather than once a year. These simple steps can prevent a profitable business from suddenly going bankrupt.",[["Why do many small businesses fail, according to the text?",["Poor cash flow","Too many customers","High taxes only"],0,"Câu đầu."],["How many months of fixed costs should a cash reserve cover?",["One","Three","Twelve"],1,"Theo bài."],["How often should owners review financial statements?",["Once a year","Every month","Every week"],1,"Theo bài."]]]});
+
+LX("B2","Ngân sách & đầu tư công",{
+v:[["public spending","/ˌpʌblɪk ˈspendɪŋ/","n","chi tiêu công","Public spending on health has risen.","Chi tiêu công cho y tế đã tăng.",[]],
+["infrastructure","/ˈɪnfrəstrʌktʃə(r)/","n","cơ sở hạ tầng","The government invested in infrastructure.","Chính phủ đầu tư hạ tầng.",[]],
+["allocate","/ˈæləkeɪt/","v","phân bổ","Funds were allocated to education.","Vốn được phân bổ cho giáo dục.",[["N","allocation","sự phân bổ"]]],
+["taxpayer","/ˈtækspeɪə(r)/","n","người nộp thuế","Taxpayers' money must be used wisely.","Tiền thuế phải được dùng khôn ngoan.",[]],
+["deficit","/ˈdefɪsɪt/","n","thâm hụt","The budget deficit grew this year.","Thâm hụt ngân sách tăng năm nay.",[]],
+["transparency","/trænsˈpærənsi/","n","sự minh bạch","Citizens demand transparency.","Người dân đòi minh bạch.",[["Adj","transparent","minh bạch"]]],
+["subsidise","/ˈsʌbsɪdaɪz/","v","trợ cấp","The state subsidises public transport.","Nhà nước trợ giá giao thông công cộng.",[["N","subsidy","khoản trợ cấp"]]],
+["prioritise","/praɪˈɒrətaɪz/","v","ưu tiên","We must prioritise schools and hospitals.","Phải ưu tiên trường học và bệnh viện.",[["N","priority","sự ưu tiên"]]]],
+g:["Word Form: tính từ dễ nhầm -ic / -ical (economic/economical, political/politic, classic/classical)","Hai đuôi tính từ có thể mang nghĩa khác nhau: classic = kinh điển, tiêu biểu; classical = cổ điển (nhạc, văn học). political = thuộc chính trị; politic = khôn ngoan (ít dùng).","a classic example · classical music · political parties · economic policy · economical solution",[["Building metro lines is a classic example of long-term public investment.","Xây metro là ví dụ điển hình của đầu tư công dài hạn."],["Political leaders must explain how taxes are allocated.","Lãnh đạo chính trị phải giải thích thuế được phân bổ thế nào."]],"✗ a classical example → ✓ a classic example."],
+f:["public + spending.","infra- (dưới) + structure.","al- + loc (nơi) → đặt vào chỗ.","tax + payer.","de- + fic (làm) → làm thiếu.","trans- + par (hiện) → nhìn xuyên qua.","subsidy → subsidise.","prior → priority → prioritise."],
+e:[["mc","This bridge is a ___ example of wasted public money.",["classic","classical","classy"],0,"Ví dụ điển hình."],
+["mc","She loves ___ music like Beethoven.",["classical","classic","classified"],0,"Nhạc cổ điển."],
+["mc","The government ___ 20% of the budget to education.",["allocated","located","allowed"],0,"Phân bổ."],
+["mc","Higher spending and lower taxes increased the ___.",["deficit","benefit","profit"],0,"Thâm hụt."],
+["wf","Citizens want more ___ in public spending. (TRANSPARENT)","transparency","Danh từ."],
+["wf","Rice farmers receive government ___. (SUBSIDISE)","subsidies","Danh từ số nhiều."],
+["wf","The ___ of funds was unfair. (ALLOCATE)","allocation","Danh từ."],
+["wf","Healthcare should be a top ___. (PRIORITISE)","priority","Danh từ."],
+["rw","The government gives money so bus tickets are cheaper. (Dùng 'subsidise')","The government subsidises bus tickets.","Động từ."],
+["rw","People should be able to see clearly how tax money is spent. (Dùng 'transparent')","Public spending should be transparent.","Tính từ."]],
+l:["m","How should governments spend taxpayers' money? Most economists agree that public spending on infrastructure, education and healthcare brings long-term benefits, but resources are always limited. When spending is higher than tax revenue, the government runs a budget deficit and must borrow. That is why it needs to prioritise carefully. A classic example is transport: building a metro line costs a lot at first, but it can reduce traffic jams and pollution for decades. Critics argue that big projects are often delayed and go over budget, so they demand greater transparency in how funds are allocated. Some also question whether the state should subsidise certain industries or let the market decide.",[["What happens when spending is higher than tax revenue?",["A budget deficit","A profit","Lower prices"],0,"Theo bài."],["What is given as a classic example?",["Transport and a metro line","Sports stadiums","Military"],0,"Theo bài."],["What do critics demand?",["Greater transparency","Lower salaries","More borrowing"],0,"Theo bài."]]]});
+
+LX("B2","Thương mại quốc tế",{
+v:[["export","/ɪkˈspɔːt/ (v) · /ˈekspɔːt/ (n)","v, n","xuất khẩu","Vietnam exports coffee and electronics.","Việt Nam xuất khẩu cà phê và điện tử.",[["N","exporter","nhà xuất khẩu"]]],
+["import","/ɪmˈpɔːt/ (v) · /ˈɪmpɔːt/ (n)","v, n","nhập khẩu","We import machinery from Japan.","Ta nhập máy móc từ Nhật.",[["N","importer","nhà nhập khẩu"]]],
+["tariff","/ˈtærɪf/","n","thuế quan","New tariffs raised import prices.","Thuế quan mới làm giá nhập khẩu tăng.",[]],
+["trade agreement","/ˈtreɪd əˌɡriːmənt/","n","hiệp định thương mại","Vietnam has signed many trade agreements.","Việt Nam đã ký nhiều hiệp định thương mại.",[]],
+["supply chain","/səˈplaɪ tʃeɪn/","n","chuỗi cung ứng","The pandemic disrupted supply chains.","Đại dịch làm gián đoạn chuỗi cung ứng.",[]],
+["protectionism","/prəˈtekʃənɪzəm/","n","chủ nghĩa bảo hộ","Protectionism can lead to trade wars.","Bảo hộ có thể dẫn tới chiến tranh thương mại.",[["Adj","protectionist","mang tính bảo hộ"]]],
+["comparative advantage","/kəmˌpærətɪv ədˈvɑːntɪdʒ/","n","lợi thế so sánh","Vietnam has a comparative advantage in rice.","Việt Nam có lợi thế so sánh về lúa gạo.",[]],
+["surplus","/ˈsɜːpləs/","n","thặng dư","The country had a trade surplus.","Đất nước có thặng dư thương mại.",[]]],
+g:["Word Form: trọng âm & từ loại (EXport/exPORT, INcrease/inCREASE) + -er/-ism/-ist","Danh từ 2 âm tiết thường nhấn âm 1; động từ nhấn âm 2. Hậu tố -er/-or chỉ người/đơn vị; -ism chỉ học thuyết; -ist chỉ người/tính chất theo học thuyết.","EXport (n) – exPORT (v) · protect → protectionism → protectionist",[["Vietnam's EXports grew strongly, and it plans to exPORT more high-tech goods.","Xuất khẩu của VN tăng mạnh và dự định xuất thêm hàng công nghệ cao."],["Protectionist policies can hurt consumers.","Chính sách bảo hộ có thể gây hại người tiêu dùng."]],"Trong IELTS Speaking, nhấn sai trọng âm EXport/exPORT dễ làm người nghe hiểu sai từ loại."],
+f:["ex- (ra) + port (cảng) → đưa ra cảng.","im- (vào) + port.","tariff: từ gốc Ả Rập 'thông báo'.","trade + agreement.","supply + chain.","protect + -ion + -ism.","comparative (so sánh) + advantage.","sur- (trên) + plus (thêm) → dư ra."],
+e:[["mc","In 'Rice is a major export', the stress is on…",["EX-port","ex-PORT","both equally"],0,"Danh từ → âm 1."],
+["mc","Higher ___ on steel made imports more expensive.",["tariffs","terrific","tariff's"],0,"Thuế quan."],
+["mc","The factory closed because of problems in the ___ chain.",["supply","supplier","supplying"],0,"supply chain."],
+["mc","When exports exceed imports, a country has a trade ___.",["surplus","deficit","debt"],0,"Thặng dư."],
+["wf","Vietnam is a leading ___ of cashew nuts. (EXPORT)","exporter","Đơn vị/người."],
+["wf","Some countries are becoming more ___. (PROTECTIONISM)","protectionist","Tính từ."],
+["wf","Japan is a major ___ of Vietnamese seafood. (IMPORT)","importer","Đơn vị/người."],
+["wf","Free trade increases ___ between countries. (COMPETE)","competition","Danh từ."],
+["rw","Vietnam sells a lot of coffee to other countries. (Dùng 'export')","Vietnam exports a lot of coffee.","Động từ."],
+["rw","Each country should produce what it is relatively best at. (Dùng 'comparative advantage')","Each country should focus on its comparative advantage.","Thuật ngữ kinh tế."]],
+l:["m","International trade has played a central role in Vietnam's development. Since joining the World Trade Organization in 2007, the country has signed numerous trade agreements that reduce tariffs and open new markets. Today Vietnam exports electronics, textiles, footwear, coffee and seafood to countries around the world, and it often records a trade surplus. Economists explain this success partly through comparative advantage: the country has a young workforce, competitive labour costs and an important location in Asian supply chains. However, depending heavily on exports also brings risks. When major economies introduce protectionist measures or when global demand falls, exporters can suffer quickly. That is why many experts recommend moving towards higher-value products and stronger domestic businesses.",[["When did Vietnam join the WTO?",["2001","2007","2015"],1,"Theo bài."],["Which is NOT mentioned as a source of comparative advantage?",["A young workforce","Oil reserves","Location in supply chains"],1,"Theo bài."],["What do experts recommend?",["Moving towards higher-value products","Stopping exports","Raising tariffs"],0,"Câu cuối."]]]});
+
+LX("B2","Tiết kiệm năng lượng & chi phí",{
+v:[["economical","/ˌiːkəˈnɒmɪkl/","adj","tiết kiệm","LED bulbs are more economical.","Bóng LED tiết kiệm hơn.",[["Adv","economically","một cách tiết kiệm; về kinh tế"]]],
+["energy-efficient","/ˌenədʒi ɪˈfɪʃnt/","adj","tiết kiệm năng lượng","Buy energy-efficient appliances.","Mua thiết bị tiết kiệm năng lượng.",[["N","efficiency","hiệu suất"]]],
+["consumption","/kənˈsʌmpʃn/","n","mức tiêu thụ","Electricity consumption peaks in summer.","Tiêu thụ điện đỉnh điểm vào mùa hè.",[["V","consume","tiêu thụ"]]],
+["inverter","/ɪnˈvɜːtə(r)/","n","biến tần (máy lạnh inverter)","Inverter air conditioners use less power.","Máy lạnh inverter tốn ít điện hơn.",[]],
+["standby","/ˈstændbaɪ/","n","chế độ chờ","Devices on standby still use electricity.","Thiết bị ở chế độ chờ vẫn tốn điện.",[]],
+["cut down on","/ˌkʌt ˈdaʊn ɒn/","phr v","cắt giảm","We cut down on air conditioning.","Chúng tôi giảm dùng máy lạnh.",[]],
+["overhead","/ˈəʊvəhed/","n","chi phí cố định","Lower energy bills reduce overheads.","Hóa đơn điện thấp giảm chi phí cố định.",[]],
+["payback period","/ˈpeɪbæk ˌpɪəriəd/","n","thời gian hoàn vốn","The payback period for solar panels is about six years.","Thời gian hoàn vốn pin mặt trời khoảng sáu năm.",[]]],
+g:["Word Form: economic(al)ly, efficient/effective, use/usage","economically = về mặt kinh tế HOẶC một cách tiết kiệm (tùy ngữ cảnh). efficient = hiệu quả về nguồn lực (ít tốn); effective = đạt được mục tiêu.","an efficient machine (ít hao) · an effective campaign (đạt kết quả)",[["The new AC is more efficient: it cools the room with less electricity.","Máy lạnh mới hiệu suất hơn: làm mát với ít điện hơn."],["The energy-saving campaign was effective; bills fell by 15%.","Chiến dịch tiết kiệm điện hiệu quả; hóa đơn giảm 15%."]],"✗ The medicine is very efficient → ✓ The medicine is very effective."],
+f:["economy → economical (tiết kiệm).","energy + efficient.","consume → consumption.","invert (đảo) + -er.","stand + by → đứng chờ.","cut + down + on.","overhead: chi phí 'trên đầu' luôn phải trả.","payback (trả lại) + period."],
+e:[["mc","Turning off lights is a simple but ___ way to save money.",["effective","efficient","effect"],0,"Đạt mục tiêu."],
+["mc","This fridge is very ___; it uses half the power of the old one.",["efficient","effective","efficiency"],0,"Ít tốn năng lượng."],
+["mc","TVs left on ___ still use electricity.",["standby","stand up","stand out"],0,"Chế độ chờ."],
+["mc","We are trying to ___ our electricity use.",["cut down on","cut out of","cut off with"],0,"cut down on."],
+["wf","Household electricity ___ rises in hot weather. (CONSUME)","consumption","Danh từ."],
+["wf","Small cars are cheap to run and very ___. (ECONOMY)","economical","Tiết kiệm."],
+["wf","The factory improved its energy ___ by 20%. (EFFICIENT)","efficiency","Danh từ."],
+["wf","The project is not ___ viable without subsidies. (ECONOMY)","economically","Trạng từ (về kinh tế)."],
+["rw","After six years, the savings will equal the cost of the solar panels. (Dùng 'payback period')","The payback period of the solar panels is six years.","Thuật ngữ."],
+["rw","This method of heating water costs very little. (Dùng 'economical')","This is a very economical way to heat water.","economical = tiết kiệm."]],
+l:["d","Hoa: Our electricity bill was over two million dong last month. I can't believe it.\nMinh: Summer is always the worst. The air conditioner runs all day.\nHoa: Is ours an inverter model?\nMinh: No, it's quite old. An inverter one would be much more efficient.\nHoa: How much would we save?\nMinh: Maybe thirty percent on cooling. The payback period is probably three or four years.\nHoa: That sounds economical in the long run. What else can we do?\nMinh: Set it to 26 degrees instead of 22, and switch devices off at the wall instead of leaving them on standby.\nHoa: Okay. And let's cut down on using the dryer. We can dry clothes in the sun.",[["How much was the electricity bill?",["Over two million dong","One million dong","Five hundred thousand dong"],0,"Theo bài."],["How much could an inverter AC save on cooling?",["Ten percent","Thirty percent","Fifty percent"],1,"Theo bài."],["What temperature does Minh suggest?",["22 degrees","24 degrees","26 degrees"],2,"Theo bài."]]]});
+
+LX("B2","Sức khỏe tinh thần",{
+v:[["mental health","/ˌmentl ˈhelθ/","n","sức khỏe tinh thần","Mental health is as important as physical health.","Sức khỏe tinh thần quan trọng như thể chất.",[]],
+["anxiety","/æŋˈzaɪəti/","n","sự lo âu","Exam anxiety is common among students.","Lo âu thi cử phổ biến ở học sinh.",[["Adj","anxious","lo âu"]]],
+["stigma","/ˈstɪɡmə/","n","sự kỳ thị","There is still a stigma around therapy.","Vẫn có kỳ thị với việc trị liệu tâm lý.",[["V","stigmatise","kỳ thị"]]],
+["counselling","/ˈkaʊnsəlɪŋ/","n","tư vấn tâm lý","The university offers free counselling.","Trường đại học có tư vấn miễn phí.",[["N","counsellor","chuyên viên tư vấn"]]],
+["well-being","/ˌwel ˈbiːɪŋ/","n","sự khỏe mạnh, hạnh phúc","Exercise improves well-being.","Tập thể dục cải thiện sức khỏe tổng thể.",[]],
+["resilience","/rɪˈzɪliəns/","n","khả năng phục hồi","Resilience can be learned.","Khả năng phục hồi có thể học được.",[["Adj","resilient","kiên cường"]]],
+["isolation","/ˌaɪsəˈleɪʃn/","n","sự cô lập","Social isolation affects older people.","Cô lập xã hội ảnh hưởng người cao tuổi.",[["Adj","isolated","bị cô lập"]]],
+["seek help","/siːk ˈhelp/","phr","tìm kiếm sự giúp đỡ","Don't be afraid to seek help.","Đừng ngại tìm sự giúp đỡ.",[]]],
+g:["Bị động tường thuật: It is said that… / S is said to…","Dùng để báo cáo ý kiến chung, nghiên cứu một cách khách quan. Động từ: say, think, believe, report, estimate, know, consider.","It is said/believed that + S + V · S + is said/believed + to V (hiện tại) · S + is said + to have V3 (quá khứ)",[["It is estimated that one in five adults experiences anxiety.","Ước tính cứ năm người lớn có một người gặp lo âu."],["Exercise is known to reduce stress.","Tập thể dục được biết là giúp giảm căng thẳng."]],"Không dùng 'It is said Exercise to reduce…' – chọn MỘT trong hai cấu trúc."],
+f:["mental (tinh thần) + health.","anxious → anxiety (trọng âm -ZAI-).","stigma: vết đánh dấu → kỳ thị.","counsel (lời khuyên) → counselling.","well + being.","re- + sili (bật lại).","isolate → isolation.","seek (tìm) + help."],
+e:[["mc","It ___ that social media can increase anxiety.",["is believed","believes","is believed to"],0,"It is believed that."],
+["mc","Meditation is thought ___ concentration.",["to improve","improving","that improves"],0,"S + is thought + to V."],
+["mc","The singer is said ___ from depression for years.",["to have suffered","to suffer","suffered"],0,"Quá khứ → to have V3."],
+["mc","Many people still feel a ___ about seeing a therapist.",["stigma","stigmata","sigma"],0,"Kỳ thị."],
+["wf","She felt very ___ before the interview. (ANXIETY)","anxious","Tính từ."],
+["wf","Students can talk to a school ___. (COUNSEL)","counsellor","Người."],
+["wf","Living alone in the countryside, he felt ___. (ISOLATION)","isolated","Tính từ."],
+["wf","Building ___ helps young people cope with setbacks. (RESILIENT)","resilience","Danh từ."],
+["rw","People say that walking in nature reduces stress. (It is said that…)","It is said that walking in nature reduces stress.","Bị động tường thuật."],
+["rw","People believe that the pandemic worsened mental health. (The pandemic is believed…)","The pandemic is believed to have worsened mental health.","to have V3."]],
+l:["m","Mental health has become a major topic in recent years, especially among young people. It is estimated that a significant proportion of teenagers experience anxiety or low mood at some point, and the pandemic is believed to have made the situation worse because of social isolation and disrupted routines. In many countries, including Vietnam, there is still a stigma around seeking professional help. Some people worry that others will see them as weak. However, attitudes are changing. More schools and universities now offer free counselling, and public figures speak openly about their experiences. Experts say that small daily habits, such as regular exercise, enough sleep and talking to friends, can improve well-being and build resilience.",[["Why is the pandemic believed to have worsened mental health?",["Social isolation and disrupted routines","Expensive food","Bad weather"],0,"Theo bài."],["What do some people worry about when seeking help?",["Being seen as weak","The cost of travel","Losing their job"],0,"Theo bài."],["Which habit is NOT mentioned?",["Regular exercise","Enough sleep","Playing video games"],2,"Câu cuối."]]]});
+
+LX("B2","Hệ thống y tế",{
+v:[["healthcare system","/ˈhelθkeə ˌsɪstəm/","n","hệ thống y tế","The healthcare system is under pressure.","Hệ thống y tế đang chịu áp lực.",[]],
+["primary care","/ˌpraɪməri ˈkeə(r)/","n","chăm sóc ban đầu","Primary care reduces hospital overcrowding.","Chăm sóc ban đầu giảm quá tải bệnh viện.",[]],
+["overcrowded","/ˌəʊvəˈkraʊdɪd/","adj","quá tải","Central hospitals are overcrowded.","Bệnh viện tuyến trung ương quá tải.",[]],
+["out-of-pocket","/ˌaʊt əv ˈpɒkɪt/","adj","tự chi trả","Out-of-pocket costs are high.","Chi phí tự trả còn cao.",[]],
+["universal","/ˌjuːnɪˈvɜːsl/","adj","toàn dân","The goal is universal health coverage.","Mục tiêu là bao phủ y tế toàn dân.",[]],
+["accessible","/əkˈsesəbl/","adj","dễ tiếp cận","Healthcare must be accessible to all.","Y tế phải dễ tiếp cận với mọi người.",[["N","accessibility","khả năng tiếp cận"],["N","access","sự tiếp cận"]]],
+["referral","/rɪˈfɜːrəl/","n","sự chuyển tuyến","You need a referral to see a specialist.","Cần giấy chuyển tuyến để gặp bác sĩ chuyên khoa.",[["V","refer","chuyển, giới thiệu"]]],
+["shortage","/ˈʃɔːtɪdʒ/","n","sự thiếu hụt","There is a shortage of nurses.","Thiếu điều dưỡng.",[]]],
+g:["Bị động tường thuật với 'It is reported/estimated that' & 'S is expected to'","Văn phong báo chí, học thuật khi nêu số liệu, dự báo.","It is reported/estimated that… · S + is expected/thought + to V · S + is reported + to have V3",[["It is reported that central hospitals treat many patients who could be seen at local clinics.","Theo báo cáo, bệnh viện trung ương khám nhiều bệnh nhân lẽ ra có thể khám ở tuyến cơ sở."],["The shortage of doctors is expected to continue.","Tình trạng thiếu bác sĩ được dự báo sẽ tiếp diễn."]],"Không thêm số liệu không có nguồn vào cấu trúc 'It is reported that…' khi viết IELTS; dùng 'It is widely believed that…' để nêu quan điểm chung."],
+f:["health + care + system.","primary (đầu tiên) + care.","over- + crowded.","out of pocket: lấy từ túi mình.","universe → universal.","access → accessible.","refer → referral (gấp đôi r).","short + -age."],
+e:[["mc","It ___ that rural clinics lack equipment.",["is reported","reports","is reported to"],0,"It is reported that."],
+["mc","The new hospital is expected ___ next year.",["to open","opening","that opens"],0,"to V."],
+["mc","You need a ___ from your local doctor to see a specialist.",["referral","reference","refusal"],0,"Giấy chuyển tuyến."],
+["mc","There is a serious ___ of nurses in rural areas.",["shortage","shortness","shorts"],0,"Thiếu hụt."],
+["wf","Healthcare should be ___ to people in remote areas. (ACCESS)","accessible","Tính từ."],
+["wf","The ___ of medical services has improved. (ACCESSIBLE)","accessibility","Danh từ."],
+["wf","The doctor ___ me to a heart specialist. (REFERRAL)","referred","Quá khứ."],
+["wf","The goal is ___ health coverage. (UNIVERSE)","universal","Tính từ."],
+["rw","People think that the waiting time is too long. (It is thought that…)","It is thought that the waiting time is too long.","Bị động tường thuật."],
+["rw","Patients pay a lot of money themselves. (Dùng 'out-of-pocket')","Patients face high out-of-pocket costs.","Collocation."]],
+l:["m","Vietnam has made impressive progress towards universal health coverage, with the large majority of the population now holding health insurance. However, the system still faces challenges. Central hospitals in big cities are often overcrowded, partly because many patients skip their local clinics and travel straight to famous hospitals, even for minor illnesses. Experts argue that strengthening primary care is the key solution. If local clinics had better equipment and well-trained doctors, patients would trust them more, and a clear referral system could direct serious cases to specialists. Another issue is the shortage of healthcare workers in rural and mountainous areas. In addition, out-of-pocket spending remains relatively high, which can be a heavy burden for poorer families.",[["Why are central hospitals overcrowded?",["Patients skip local clinics","There are too many doctors","Hospitals are free"],0,"Theo bài."],["What do experts see as the key solution?",["Strengthening primary care","Building more central hospitals","Raising prices"],0,"Theo bài."],["Where is the shortage of healthcare workers?",["Big cities","Rural and mountainous areas","Universities"],1,"Theo bài."]]]});
+
+LX("B2","Đạo đức y khoa",{
+v:[["medical ethics","/ˌmedɪkl ˈeθɪks/","n","đạo đức y khoa","Medical ethics guide doctors' decisions.","Đạo đức y khoa định hướng quyết định của bác sĩ.",[]],
+["informed consent","/ɪnˌfɔːmd kənˈsent/","n","sự đồng ý sau khi được thông tin","Surgery requires informed consent.","Phẫu thuật cần sự đồng ý có hiểu biết.",[]],
+["confidentiality","/ˌkɒnfɪˌdenʃiˈæləti/","n","tính bảo mật","Patient confidentiality must be respected.","Phải tôn trọng bảo mật thông tin bệnh nhân.",[["Adj","confidential","bí mật"]]],
+["euthanasia","/ˌjuːθəˈneɪziə/","n","an tử","Euthanasia is illegal in most countries.","An tử là bất hợp pháp ở hầu hết các nước.",[]],
+["dilemma","/dɪˈlemə/","n","tình thế khó xử","Doctors often face ethical dilemmas.","Bác sĩ thường gặp tình huống khó xử về đạo đức.",[]],
+["negligence","/ˈneɡlɪdʒəns/","n","sự tắc trách","The hospital was sued for negligence.","Bệnh viện bị kiện vì tắc trách.",[["Adj","negligent","tắc trách"]]],
+["autonomy","/ɔːˈtɒnəmi/","n","quyền tự quyết","Respect for patient autonomy is essential.","Tôn trọng quyền tự quyết của bệnh nhân là thiết yếu.",[["Adj","autonomous","tự chủ"]]],
+["organ donation","/ˈɔːɡən dəʊˌneɪʃn/","n","hiến tạng","Organ donation saves lives.","Hiến tạng cứu sống nhiều người.",[["N","donor","người hiến"]]]],
+g:["Bị động tường thuật với 'be considered / be thought / be regarded as'","Nêu đánh giá chung trong lập luận đạo đức.","S + is considered (to be) + adj/N · S + is regarded as + N · It is widely accepted that…",[["Informed consent is considered essential in modern medicine.","Đồng ý có hiểu biết được coi là thiết yếu trong y học hiện đại."],["Organ donation is regarded as an act of great generosity.","Hiến tạng được xem là hành động vô cùng cao cả."]],"regard AS + N/adj (có 'as'); consider + (to be) + N/adj (không có 'as')."],
+f:["medical + ethics (luôn có s).","informed (được thông tin) + consent.","confide → confidential → confidentiality.","eu- (tốt) + thanatos (cái chết).","di- + lemma: hai lựa chọn.","neglect → negligence.","auto- (tự) + nomy (luật).","organ + donation."],
+e:[["mc","Patient privacy is considered ___ extremely important.",["to be","as","being as"],0,"consider + to be."],
+["mc","Hippocrates is regarded ___ the father of medicine.",["as","to be as","for"],0,"regard as."],
+["mc","Doctors must keep medical records ___.",["confidential","confident","confidence"],0,"Bí mật."],
+["mc","The family sued the clinic for medical ___.",["negligence","negligible","neglecting"],0,"Tắc trách."],
+["wf","Respecting patient ___ is a key principle. (AUTONOMOUS)","autonomy","Danh từ."],
+["wf","Breaking ___ can end a doctor's career. (CONFIDENTIAL)","confidentiality","Danh từ."],
+["wf","The nurse was found ___ in her duties. (NEGLIGENCE)","negligent","Tính từ."],
+["wf","Blood ___ are always needed. (DONATION)","donors","Người."],
+["rw","Most people accept that doctors should tell patients the truth. (It is widely accepted that…)","It is widely accepted that doctors should tell patients the truth.","Cấu trúc học thuật."],
+["rw","People see organ donation as a gift of life. (regarded as)","Organ donation is regarded as a gift of life.","Bị động."]],
+l:["m","Medical ethics is built on a few key principles. The first is respect for patient autonomy: adults have the right to make decisions about their own bodies, which is why informed consent is required before surgery or clinical treatment. The second is confidentiality. Doctors must protect patients' personal information, and breaking this trust is considered a serious offence. The third is to do good and avoid harm. In practice, these principles sometimes conflict, creating difficult dilemmas. For example, what should a doctor do if a patient refuses a life-saving treatment? Debates about euthanasia and organ donation also show that ethical questions in medicine rarely have simple answers, and they are often influenced by culture, religion and law.",[["Why is informed consent required?",["Because of respect for patient autonomy","Because it is cheap","Because hospitals are busy"],0,"Theo bài."],["What is the second principle mentioned?",["Confidentiality","Efficiency","Speed"],0,"Theo bài."],["What influences ethical questions in medicine?",["Culture, religion and law","Only money","Only technology"],0,"Câu cuối."]]]});
+
+LX("B2","Y học hiện đại",{
+v:[["breakthrough","/ˈbreɪkθruː/","n","bước đột phá","There has been a breakthrough in cancer treatment.","Có bước đột phá trong điều trị ung thư.",[]],
+["vaccine","/ˈvæksiːn/","n","vắc xin","The vaccine was developed in record time.","Vắc xin được phát triển trong thời gian kỷ lục.",[["V","vaccinate","tiêm chủng"],["N","vaccination","sự tiêm chủng"]]],
+["diagnose","/ˈdaɪəɡnəʊz/","v","chẩn đoán","AI can help diagnose diseases earlier.","AI giúp chẩn đoán bệnh sớm hơn.",[["N","diagnosis","sự chẩn đoán"],["Adj","diagnostic","thuộc chẩn đoán"]]],
+["minimally invasive","/ˌmɪnɪməli ɪnˈveɪsɪv/","adj","xâm lấn tối thiểu","Minimally invasive surgery shortens recovery.","Phẫu thuật ít xâm lấn rút ngắn thời gian hồi phục.",[]],
+["genetic","/dʒəˈnetɪk/","adj","thuộc di truyền","Genetic testing can predict some risks.","Xét nghiệm di truyền dự đoán được một số nguy cơ.",[["N","gene","gen"],["N","genetics","di truyền học"]]],
+["antibiotic","/ˌæntibaɪˈɒtɪk/","n","kháng sinh","Overusing antibiotics creates resistance.","Lạm dụng kháng sinh gây kháng thuốc.",[]],
+["life expectancy","/ˈlaɪf ɪkˌspektənsi/","n","tuổi thọ trung bình","Life expectancy has risen significantly.","Tuổi thọ trung bình tăng đáng kể.",[]],
+["telemedicine","/ˈtelimedsn/","n","y tế từ xa","Telemedicine helps rural patients.","Y tế từ xa giúp bệnh nhân nông thôn.",[]]],
+g:["Bị động tường thuật quá khứ: S + is said/believed + to have V3","Khi hành động được tường thuật xảy ra TRƯỚC thời điểm nói.","S + is/are + said/believed/thought + to have + V3",[["Penicillin is believed to have saved millions of lives.","Penicillin được cho là đã cứu hàng triệu người."],["The first vaccine is said to have been developed in the 18th century.","Vắc xin đầu tiên được cho là đã ra đời từ thế kỷ 18."]],"Bị động trong mệnh đề nguyên mẫu: to have BEEN + V3 (vaccine được phát triển)."],
+f:["break + through.","vacca (bò, Latin) → vaccine (từ bệnh đậu bò).","dia- (xuyên) + gnosis (biết).","minimal + invasive (xâm lấn).","gene → genetic.","anti- + bio (sống) → chống vi khuẩn.","life + expectancy (mong đợi).","tele- (xa) + medicine."],
+e:[["mc","Antibiotics are believed ___ modern medicine.",["to have transformed","to transform yesterday","transformed"],0,"Đã xảy ra → to have V3."],
+["mc","The vaccine is said ___ in less than a year.",["to have been developed","to have developed","to be developing"],0,"Bị động quá khứ."],
+["mc","AI tools can ___ eye diseases from photos.",["diagnose","diagnosis","diagnostic"],0,"Động từ."],
+["mc","Overusing antibiotics can lead to ___.",["resistance","resident","resist"],0,"Kháng thuốc."],
+["wf","Early ___ improves survival rates. (DIAGNOSE)","diagnosis","Danh từ."],
+["wf","Children receive free ___ against measles. (VACCINE)","vaccination","Danh từ."],
+["wf","The disease has a ___ cause. (GENE)","genetic","Tính từ."],
+["wf","New ___ tests give results in minutes. (DIAGNOSE)","diagnostic","Tính từ."],
+["rw","People think that clean water has done more for health than any medicine. (Clean water is thought…)","Clean water is thought to have done more for health than any medicine.","to have V3."],
+["rw","Doctors can see patients online. (Dùng 'telemedicine')","Telemedicine allows doctors to see patients online.","Danh từ."]],
+l:["m","Modern medicine has changed human life dramatically. Over the past century, global life expectancy has risen sharply, and vaccines and antibiotics are believed to have saved hundreds of millions of lives. Today, new breakthroughs continue to appear. Genetic testing can identify the risk of certain diseases before symptoms appear, while artificial intelligence is helping doctors diagnose conditions from scans more quickly. Minimally invasive surgery allows patients to recover in days rather than weeks. Telemedicine, which became popular during the pandemic, lets patients in remote areas consult specialists online. However, these advances also raise concerns: new treatments can be extremely expensive, and the overuse of antibiotics has led to drug-resistant infections that are difficult to treat.",[["What are vaccines and antibiotics believed to have done?",["Saved hundreds of millions of lives","Caused new diseases","Reduced life expectancy"],0,"Theo bài."],["What is AI helping doctors do?",["Diagnose conditions from scans","Perform all surgery","Produce vaccines"],0,"Theo bài."],["What has overuse of antibiotics led to?",["Drug-resistant infections","Cheaper medicine","Longer life"],0,"Câu cuối."]]]});
+
+LX("B2","Bảo hiểm y tế",{
+v:[["health insurance","/ˈhelθ ɪnˌʃʊərəns/","n","bảo hiểm y tế","Health insurance covers part of hospital costs.","BHYT chi trả một phần viện phí.",[["V","insure","bảo hiểm"]]],
+["premium","/ˈpriːmiəm/","n","phí bảo hiểm","The monthly premium has gone up.","Phí bảo hiểm hằng tháng tăng.",[]],
+["coverage","/ˈkʌvərɪdʒ/","n","phạm vi bảo hiểm","Check what your coverage includes.","Kiểm tra phạm vi bảo hiểm gồm những gì.",[["V","cover","chi trả"]]],
+["claim","/kleɪm/","n, v","yêu cầu bồi thường","She made a claim after the accident.","Cô ấy yêu cầu bồi thường sau tai nạn.",[]],
+["policyholder","/ˈpɒləsihəʊldə(r)/","n","người được bảo hiểm","Policyholders receive a card.","Người tham gia nhận thẻ.",[]],
+["deductible","/dɪˈdʌktəbl/","n","mức khấu trừ","You pay the deductible first.","Bạn trả mức khấu trừ trước.",[]],
+["pre-existing condition","/ˌpriː ɪɡˌzɪstɪŋ kənˈdɪʃn/","n","bệnh có sẵn","Some plans exclude pre-existing conditions.","Một số gói loại trừ bệnh có sẵn.",[]],
+["reimburse","/ˌriːɪmˈbɜːs/","v","hoàn trả","The insurer reimbursed 80% of the cost.","Bảo hiểm hoàn 80% chi phí.",[["N","reimbursement","sự hoàn trả"]]]],
+g:["be likely / unlikely / bound / due + to V","Diễn tả khả năng hoặc sự chắc chắn trong tương lai một cách trang trọng; tương đương 'It is likely that…'.","S + is (un)likely to + V = It is (un)likely that + S + V · S + is bound to + V (chắc chắn)",[["Premiums are likely to rise as healthcare costs increase.","Phí bảo hiểm có khả năng tăng khi chi phí y tế tăng."],["Without insurance, a serious illness is bound to cause financial hardship.","Không có bảo hiểm, bệnh nặng chắc chắn gây khó khăn tài chính."]],"✗ Premiums are likely rise → ✓ are likely to rise."],
+f:["health + insurance (in- + sure).","premium: phí (cũng = cao cấp).","cover → coverage.","claim: đòi (quyền lợi).","policy (hợp đồng) + holder.","deduct (trừ) + -ible.","pre- + existing + condition.","re- + im- + burse (túi) → trả lại vào túi."],
+e:[["mc","Insurance costs are likely ___ next year.",["to increase","increasing","increase"],0,"be likely to V."],
+["mc","It is ___ that the claim will be approved.",["unlikely","unlike","dislike"],0,"It is unlikely that."],
+["mc","If you don't read the policy, you are ___ to miss important details.",["bound","bind","bounded"],0,"be bound to = chắc chắn."],
+["mc","You must submit a ___ within 30 days of treatment.",["claim","clam","clean"],0,"Yêu cầu bồi thường."],
+["wf","The company will ___ your medical expenses. (REIMBURSEMENT)","reimburse","Động từ."],
+["wf","Check whether your ___ includes dental care. (COVER)","coverage","Danh từ."],
+["wf","You can ___ your house against fire. (INSURANCE)","insure","Động từ."],
+["wf","___ of travel expenses takes two weeks. (REIMBURSE)","Reimbursement","Danh từ."],
+["rw","It is probable that more young people will buy health insurance. (likely)","More young people are likely to buy health insurance.","S + be likely to V."],
+["rw","The insurance company paid back 70% of the bill. (Dùng 'reimburse')","The insurer reimbursed 70% of the bill.","Động từ."]],
+l:["d","Agent: Good morning. How can I help?\nCustomer: I'd like to know more about private health insurance. My company only provides basic coverage.\nAgent: Of course. Our standard plan costs around four hundred thousand dong a month. That's the premium.\nCustomer: What does it cover?\nAgent: Hospital stays, surgery and outpatient visits. We reimburse up to eighty percent of the cost.\nCustomer: Are pre-existing conditions included?\nAgent: Not in the first year, unfortunately. After that, they are likely to be covered, depending on the condition.\nCustomer: And how do I make a claim?\nAgent: Just upload your receipts in our app. Most claims are processed within a week.",[["How much is the standard plan premium?",["About four hundred thousand dong a month","Four million dong a month","Free"],0,"Theo bài."],["What percentage of cost is reimbursed?",["Fifty","Eighty","One hundred"],1,"Theo bài."],["How does the customer make a claim?",["Upload receipts in the app","Visit the office","Send a letter"],0,"Theo bài."]]]});
+
+LX("B2","Thử nghiệm thuốc",{
+v:[["clinical trial","/ˌklɪnɪkl ˈtraɪəl/","n","thử nghiệm lâm sàng","The drug is in phase 3 clinical trials.","Thuốc đang ở thử nghiệm lâm sàng giai đoạn 3.",[]],
+["participant","/pɑːˈtɪsɪpənt/","n","người tham gia","Participants were paid for their time.","Người tham gia được trả công.",[["V","participate","tham gia"]]],
+["placebo","/pləˈsiːbəʊ/","n","giả dược","Half the group received a placebo.","Một nửa nhóm nhận giả dược.",[]],
+["side effect","/ˈsaɪd ɪˌfekt/","n","tác dụng phụ","Common side effects include headaches.","Tác dụng phụ phổ biến gồm đau đầu.",[]],
+["efficacy","/ˈefɪkəsi/","n","hiệu lực (thuốc)","The trial tested the vaccine's efficacy.","Thử nghiệm kiểm tra hiệu lực vắc xin.",[]],
+["approve","/əˈpruːv/","v","phê duyệt","The drug was approved last year.","Thuốc được phê duyệt năm ngoái.",[["N","approval","sự phê duyệt"]]],
+["volunteer","/ˌvɒlənˈtɪə(r)/","n, v","tình nguyện viên","Healthy volunteers took part.","Người tình nguyện khỏe mạnh đã tham gia.",[]],
+["pharmaceutical","/ˌfɑːməˈsuːtɪkl/","adj","thuộc dược phẩm","Pharmaceutical companies fund many trials.","Công ty dược tài trợ nhiều thử nghiệm.",[["N","pharmacy","nhà thuốc"],["N","pharmacist","dược sĩ"]]]],
+g:["Bị động tường thuật tổng hợp (It is said that / S is said to / to have V3 / to be V-ing)","Chọn dạng nguyên mẫu theo thời điểm: to V (đồng thời), to be V-ing (đang diễn ra), to have V3 (đã xảy ra), to have been V3 (bị động đã xảy ra).","S + is reported + to V / to be V-ing / to have V3 / to have been V3",[["The new drug is reported to be working well in early trials.","Thuốc mới được báo cáo là đang cho kết quả tốt ở thử nghiệm đầu."],["Thousands of volunteers are said to have taken part in the study.","Hàng nghìn tình nguyện viên được cho là đã tham gia nghiên cứu."]],"Kiểm tra thời gian: 'last year' → to have V3, 'currently' → to be V-ing."],
+f:["clinic + -al + trial (thử).","participate → participant.","placebo: Latin 'tôi sẽ làm hài lòng'.","side (bên) + effect.","efficacy ≈ effectiveness (trong y học).","approve → approval.","volunteer: tự nguyện.","pharmacy → pharmaceutical (trọng âm -SU-)."],
+e:[["mc","The drug is reported ___ tested on 5,000 people last year.",["to have been","to be","to have"],0,"Bị động, đã xảy ra."],
+["mc","Researchers are said ___ on a new malaria vaccine at the moment.",["to be working","to have worked","to work yesterday"],0,"Đang diễn ra."],
+["mc","Some patients improved even though they only took a ___.",["placebo","placebos effect","plaza"],0,"Giả dược."],
+["mc","The medicine has few ___, such as mild nausea.",["side effects","side affects","sides effect"],0,"Tác dụng phụ."],
+["wf","The drug received government ___ in 2024. (APPROVE)","approval","Danh từ."],
+["wf","More than 1,000 people ___ in the trial. (PARTICIPANT)","participated","Động từ quá khứ."],
+["wf","The ___ industry spends billions on research. (PHARMACY)","pharmaceutical","Tính từ."],
+["wf","The study measured the ___ of the treatment. (EFFECTIVE)","efficacy/effectiveness","Danh từ."],
+["rw","People say that the trial was stopped early because of safety concerns. (The trial is said…)","The trial is said to have been stopped early because of safety concerns.","to have been V3."],
+["rw","Reports say the vaccine protects 90% of people. (The vaccine is reported…)","The vaccine is reported to protect 90% of people.","to V hiện tại."]],
+l:["m","Before a new medicine reaches pharmacies, it must pass several stages of testing. After laboratory research, the drug is tested in clinical trials involving human volunteers. In phase one, a small group of healthy participants helps researchers check safety and side effects. In phase two, a larger group of patients takes part to test whether the drug works and what dose is best. Phase three involves thousands of participants and often compares the new drug with a placebo or an existing treatment to measure its efficacy. Only after reviewing all the evidence can regulators approve the medicine. The whole process is said to take around ten years on average and is very expensive, which partly explains why new drugs are often costly.",[["Who takes part in phase one?",["A small group of healthy participants","Thousands of patients","Only doctors"],0,"Theo bài."],["What does phase three often compare the drug with?",["A placebo or an existing treatment","Food","Vitamins"],0,"Theo bài."],["How long is the whole process said to take on average?",["One year","About ten years","Fifty years"],1,"Câu cuối."]]]});
+
 /* ---------- Phát âm & Nối âm (IPA Lab) ---------- */
 const IPA44=[
 /* [ký hiệu, nhóm, mẹo khẩu hình, [3 từ ví dụ]] */
@@ -66296,7 +66608,7 @@ document.addEventListener("click",ev=>{
   if(["labtab","labsym","labpair","labplay","labreplay","labans","labrec"].includes(a)){labAct(a,t);return}
   if(a==="gcf"){GCF=t.dataset.c;hubGrid();return}
   if(a==="rpf"){RPF=t.dataset.v;rpView();return}
-  if(a==="gwater"||a==="gpick"){gardenAct(a);return}
+  if(["gwater","gwater10","gwishopen","gpick"].includes(a)){gardenAct(a);return}
   if(a==="gtcat"){TMODE="kb";TF="all";KCAT="g";KQ="";GCF=t.dataset.c;go("topics");window.scrollTo(0,0);return}
  if(["gtmix","gtmback","gtmans"].includes(a)){gtMixAct(a,t);return}
  if(["texo","texr","texa"].includes(a)&&typeof texAct==="function"){texAct(a,t);return}

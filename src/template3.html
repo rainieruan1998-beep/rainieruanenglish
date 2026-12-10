@@ -378,6 +378,9 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke
 .tvh{margin:18px 0 8px;font-size:17px}.tvh small{font-weight:600;opacity:.6;font-size:13px}.tvmore{margin-top:10px}
 .tvim p{line-height:1.6}.tvta{width:100%;min-height:150px;margin:10px 0;padding:12px;border-radius:12px;border:1.5px solid var(--line);font:13px/1.5 ui-monospace,monospace;background:var(--surf);color:inherit;box-sizing:border-box}
 .tvfile{cursor:pointer}.tvres{margin-top:12px;padding:12px 14px;border-radius:12px;background:light-dark(#ECFDF3,#053321);color:light-dark(#067647,#6CE9A6);line-height:1.6}.tvres.bad{background:light-dark(#FEF3F2,#55160C);color:light-dark(#B42318,#FDA29B)}.tvnote{font-size:13px;opacity:.75;margin-top:14px}
+.gbtns{display:grid;grid-template-columns:1fr auto;gap:8px}.gbtns .go{width:100%;flex:none;white-space:nowrap}.gbtns .gmany{width:auto;padding:0 16px}.gbtns .go:only-child{grid-column:1/-1}
+.gwish{display:grid;gap:8px}.gwish input{padding:10px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--surf);color:var(--ink);font:inherit}
+.gwl{display:flex;flex-direction:column;gap:4px;padding:0 6px;font-size:12.5px;color:var(--ink)}.gwl span{background:color-mix(in srgb,var(--surf) 70%,transparent);border-radius:10px;padding:4px 10px}
 </style>
 </head>
 <body>
@@ -2382,7 +2385,7 @@ document.addEventListener("click",ev=>{
   if(["labtab","labsym","labpair","labplay","labreplay","labans","labrec"].includes(a)){labAct(a,t);return}
   if(a==="gcf"){GCF=t.dataset.c;hubGrid();return}
   if(a==="rpf"){RPF=t.dataset.v;rpView();return}
-  if(a==="gwater"||a==="gpick"){gardenAct(a);return}
+  if(["gwater","gwater10","gwishopen","gpick"].includes(a)){gardenAct(a);return}
   if(a==="gtcat"){TMODE="kb";TF="all";KCAT="g";KQ="";GCF=t.dataset.c;go("topics");window.scrollTo(0,0);return}
  if(["gtmix","gtmback","gtmans"].includes(a)){gtMixAct(a,t);return}
  if(["texo","texr","texa"].includes(a)&&typeof texAct==="function"){texAct(a,t);return}
