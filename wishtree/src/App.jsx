@@ -71,8 +71,9 @@ const STRINGS = [
   [[220, 292], [276, 300], [338, 304], [400, 306], [462, 304], [524, 300], [580, 292]],
 ];
 const SAG = 16;
-const BASE_WISHES = ["Nói tiếng Anh thật tự tin", "Đạt IELTS 7.0", "Mỗi ngày học 20 từ mới", "Xem phim không cần phụ đề", "Du lịch nước ngoài tự giao tiếp", "Viết email tiếng Anh chuyên nghiệp", "Phỏng vấn tiếng Anh thành công", "Đọc hết một cuốn sách tiếng Anh", "Kết bạn với người nước ngoài", "Kiên trì học mỗi ngày", "Hát trọn bài hát tiếng Anh yêu thích", "Thuyết trình bằng tiếng Anh", "Hiểu podcast tiếng Anh", "Đi du học", "Dạy tiếng Anh cho con", "Đạt B2 trong năm nay"];
-const BASE_TAGS = [[262, 210], [338, 196], [452, 190], [528, 212], [296, 262], [404, 244], [506, 266], [236, 304], [356, 300], [572, 300], [300, 160], [500, 160], [400, 176], [200, 250], [600, 250], [460, 318]];
+const BASE_WISHES = ["Nói tiếng Anh thật tự tin", "Đạt IELTS 7.0", "Mỗi ngày học 20 từ mới", "Xem phim không cần phụ đề", "Du lịch nước ngoài tự giao tiếp", "Viết email tiếng Anh chuyên nghiệp", "Phỏng vấn tiếng Anh thành công", "Đọc hết một cuốn sách tiếng Anh", "Kết bạn với người nước ngoài", "Kiên trì học mỗi ngày", "Hát trọn bài hát tiếng Anh yêu thích", "Thuyết trình bằng tiếng Anh", "Hiểu podcast tiếng Anh", "Đi du học", "Dạy tiếng Anh cho con", "Đạt B2 trong năm nay", "Nghe hiểu người bản xứ", "Phát âm chuẩn như MC", "Có bạn bè khắp thế giới", "Đọc báo tiếng Anh mỗi sáng", "Tự tin gọi điện bằng tiếng Anh", "Viết nhật ký tiếng Anh", "Hiểu lời bài hát yêu thích", "Đi làm ở công ty quốc tế"];
+const TAG_COLORS = [["#f472b6", "#fbcfe8"], ["#facc15", "#fef9c3"], ["#38bdf8", "#e0f2fe"], ["#4ade80", "#dcfce7"], ["#a78bfa", "#ede9fe"], ["#fb923c", "#ffedd5"], ["#2dd4bf", "#ccfbf1"], ["#f87171", "#fee2e2"]];
+const BASE_TAGS = [[262, 210], [338, 196], [452, 190], [528, 212], [296, 262], [404, 244], [506, 266], [236, 304], [356, 300], [572, 300], [300, 160], [500, 160], [400, 176], [200, 250], [600, 250], [460, 318], [270, 182], [530, 184], [428, 272], [372, 272], [320, 214], [480, 214], [228, 276], [572, 276]];
 const EXTRA_TAGS = [[372, 150], [430, 300], [270, 250], [470, 238], [330, 318], [560, 244], [220, 262], [590, 268], [420, 210], [350, 250], [460, 318], [250, 330], [540, 330], [400, 130], [320, 230], [480, 290], [210, 230], [610, 230]];
 const RIBBONS = [[236, 318, 0], [572, 316, 1], [300, 330, 2], [508, 332, 3], [272, 178, 4], [530, 176, 5], [400, 152, 6]];
 const LANTERNS = [[248, 286], [556, 284], [342, 226], [462, 222], [404, 318]];
@@ -143,7 +144,7 @@ function Tree({ g, night, wishes, narrow, onTag }) {
   const scale = 0.32 + 0.68 * sapling;
   const layer = (a, b) => ease(ramp(g, a, b));
   const lDark = layer(0.34, 0.5), lMid = layer(0.42, 0.58), lLight = layer(0.5, 0.64);
-  const tags = [...BASE_TAGS.map((p, i) => ({ p, w: BASE_WISHES[i], mine: false })), ...wishes.slice(0, EXTRA_TAGS.length).map((w, i) => ({ p: EXTRA_TAGS[i], w, mine: true }))];
+  const tags = [...BASE_TAGS.map((p, i) => ({ p, w: BASE_WISHES[i], mine: false, col: i >= 16 ? TAG_COLORS[i - 16] : null })), ...wishes.slice(0, EXTRA_TAGS.length).map((w, i) => ({ p: EXTRA_TAGS[i], w, mine: true }))];
   const glowOp = night ? 0.95 : 0.55;
 
   return (
@@ -285,12 +286,12 @@ function Tree({ g, night, wishes, narrow, onTag }) {
                   </g>
                 ))}
                 {/* thẻ điều ước */}
-                {tags.map(({ p: [x, y], w, mine }, i) => (
-                  <g key={i} className="tag cursor-pointer" onClick={() => onTag && onTag({ w, mine })} style={{ transformOrigin: `${x}px ${y}px`, animationDelay: -(i * 0.53) + "s", opacity: mine ? 1 : ramp(dec, 0.3 + (i % 16) * 0.03, 0.5 + (i % 16) * 0.03) }}>
+                {tags.map(({ p: [x, y], w, mine, col }, i) => (
+                  <g key={i} className="tag cursor-pointer" onClick={() => onTag && onTag({ w, mine })} style={{ transformOrigin: `${x}px ${y}px`, animationDelay: -(i * 0.53) + "s", opacity: mine ? 1 : ramp(dec, 0.3 + (i % 24) * 0.025, 0.5 + (i % 24) * 0.025) }}>
                     <title>{w}</title><rect x={x - 12} y={y} width="24" height="50" fill="transparent" />
                     <line x1={x} y1={y} x2={x} y2={y + 12} stroke="#78350f" strokeWidth="1" />
-                    <rect x={x - 7} y={y + 12} width="14" height="26" rx="1.5" fill={mine ? "#e11d48" : "#dc2626"} stroke="#facc15" strokeWidth="1.1" />
-                    <path d={`M${x - 4} ${y + 19} h8 M${x - 4} ${y + 24} h8 M${x - 4} ${y + 29} h5`} stroke="#fde68a" strokeWidth=".8" />
+                    <rect x={x - 7} y={y + 12} width="14" height="26" rx="1.5" fill={col ? col[0] : mine ? "#e11d48" : "#dc2626"} stroke={col ? "#fff" : "#facc15"} strokeWidth="1.1" />
+                    <path d={`M${x - 4} ${y + 19} h8 M${x - 4} ${y + 24} h8 M${x - 4} ${y + 29} h5`} stroke={col ? col[1] : "#fde68a"} strokeWidth=".8" />
                     <path d={`M${x - 3} ${y + 38} l-1 7 M${x} ${y + 38} l0 8 M${x + 3} ${y + 38} l1 7`} stroke="#facc15" strokeWidth="1.1" strokeLinecap="round" />
                   </g>
                 ))}
@@ -385,7 +386,7 @@ function Fairy() {
       {/* kẹp tóc ngôi sao */}
       <path d="M96 32 l2.4 5.4 5.8 .6 -4.4 3.9 1.3 5.7 -5.1 -3 -5.1 3 1.3 -5.7 -4.4 -3.9 5.8 -.6 Z" fill="#fde047" stroke="#ca8a04" strokeWidth=".8" />
     </svg>
-    <span className="-mt-1 rounded-full bg-gradient-to-r from-pink-400 to-violet-400 px-3 py-0.5 text-xs font-extrabold text-white shadow">Tiên Rainie</span>
+    <span className="-mt-1 rounded-full bg-gradient-to-r from-pink-400 to-violet-400 px-3 py-0.5 text-xs font-extrabold text-white shadow">Rainie</span>
     </div>
   );
 }
@@ -402,7 +403,7 @@ function MagicPopup({ sel, onClose }) {
         <div className="pointer-events-auto flex flex-col sm:flex-row items-center sm:items-end gap-1 magic-in">
           <Fairy />
           <div className="glass !rounded-2xl px-5 py-4 max-w-xs text-white relative sm:mb-6 text-center sm:text-left">
-            <div className="text-[11px] font-semibold text-pink-200">Tiên Rainie vẫy đũa thần và hô:</div>
+            <div className="text-[11px] font-semibold text-pink-200">Rainie vẫy đũa thần và hô:</div>
             <div className="text-xl font-extrabold text-amber-200 tracking-wide">✨ {spell} ✨</div>
             <div className="text-[11px] font-semibold uppercase tracking-wider text-pink-200 mt-1">🏮 {sel.mine ? "Điều ước của bạn" : "Điều ước trên cây"}</div>
             <div className="text-lg font-bold leading-snug mt-0.5">“{sel.w}”</div>
