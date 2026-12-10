@@ -15,9 +15,9 @@ def scope(sel):
     parts=[]
     for x in sel.split(','):
         x=x.strip()
-        if x.startswith('#wtroot') or x.startswith('@') or x in('html','body','#root') or x.startswith(('from','to')) or re.match(r'^\d',x): parts.append(x)
-        elif x.startswith(('html','body','#root')): parts.append('#wtroot')
-        else: parts.append('#wtroot '+x)
+        if x.startswith('.wtr') or x.startswith('@') or x in('html','body','#root') or x.startswith(('from','to')) or re.match(r'^\d',x): parts.append(x)
+        elif x.startswith(('html','body','#root')): parts.append('.wtr')
+        else: parts.append('.wtr '+x)
     return ','.join(parts)
 res='';depth_kf=False
 for m in re.finditer(r'([^{}]+)\{([^{}]*)\}|(@[^{]+\{)|(\})',css):

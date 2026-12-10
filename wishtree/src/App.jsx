@@ -142,7 +142,7 @@ function DaySky() {
 }
 
 /* ---------------- Cây ---------------- */
-function Tree({ g, night, wishes, narrow, onTag, fairy, onFairy }) {
+export function Tree({ g, night, wishes, narrow, onTag, fairy, onFairy, thumb }) {
   const st = stageOf(g);
   const sapling = ease(ramp(g, 0.3, 0.62));       // thân + cành lớn dần
   const mature = ramp(g, 0.55, 0.7);              // bồn đá, biển gỗ
@@ -154,7 +154,7 @@ function Tree({ g, night, wishes, narrow, onTag, fairy, onFairy }) {
   const glowOp = night ? 0.95 : 0.55;
 
   return (
-    <svg viewBox={narrow ? "50 -60 700 660" : "0 -70 800 670"} className={narrow ? "absolute left-0 right-0 w-full" : "absolute inset-0 w-full h-full"} style={narrow ? { top: 120, height: "calc(100% - 300px)" } : undefined} preserveAspectRatio="xMidYMax meet" role="img" aria-label={`Cây điều ước – giai đoạn ${STAGES[st].name}`}>
+    <svg viewBox={thumb ? "30 -70 740 640" : narrow ? "50 -60 700 660" : "0 -70 800 670"} className={thumb ? "w-full h-full" : narrow ? "absolute left-0 right-0 w-full" : "absolute inset-0 w-full h-full"} style={!thumb && narrow ? { top: 120, height: "calc(100% - 300px)" } : undefined} preserveAspectRatio="xMidYMax meet" role="img" aria-label={`Cây điều ước – giai đoạn ${STAGES[st].name}`}>
       <defs>
         <linearGradient id="mound" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#7bc752" /><stop offset="1" stopColor="#2e6f3e" /></linearGradient>
         <linearGradient id="bark" x1="0" x2="1"><stop offset="0" stopColor="#5a3418" /><stop offset=".45" stopColor="#9a6233" /><stop offset=".7" stopColor="#8a5528" /><stop offset="1" stopColor="#4a2a12" /></linearGradient>
@@ -322,8 +322,8 @@ function Tree({ g, night, wishes, narrow, onTag, fairy, onFairy }) {
           </g>
         </g>
       )}
-      {fairy.burst && <StarBurst key={fairy.burst.k} x={fairy.burst.x} y={fairy.burst.y} />}
-      {g >= 0.62 && <SceneFairy x={fairy.x} y={fairy.y} waving={fairy.waving} onClick={onFairy} />}
+      {fairy && fairy.burst && <StarBurst key={fairy.burst.k} x={fairy.burst.x} y={fairy.burst.y} />}
+      {!thumb && g >= 0.62 && <SceneFairy x={fairy.x} y={fairy.y} waving={fairy.waving} onClick={onFairy} />}
     </svg>
   );
 }
@@ -485,7 +485,7 @@ export default function App(props = {}) {
           ) : (
             <>
               {emb && info && !info.canHang && <span className="text-[13px] font-semibold text-white">💧 {info.drops} giọt · {info.w}/100</span>}
-              {emb && info && !info.canHang && <button className="gbtn" disabled={!info.drops} onClick={() => { const n = props.onWater ? props.onWater(10) : null; if (n) { setInfo(n); setG(Math.min(1, n.w / 100)); } }}>💧 Tưới ×10</button>}
+              {emb && info && !info.canHang && <button className="gbtn" disabled={!info.drops} onClick={() => { const n = props.onWater ? props.onWater(10) : null; if (n) { setInfo(n); setG(n.g ?? Math.min(1, n.w / 100)); } }}>💧 Tưới ×10</button>}
               <button className="gbtn bg-rose-500/90 border-rose-300 disabled:opacity-50" disabled={emb && info && !info.canHang} title={emb && info && !info.canHang ? "Tưới đủ 100 lần để nhận 1 điều ước" : ""} onClick={() => setAsking(true)}>🏮 {emb && info && !info.canHang ? "Tưới đủ 100 lần để treo điều ước" : "Treo thêm điều ước"}{!emb && wishes.length ? ` (${wishes.length})` : ""}</button>
             </>
           )}
