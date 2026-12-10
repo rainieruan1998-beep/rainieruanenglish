@@ -1,5 +1,5 @@
 /* ---------- Cây điều ước: tưới nước bằng XP, 100 lần tưới thì nở hoa ---------- */
-const GSTAGE=[[0,"Hạt giống","Hạt điều ước đã gieo. Tưới nước để hạt nảy mầm nhé."],[5,"Nảy mầm","Một mầm xanh nhỏ xíu đã nhú lên khỏi đất."],[15,"Cây non","Thân cây đã cứng cáp, có những chiếc lá đầu tiên."],[30,"Cây nhỏ","Tán lá bắt đầu xòe ra, cây lớn từng ngày."],[50,"Cây lớn","Cây cao vượt đầu người, tán lá xanh mát."],[75,"Cây cổ thụ","Rễ to, thân sần sùi, tán rộng như chiếc ô khổng lồ. Sắp nở hoa rồi!"],[100,"Cây điều ước nở hoa","Cả cây nở rộ hoa hồng! Hãy treo một điều ước lên cành 🎋"]];
+const GSTAGE=[[0,"Hạt giống","Hạt điều ước đã gieo. Tưới nước để hạt nảy mầm nhé."],[5,"Nảy mầm","Một mầm xanh nhỏ xíu đã nhú lên khỏi đất."],[15,"Cây non","Thân cây đã cứng cáp, có những chiếc lá đầu tiên."],[30,"Cây nhỏ","Tán lá bắt đầu xòe ra, cây lớn từng ngày."],[50,"Cây lớn","Cây cao vượt đầu người, tán lá xanh mát."],[75,"Cây cổ thụ","Rễ to, thân sần sùi, tán rộng như chiếc ô khổng lồ. Sắp nở hoa rồi!"],[100,"Cây điều ước nở hoa","Cả cây nở rộ hoa, những dải vải đỏ điều ước tung bay! Hãy buộc điều ước của bạn lên cành 🎋"]];
 const GCOL=[["#F472B6","#FBCFE8"],["#FB923C","#FED7AA"],["#A78BFA","#DDD6FE"],["#FACC15","#FEF08A"],["#F87171","#FECACA"],["#60A5FA","#BFDBFE"]];
 const GPER=2,GFREE=20,GMAX=GSTAGE.length-1;let GPOP=0,GWISH=false;
 function gS(){S.garden=S.garden||{w:0,u:0,f:0};S.garden.wl=S.garden.wl||[];return S.garden}
@@ -7,6 +7,8 @@ function gXP(){return Object.values(S.xp||{}).reduce((a,b)=>a+(+b||0),0)}
 function gDrops(){const g=gS();return Math.max(0,GFREE+Math.floor(gXP()/GPER)-g.u)}
 function gStage(w){let s=0;GSTAGE.forEach((x,i)=>{if(w>=x[0])s=i});return s}
 let GSVGN=0;
+function gRib(x,y,l,c){c=c||"#DC2626";const sw=(l*.18).toFixed(1),e=(y+l).toFixed(1);
+ return `<g><path d="M${x-1.3} ${y} C${x-1.3+(+sw)} ${y+l*.35} ${x-1.8-(+sw)} ${y+l*.7} ${x-0.6} ${e} L${x+0.6} ${(+e-1.6).toFixed(1)} L${x+1.9} ${e} C${x+0.6-(+sw)} ${y+l*.7} ${x+1.3+(+sw)} ${y+l*.35} ${x+1.3} ${y} Z" fill="${c}"/><path d="M${x+0.3} ${y+1.5} C${x+0.3+(+sw)*.8} ${y+l*.35} ${x-(+sw)*.8} ${y+l*.6} ${x+0.2} ${(y+l*.85).toFixed(1)}" stroke="#FCA5A5" stroke-width=".6" fill="none" opacity=".7"/><rect x="${x-2.2}" y="${y-1.2}" width="4.4" height="2.2" rx="1" fill="#7F1D1D"/></g>`}
 function gBow(x,y,c){return `<g transform="translate(${x} ${y})"><path d="M0 0 C-5 -5 -9 -1 -7 3 C-5 5 -2 3 0 0 Z M0 0 C5 -5 9 -1 7 3 C5 5 2 3 0 0 Z" fill="${c||"#DC2626"}"/><path d="M0 0 l-3 8 M0 0 l3 8" stroke="${c||"#DC2626"}" stroke-width="1.8" stroke-linecap="round"/><circle r="1.6" fill="#991B1B"/></g>`}
 function gStar(x,y,r,c){const pts=[];for(let i=0;i<10;i++){const a=Math.PI/5*i-Math.PI/2,rr=i%2?r*.45:r;pts.push((x+Math.cos(a)*rr).toFixed(1)+","+(y+Math.sin(a)*rr).toFixed(1))}return `<polygon points="${pts.join(" ")}" fill="${c||"#FACC15"}"/>`}
 function gSvg(st,f,big){const [c1,c2]=GCOL[f%GCOL.length],sz=big?230:30,id="g"+(GSVGN++);
@@ -49,7 +51,7 @@ function gSvg(st,f,big){const [c1,c2]=GCOL[f%GCOL.length],sz=big?230:30,id="g"+(
   if(st===4)h+=gStar(70,18,2.4)+gStar(40,44,2);
   if(st>=5){h+=gStar(46,14,2.8)+gStar(92,22,2.4)+gStar(22,46,2.2)+gStar(68,42,2);
    h+=`<path d="M28 58 Q50 72 74 58" stroke="#F59E0B" stroke-width="1" fill="none"/>`+[[38,63],[50,66],[62,63]].map(([x,y])=>`<path d="M${x} ${y} l0 5" stroke="#F59E0B" stroke-width="1"/>`+gStar(x,y+7,1.8)).join("")}
-  if(st===6){h+=gBow(58,36)+gBow(88,32)+gBow(28,46)+gBow(46,56)+gBow(80,56);
+  if(st===6){h+=[[22,56,16],[32,60,20],[44,60,14],[54,56,22],[66,60,18],[76,60,23],[88,58,15],[98,56,19],[106,54,12],[40,44,12],[84,44,13]].map(([x,y,l],i)=>gRib(x,y,l,i%3===2?"#B91C1C":"#DC2626")).join("");
    const P=[[44,26],[68,18],[80,46],[36,56],[98,52],[56,46],[22,42],[104,42],[60,8],[30,26],[92,14]];
    P.forEach(([x,y],i)=>{h+=`<g transform="translate(${x} ${y})">${[0,72,144,216,288].map(a=>`<ellipse cx="0" cy="-2.6" rx="1.9" ry="3" fill="${i%2?c1:c2}" transform="rotate(${a})"/>`).join("")}<circle r="1.2" fill="#FDE047"/></g>`});
    h+=gStar(8,20,3.2,"#FDE047")+gStar(114,12,2.6,"#FDE047")+gStar(108,84,2,"#5EEAD4")+gStar(12,86,2,"#5EEAD4")}
@@ -58,7 +60,7 @@ function gSvg(st,f,big){const [c1,c2]=GCOL[f%GCOL.length],sz=big?230:30,id="g"+(
 function gardenCard(){const g=gS(),st=gStage(g.w),dr=gDrops(),nx=GSTAGE[st+1],cur=GSTAGE[st];
  const pct=nx?Math.round((g.w-cur[0])/(nx[0]-cur[0])*100):100,toNext=nx?nx[0]-g.w:0,xpLeft=GPER-(gXP()%GPER),total=Math.min(100,g.w);
  let btn;
- if(st===GMAX)btn=GWISH?`<div class="gwish"><input id="gwi" maxlength="80" placeholder="Viết điều ước của bạn… (vd: Đạt IELTS 7.0)"><button class="go" data-act="gpick">🎋 Treo điều ước & trồng cây mới</button></div>`:`<button class="go" data-act="gwishopen">🎋 Treo điều ước lên cây</button>`;
+ if(st===GMAX)btn=GWISH?`<div class="gwish"><input id="gwi" maxlength="80" placeholder="Viết điều ước của bạn… (vd: Đạt IELTS 7.0)"><button class="go" data-act="gpick">🎋 Buộc điều ước & trồng cây mới</button></div>`:`<button class="go" data-act="gwishopen">🎋 Buộc dải điều ước lên cây</button>`;
  else btn=`<div class="gbtns"><button class="go"${dr?"":" disabled"} data-act="gwater">💧 Tưới${dr?` <small>(còn ${dr} giọt)</small>`:""}</button>${dr>=10?`<button class="go gmany" data-act="gwater10">💧×10</button>`:""}</div>`;
  const W=g.wl.slice(-3).reverse();
  return `<div class="tc gdn"><div class="th"><span class="ic" style="font-size:20px">🌳</span>Cây điều ước<small>${g.f?`${g.f} cây đã nở hoa`:"Cây đầu tiên"}</small></div>
