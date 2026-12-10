@@ -26,5 +26,5 @@ body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background
 .tag{animation:tag 2.4s ease-in-out infinite alternate}
 @keyframes tag{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}
 .ribbon{animation:ribbon 2.8s ease-in-out infinite alternate}
-@keyframes ribbon{0%{transform:rotate(-9deg) skewX(4deg)}100%{transform:rotate(11deg) skewX(-5deg)}}
+@keyframes ribbon{0%{transform:rotate(-3deg) skewX(2deg)}100%{transform:rotate(4deg) skewX(-2.5deg)}}
 @media (prefers-reduced-motion:reduce){.twinkle,.pulse,.shoot,.cloud,.sway,.sway-sm,.sway-leaf,.sway-leaf2,.sway-leaf3,.tag,.ribbon{animation:none!important}}
