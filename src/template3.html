@@ -88,7 +88,7 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke
 .kpcard .kc{animation:none}.kpcard .kft{display:none}
 @media(max-width:860px){.kpw{grid-template-columns:1fr}}
 .gdn{background:var(--grn)}
-.gbox{display:grid;grid-template-columns:150px 1fr;gap:12px;align-items:center;background:color-mix(in srgb,var(--surf) 75%,transparent);border-radius:20px;padding:10px 14px 10px 6px}
+.gbox{display:grid;grid-template-columns:230px 1fr;gap:12px;align-items:center;background:color-mix(in srgb,var(--surf) 75%,transparent);border-radius:20px;padding:10px 14px 10px 6px}
 .gplant{position:relative;display:grid;place-items:center}
 .gplant.pop svg{animation:gpop .6s ease}
 @keyframes gpop{0%{transform:scale(1)}40%{transform:scale(1.08) rotate(-2deg)}100%{transform:scale(1)}}
@@ -98,7 +98,7 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke
 .ginfo .pbar{margin-top:4px}
 .gshelf{display:flex;flex-wrap:wrap;gap:2px;align-items:flex-end;padding:0 6px}.gshelf small{font-size:12px;color:var(--mute);margin-left:4px}
 .tc .go[disabled]{opacity:.55;cursor:not-allowed}
-@media (max-width:520px){.gbox{grid-template-columns:110px 1fr}.gbox svg{width:110px;height:auto}}
+@media (max-width:620px){.gbox{grid-template-columns:1fr}.gbox svg{width:220px;height:auto}.ginfo{text-align:left}}
 .rpf{margin:14px 0 4px}
 .ugh{grid-column:1/-1;position:relative;z-index:1;display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;background:var(--page,#F7F1E6);border:2px dashed color-mix(in srgb,var(--ok) 35%,var(--line));border-radius:20px;padding:12px 18px;margin:14px 0 4px}
 .ugh b{font-size:17px;letter-spacing:-.01em}.ugh small{font-size:13px;color:var(--mute);font-weight:600}
@@ -185,8 +185,8 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke
 .today .go{min-height:42px;font-size:14.5px}
 .today .bar{height:10px;margin:0 2px}
 .today .xpb i{background:#F59E0B}
-.today .gbox{grid-template-columns:84px 1fr;gap:10px;padding:10px 12px 10px 6px;border-radius:16px}
-.today .gbox svg{width:80px}
+.today .gbox{grid-template-columns:1fr;gap:6px;padding:8px 14px 12px;border-radius:16px}
+.today .gbox svg{width:min(240px,100%);height:auto}
 .today .ginfo b{font-size:15px}
 .today .ginfo p{font-size:13px;margin:2px 0 6px;line-height:1.45}
 .today .ginfo small{font-size:12px;margin-top:4px;line-height:1.4}

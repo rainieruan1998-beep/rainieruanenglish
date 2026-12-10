@@ -88,7 +88,7 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke
 .kpcard .kc{animation:none}.kpcard .kft{display:none}
 @media(max-width:860px){.kpw{grid-template-columns:1fr}}
 .gdn{background:var(--grn)}
-.gbox{display:grid;grid-template-columns:150px 1fr;gap:12px;align-items:center;background:color-mix(in srgb,var(--surf) 75%,transparent);border-radius:20px;padding:10px 14px 10px 6px}
+.gbox{display:grid;grid-template-columns:230px 1fr;gap:12px;align-items:center;background:color-mix(in srgb,var(--surf) 75%,transparent);border-radius:20px;padding:10px 14px 10px 6px}
 .gplant{position:relative;display:grid;place-items:center}
 .gplant.pop svg{animation:gpop .6s ease}
 @keyframes gpop{0%{transform:scale(1)}40%{transform:scale(1.08) rotate(-2deg)}100%{transform:scale(1)}}
@@ -98,7 +98,7 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke
 .ginfo .pbar{margin-top:4px}
 .gshelf{display:flex;flex-wrap:wrap;gap:2px;align-items:flex-end;padding:0 6px}.gshelf small{font-size:12px;color:var(--mute);margin-left:4px}
 .tc .go[disabled]{opacity:.55;cursor:not-allowed}
-@media (max-width:520px){.gbox{grid-template-columns:110px 1fr}.gbox svg{width:110px;height:auto}}
+@media (max-width:620px){.gbox{grid-template-columns:1fr}.gbox svg{width:220px;height:auto}.ginfo{text-align:left}}
 .rpf{margin:14px 0 4px}
 .ugh{grid-column:1/-1;position:relative;z-index:1;display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;background:var(--page,#F7F1E6);border:2px dashed color-mix(in srgb,var(--ok) 35%,var(--line));border-radius:20px;padding:12px 18px;margin:14px 0 4px}
 .ugh b{font-size:17px;letter-spacing:-.01em}.ugh small{font-size:13px;color:var(--mute);font-weight:600}
@@ -185,8 +185,8 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke
 .today .go{min-height:42px;font-size:14.5px}
 .today .bar{height:10px;margin:0 2px}
 .today .xpb i{background:#F59E0B}
-.today .gbox{grid-template-columns:84px 1fr;gap:10px;padding:10px 12px 10px 6px;border-radius:16px}
-.today .gbox svg{width:80px}
+.today .gbox{grid-template-columns:1fr;gap:6px;padding:8px 14px 12px;border-radius:16px}
+.today .gbox svg{width:min(240px,100%);height:auto}
 .today .ginfo b{font-size:15px}
 .today .ginfo p{font-size:13px;margin:2px 0 6px;line-height:1.45}
 .today .ginfo small{font-size:12px;margin-top:4px;line-height:1.4}
@@ -60159,7 +60159,7 @@ function gStage(w){let s=0;GSTAGE.forEach((x,i)=>{if(w>=x[0])s=i});return s}
 let GSVGN=0;
 function gBow(x,y,c){return `<g transform="translate(${x} ${y})"><path d="M0 0 C-5 -5 -9 -1 -7 3 C-5 5 -2 3 0 0 Z M0 0 C5 -5 9 -1 7 3 C5 5 2 3 0 0 Z" fill="${c||"#DC2626"}"/><path d="M0 0 l-3 8 M0 0 l3 8" stroke="${c||"#DC2626"}" stroke-width="1.8" stroke-linecap="round"/><circle r="1.6" fill="#991B1B"/></g>`}
 function gStar(x,y,r,c){const pts=[];for(let i=0;i<10;i++){const a=Math.PI/5*i-Math.PI/2,rr=i%2?r*.45:r;pts.push((x+Math.cos(a)*rr).toFixed(1)+","+(y+Math.sin(a)*rr).toFixed(1))}return `<polygon points="${pts.join(" ")}" fill="${c||"#FACC15"}"/>`}
-function gSvg(st,f,big){const [c1,c2]=GCOL[f%GCOL.length],sz=big?150:26,id="g"+(GSVGN++);
+function gSvg(st,f,big){const [c1,c2]=GCOL[f%GCOL.length],sz=big?230:30,id="g"+(GSVGN++);
  let h=`<svg viewBox="0 0 120 130" width="${sz}" height="${sz*130/120}" aria-hidden="true"><defs>
  <radialGradient id="${id}l" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#BEF264"/><stop offset=".45" stop-color="#4ADE80"/><stop offset="1" stop-color="#166534"/></radialGradient>
  <radialGradient id="${id}d" cx="40%" cy="30%" r="75%"><stop offset="0" stop-color="#86EFAC"/><stop offset=".5" stop-color="#22C55E"/><stop offset="1" stop-color="#14532D"/></radialGradient>
@@ -60174,23 +60174,35 @@ function gSvg(st,f,big){const [c1,c2]=GCOL[f%GCOL.length],sz=big?150:26,id="g"+(
  if(st===1)h+=`<path d="M60 111 L60 98" stroke="#16A34A" stroke-width="3.5" stroke-linecap="round"/><path d="M60 100 q-10 -8 -14 -2 q7 6 14 2" fill="#4ADE80"/><path d="M60 100 q10 -8 14 -2 q-7 6 -14 2" fill="#22C55E"/>`;
  if(st===2)h+=`<path d="M60 112 L60 78" stroke="#92400E" stroke-width="4.5" stroke-linecap="round"/><path d="M60 92 l-12 -8" stroke="#92400E" stroke-width="2.5" stroke-linecap="round"/>
   <circle cx="60" cy="72" r="12" fill="url(#${id}l)"/><circle cx="49" cy="82" r="8" fill="url(#${id}d)"/><circle cx="70" cy="80" r="8" fill="url(#${id}d)"/>`;
- if(st>=3){const k=st===3?.66:st===4?.84:1;
-  h+=`<g transform="translate(60 112) scale(${k}) translate(-60 -112)">`;
-  /* thân cong có rễ */
-  h+=`<path d="M50 112 C52 98 50 86 54 74 C55 68 52 62 48 56 L54 54 C57 60 59 64 61 66 C64 60 70 56 76 50 L80 54 C74 60 68 66 67 74 C66 86 70 100 72 112 C66 114 56 114 50 112 Z" fill="url(#${id}t)"/>`;
-  h+=`<path d="M53 76 C44 70 36 64 28 58 M67 72 C76 66 84 62 92 56" stroke="url(#${id}t)" stroke-width="3.2" fill="none" stroke-linecap="round"/>`;
-  if(st>=5)h+=`<path d="M50 112 q-8 1 -14 -2 M72 112 q8 1 14 -2" stroke="#6B3F1F" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M58 104 q2 -10 -1 -20 M64 98 q-1 -8 1 -14" stroke="#4A2A12" stroke-width="1.2" fill="none" opacity=".7"/>`;
-  /* tán lá nhiều lớp */
-  const B=[[20,44,12,"d"],[100,42,12,"d"],[32,48,14,"d"],[88,46,14,"d"],[34,30,16,"l"],[86,28,16,"l"],[60,24,22,"l"],[47,40,14,"d"],[74,38,14,"d"],[60,12,10,"l"],[46,17,10,"l"],[74,16,10,"l"]];
-  B.forEach(([x,y,r,t])=>{h+=`<circle cx="${x}" cy="${y}" r="${r}" fill="url(#${id}${t})"/>`});
-  h+=`<circle cx="52" cy="22" r="10" fill="url(#${id}w)"/><circle cx="80" cy="34" r="7" fill="url(#${id}w)"/><circle cx="30" cy="40" r="6" fill="url(#${id}w)"/>`;
-  if(st===4)h+=gStar(70,22,2.4)+gStar(40,46,2);
-  if(st>=5){h+=gStar(48,18,2.8)+gStar(86,28,2.4)+gStar(26,54,2.2)+gStar(66,46,2);
-   h+=`<path d="M28 56 Q50 72 72 58" stroke="#F59E0B" stroke-width="1" fill="none"/>`+[[38,62],[50,65],[62,62]].map(([x,y])=>`<path d="M${x} ${y} l0 5" stroke="#F59E0B" stroke-width="1"/>`+gStar(x,y+7,1.8)).join("")}
-  if(st===6){h+=gBow(58,40)+gBow(86,32)+gBow(30,44)+gBow(46,58)+gBow(78,54);
-   const P=[[44,28],[66,20],[78,48],[38,58],[90,52],[54,40],[24,40],[96,40],[60,8]];
+ if(st>=3){const k=st===3?.62:st===4?.82:1;
+  h+=`<g transform="translate(62 114) scale(${k}) translate(-62 -114)">`;
+  /* rễ */
+  h+=`<path d="M44 114 C36 113 30 115 24 118 M50 114 C46 117 40 119 34 121 M80 114 C88 113 94 115 100 119 M74 115 C78 118 84 120 90 122" stroke="#5B3418" stroke-width="${st>=5?4:3}" fill="none" stroke-linecap="round"/>`;
+  /* thân cong, xòe gốc */
+  h+=`<path d="M40 115 C48 110 54 102 56 92 C58 80 50 72 48 62 C47 57 44 53 40 50 L47 47 C51 51 54 55 56 60 C57 52 58 46 58 38 L66 38 C66 46 65 54 63 62 C70 56 78 50 87 44 L91 49 C82 55 73 63 69 72 C66 82 70 94 75 104 C78 109 82 112 86 115 Z" fill="url(#${id}t)"/>`;
+  /* cành phụ */
+  h+=`<path d="M45 50 C38 47 30 46 22 48 M60 40 C56 32 50 26 42 22 M64 40 C68 30 72 24 78 20 M88 46 C96 44 102 44 108 48 M56 60 C52 58 46 58 40 60" stroke="url(#${id}t)" stroke-width="${st>=5?3.4:2.8}" fill="none" stroke-linecap="round"/>`;
+  /* vân gỗ + hốc cây */
+  h+=`<path d="M58 108 C60 96 62 86 58 74 M66 104 C66 94 68 86 66 78 M52 70 C54 64 54 58 52 54" stroke="#4A2A12" stroke-width="1" fill="none" opacity=".55"/>`;
+  if(st>=4)h+=`<ellipse cx="66" cy="90" rx="4.6" ry="6" fill="#6B3F1F"/><ellipse cx="66" cy="90.6" rx="3" ry="4.4" fill="#2B1608"/>`;
+  /* tán lá: các cụm lá lượn sóng */
+  const clump=(x,y,r)=>{let c="";const n=7;
+   for(let i=0;i<n;i++){const a=i/n*Math.PI*2;c+=`<circle cx="${(x+Math.cos(a)*r*.62).toFixed(1)}" cy="${(y+Math.sin(a)*r*.5).toFixed(1)}" r="${(r*.48).toFixed(1)}" fill="url(#${id}d)"/>`}
+   c+=`<circle cx="${x}" cy="${y}" r="${(r*.62).toFixed(1)}" fill="url(#${id}d)"/>`;
+   for(let i=0;i<5;i++){const a=Math.PI*(1.05+i*.22);c+=`<circle cx="${(x+Math.cos(a)*r*.34).toFixed(1)}" cy="${(y-r*.12+Math.sin(a)*r*.3).toFixed(1)}" r="${(r*.34).toFixed(1)}" fill="url(#${id}l)"/>`}
+   return c};
+  const C=[[20,50,14],[104,50,12],[36,32,17],[86,30,17],[60,20,19],[48,50,12],[76,50,13],[60,40,13]];
+  C.sort((p,q)=>p[1]-q[1]).reverse().forEach(([x,y,r])=>{h+=clump(x,y,r)});
+  h+=`<circle cx="52" cy="18" r="9" fill="url(#${id}w)"/><circle cx="84" cy="28" r="7" fill="url(#${id}w)"/><circle cx="32" cy="34" r="6" fill="url(#${id}w)"/>`;
+  /* cỏ ở gốc */
+  h+=`<path d="M30 118 l-2 -7 M32 118 l1 -8 M34 118 l3 -6 M92 118 l-2 -7 M94 118 l1 -8 M96 118 l3 -6" stroke="#15803D" stroke-width="1.6" stroke-linecap="round"/>`;
+  if(st===4)h+=gStar(70,18,2.4)+gStar(40,44,2);
+  if(st>=5){h+=gStar(46,14,2.8)+gStar(92,22,2.4)+gStar(22,46,2.2)+gStar(68,42,2);
+   h+=`<path d="M28 58 Q50 72 74 58" stroke="#F59E0B" stroke-width="1" fill="none"/>`+[[38,63],[50,66],[62,63]].map(([x,y])=>`<path d="M${x} ${y} l0 5" stroke="#F59E0B" stroke-width="1"/>`+gStar(x,y+7,1.8)).join("")}
+  if(st===6){h+=gBow(58,36)+gBow(88,32)+gBow(28,46)+gBow(46,56)+gBow(80,56);
+   const P=[[44,26],[68,18],[80,46],[36,56],[98,52],[56,46],[22,42],[104,42],[60,8],[30,26],[92,14]];
    P.forEach(([x,y],i)=>{h+=`<g transform="translate(${x} ${y})">${[0,72,144,216,288].map(a=>`<ellipse cx="0" cy="-2.6" rx="1.9" ry="3" fill="${i%2?c1:c2}" transform="rotate(${a})"/>`).join("")}<circle r="1.2" fill="#FDE047"/></g>`});
-   h+=gStar(10,22,3.2,"#FDE047")+gStar(110,14,2.6,"#FDE047")+gStar(104,84,2,"#5EEAD4")+gStar(14,88,2,"#5EEAD4")}
+   h+=gStar(8,20,3.2,"#FDE047")+gStar(114,12,2.6,"#FDE047")+gStar(108,84,2,"#5EEAD4")+gStar(12,86,2,"#5EEAD4")}
   h+=`</g>`}
  return h+`</svg>`}
 function gardenCard(){const g=gS(),st=gStage(g.w),dr=gDrops(),nx=GSTAGE[st+1],cur=GSTAGE[st];
