@@ -57,7 +57,7 @@ function leafBlob(cx, cy, rx, ry, n = 14, seed = 1) {
 const CANOPY = {
   dark: [[400, 248, 215, 112], [228, 272, 96, 68], [572, 272, 96, 68], [400, 300, 165, 60], [312, 220, 120, 80], [488, 220, 120, 80]],
   mid: [[300, 205, 112, 74], [500, 205, 112, 74], [400, 178, 124, 78], [238, 254, 84, 58], [562, 254, 84, 58], [400, 262, 124, 56], [318, 296, 96, 48], [482, 296, 96, 48], [400, 318, 92, 40]],
-  light: [[400, 120, 96, 54], [318, 146, 80, 48], [482, 146, 80, 48], [258, 188, 58, 38], [542, 188, 58, 38]],
+  light: [[400, 120, 96, 54], [400, 84, 70, 44], [400, 54, 44, 30], [400, 30, 24, 20], [318, 146, 80, 48], [482, 146, 80, 48], [258, 188, 58, 38], [542, 188, 58, 38]],
 };
 
 /* Điểm dọc theo đường cong Bezier bậc 2 */
@@ -317,6 +317,66 @@ function Tree({ g, night, wishes, narrow, onTag }) {
   );
 }
 
+
+/* ---------------- Tiên nhỏ phép thuật (nhân vật tự vẽ) ---------------- */
+const SPELLS = ["Hô biến!", "Bùm chíu bùm!", "Ước gì được nấy!", "Phép màu bắt đầu!", "Sparkle, sparkle!"];
+function Fairy() {
+  return (
+    <svg viewBox="0 0 140 160" className="w-28 h-32 sm:w-36 sm:h-40 fairy-float" aria-hidden="true">
+      <defs>
+        <radialGradient id="fw" cx="50%" cy="50%" r="60%"><stop offset="0" stopColor="#e0f2fe" stopOpacity=".95" /><stop offset="1" stopColor="#a5b4fc" stopOpacity=".35" /></radialGradient>
+        <radialGradient id="fs" cx="50%" cy="50%" r="50%"><stop offset="0" stopColor="#fff7cc" /><stop offset="1" stopColor="#fde047" stopOpacity="0" /></radialGradient>
+      </defs>
+      <g className="fairy-wings" style={{ transformOrigin: "62px 72px" }}>
+        <ellipse cx="38" cy="58" rx="26" ry="18" fill="url(#fw)" stroke="#c7d2fe" transform="rotate(-25 38 58)" />
+        <ellipse cx="86" cy="58" rx="26" ry="18" fill="url(#fw)" stroke="#c7d2fe" transform="rotate(25 86 58)" />
+        <ellipse cx="44" cy="84" rx="16" ry="11" fill="url(#fw)" stroke="#c7d2fe" transform="rotate(20 44 84)" />
+        <ellipse cx="80" cy="84" rx="16" ry="11" fill="url(#fw)" stroke="#c7d2fe" transform="rotate(-20 80 84)" />
+      </g>
+      <path d="M50 78 Q62 70 74 78 L84 124 Q62 132 40 124 Z" fill="#c4b5fd" stroke="#7c3aed" strokeWidth="1.4" />
+      <path d="M44 112 Q62 120 80 112" stroke="#fde68a" strokeWidth="2" fill="none" />
+      {[[52, 98], [66, 106], [72, 92]].map(([x, y], i) => <circle key={i} cx={x} cy={y} r="1.6" fill="#fef3c7" />)}
+      <path d="M54 124 l-2 14 M70 124 l2 14" stroke="#fcd9b6" strokeWidth="4" strokeLinecap="round" />
+      <circle cx="62" cy="52" r="18" fill="#fde2c8" stroke="#c08457" strokeWidth="1.2" />
+      <path d="M44 50 Q44 28 62 28 Q80 28 80 50 Q76 38 62 38 Q50 38 44 50 Z" fill="#f472b6" stroke="#be185d" strokeWidth="1.2" />
+      <circle cx="62" cy="24" r="7" fill="#f472b6" stroke="#be185d" strokeWidth="1.2" />
+      <path d="M56 50 q2 -2 4 0 M64 50 q2 -2 4 0" stroke="#3b2210" strokeWidth="1.6" fill="none" strokeLinecap="round" />
+      <circle cx="53" cy="56" r="2.6" fill="#fda4af" opacity=".7" /><circle cx="71" cy="56" r="2.6" fill="#fda4af" opacity=".7" />
+      <path d="M58 59 q4 4 8 0" stroke="#be185d" strokeWidth="1.5" fill="none" strokeLinecap="round" />
+      <g className="fairy-wand" style={{ transformOrigin: "80px 92px" }}>
+        <path d="M78 90 Q90 84 100 74 L104 66" stroke="#fcd9b6" strokeWidth="4" strokeLinecap="round" fill="none" />
+        <line x1="104" y1="66" x2="118" y2="40" stroke="#a16207" strokeWidth="2.2" strokeLinecap="round" />
+        <circle cx="120" cy="36" r="14" fill="url(#fs)" className="pulse" />
+        <path d="M120 26 l3 7 l7 1 l-5 5 l1.5 7 l-6.5 -3.5 l-6.5 3.5 l1.5 -7 l-5 -5 l7 -1 Z" fill="#fde047" stroke="#ca8a04" strokeWidth="1" />
+      </g>
+    </svg>
+  );
+}
+function MagicPopup({ sel, onClose }) {
+  const spell = useMemo(() => SPELLS[Math.floor(Math.random() * SPELLS.length)], [sel]);
+  const dots = useMemo(() => Array.from({ length: 26 }, () => ({ x: Math.random() * 100, d: Math.random() * 1.6, s: 6 + Math.random() * 10, t: 1.6 + Math.random() * 1.4 })), [sel]);
+  useEffect(() => { const t = setTimeout(onClose, 7000); return () => clearTimeout(t); }, [sel]);
+  return (
+    <div className="absolute inset-0 pointer-events-none overflow-hidden">
+      {dots.map((d, i) => (
+        <span key={i} className="absolute magic-dot" style={{ left: d.x + "%", top: "-4%", width: d.s, height: d.s, animationDelay: d.d + "s", animationDuration: d.t + "s" }} />
+      ))}
+      <div className="absolute inset-x-0 top-[118px] sm:top-20 flex justify-center px-3">
+        <div className="pointer-events-auto flex flex-col sm:flex-row items-center sm:items-end gap-1 magic-in">
+          <Fairy />
+          <div className="glass !rounded-2xl px-5 py-4 max-w-xs text-white relative sm:mb-6 text-center sm:text-left">
+            <div className="text-xl font-extrabold text-amber-200 tracking-wide">✨ {spell} ✨</div>
+            <div className="text-[11px] font-semibold uppercase tracking-wider text-pink-200 mt-1">🏮 {sel.mine ? "Điều ước của bạn" : "Điều ước trên cây"}</div>
+            <div className="text-lg font-bold leading-snug mt-0.5">“{sel.w}”</div>
+            <div className="text-sm text-slate-200 mt-1">Tiên nhỏ đã gửi phép màu. Cứ chăm chỉ mỗi ngày, điều ước sẽ thành sự thật!</div>
+            <button className="gbtn mt-3" onClick={onClose}><X size={14} /> Đóng</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 /* ---------------- Ứng dụng ---------------- */
 const LS = "rainie_wishtree_v1";
 function load() { try { return JSON.parse(localStorage.getItem(LS) || "{}"); } catch { return {}; } }
@@ -361,15 +421,7 @@ export default function App() {
       <div className={`absolute inset-0 transition-opacity duration-1000 ${night ? "opacity-100" : "opacity-0"}`}><NightSky /></div>
       <div className={`absolute inset-0 transition-opacity duration-1000 ${night ? "opacity-0" : "opacity-100"}`}><DaySky /></div>
       <Tree g={g} night={night} wishes={wishes} narrow={narrow} onTag={setSel} />
-      {sel && (
-        <div className="absolute inset-x-0 top-24 flex justify-center px-3 pointer-events-none">
-          <div className="glass pointer-events-auto !rounded-2xl px-5 py-4 max-w-sm text-center text-white">
-            <div className="text-[11px] font-semibold uppercase tracking-wider text-amber-200">🏮 {sel.mine ? "Điều ước của bạn" : "Điều ước trên cây"}</div>
-            <div className="text-lg font-bold mt-1 leading-snug">{sel.w}</div>
-            <button className="gbtn mt-3" onClick={() => setSel(null)}><X size={14} /> Đóng</button>
-          </div>
-        </div>
-      )}
+      {sel && <MagicPopup key={sel.w + Math.random()} sel={sel} onClose={() => setSel(null)} />}
 
       {/* thanh điều khiển */}
       <div className="absolute top-3 left-3 right-3 flex flex-wrap items-center justify-between gap-2 pointer-events-none">

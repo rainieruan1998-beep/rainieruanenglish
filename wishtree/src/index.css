@@ -27,4 +27,14 @@ body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background
 @keyframes tag{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}
 .ribbon{animation:ribbon 2.8s ease-in-out infinite alternate}
 @keyframes ribbon{0%{transform:rotate(-3deg) skewX(2deg)}100%{transform:rotate(4deg) skewX(-2.5deg)}}
-@media (prefers-reduced-motion:reduce){.twinkle,.pulse,.shoot,.cloud,.sway,.sway-sm,.sway-leaf,.sway-leaf2,.sway-leaf3,.tag,.ribbon{animation:none!important}}
+.fairy-float{animation:ffloat 2.6s ease-in-out infinite alternate}
+@keyframes ffloat{from{transform:translateY(0)}to{transform:translateY(-10px)}}
+.fairy-wings{animation:fwing .35s ease-in-out infinite alternate}
+@keyframes fwing{from{transform:scaleX(1)}to{transform:scaleX(.82)}}
+.fairy-wand{animation:fwand 1.2s ease-in-out infinite alternate}
+@keyframes fwand{from{transform:rotate(-12deg)}to{transform:rotate(14deg)}}
+.magic-in{animation:min .6s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes min{from{opacity:0;transform:scale(.4) translateY(30px)}to{opacity:1;transform:none}}
+.magic-dot{background:radial-gradient(circle,#fff 0 20%,#fde68a 35%,rgba(253,224,71,0) 70%);clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);animation:mfall linear forwards;opacity:0}
+@keyframes mfall{0%{opacity:0;transform:translateY(0) rotate(0)}15%{opacity:1}100%{opacity:0;transform:translateY(70vh) rotate(220deg)}}
+@media (prefers-reduced-motion:reduce){.fairy-float,.fairy-wings,.fairy-wand,.magic-dot,.twinkle,.pulse,.shoot,.cloud,.sway,.sway-sm,.sway-leaf,.sway-leaf2,.sway-leaf3,.tag,.ribbon{animation:none!important}}
