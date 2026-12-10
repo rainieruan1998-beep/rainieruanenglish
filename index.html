@@ -1250,6 +1250,16 @@ mark{background:color-mix(in srgb,var(--bad) 30%,transparent);color:inherit;bord
 .synh{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.synh b{font-size:19px}.synh i{font-style:normal;color:var(--mut);font-weight:700}
 .sync{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px}.synt{font-size:11px;font-weight:800;padding:2px 8px;border-radius:99px;background:color-mix(in srgb,var(--blu) 18%,var(--surf))}.synt.up{background:color-mix(in srgb,var(--org) 22%,var(--surf))}
 .synx{display:inline-flex;flex-direction:column;align-items:flex-start;gap:0;border:1px solid var(--line,rgba(0,0,0,.1));background:color-mix(in srgb,var(--surf) 80%,transparent);border-radius:12px;padding:5px 10px;cursor:pointer;font:inherit;color:var(--ink);min-height:40px}.synx small{font-size:12px}
+/* Gọn thẻ "Hôm nay học gì?" */
+.hqr{grid-template-columns:repeat(4,minmax(0,205px));gap:22px 26px;justify-content:start;padding:18px 4px 10px}
+@media (max-width:1100px){.hqr{grid-template-columns:repeat(3,minmax(0,205px))}}
+@media (max-width:640px){.hqr{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 14px;padding:14px 6px}}
+.hqc{min-height:160px;padding:24px 12px 10px;border-radius:16px}
+.hqc .stamp{font-size:9.5px;padding:2px 8px;margin-bottom:5px}
+.hqc b{font-size:16px}.hqc small{font-size:11.5px;max-width:112px}
+.hqc .blob{width:62px;height:62px;right:-6px;bottom:-6px}
+.hqc .hqi{width:52px;height:52px;right:1px;bottom:1px}
+.hqc .tape{width:44px;height:14px;margin-left:-22px;top:-7px}
 </style>
 <canvas id="fx" aria-hidden="true"></canvas>
 
