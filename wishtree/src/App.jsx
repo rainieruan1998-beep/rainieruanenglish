@@ -71,12 +71,17 @@ const STRINGS = [
   [[220, 292], [276, 300], [338, 304], [400, 306], [462, 304], [524, 300], [580, 292]],
 ];
 const SAG = 16;
-const BASE_WISHES = ["Nói tiếng Anh thật tự tin", "Đạt IELTS 7.0", "Mỗi ngày học 20 từ mới", "Xem phim không cần phụ đề", "Du lịch nước ngoài tự giao tiếp", "Viết email tiếng Anh chuyên nghiệp", "Phỏng vấn tiếng Anh thành công", "Đọc hết một cuốn sách tiếng Anh", "Kết bạn với người nước ngoài", "Kiên trì học mỗi ngày", "Hát trọn bài hát tiếng Anh yêu thích", "Thuyết trình bằng tiếng Anh", "Hiểu podcast tiếng Anh", "Đi du học", "Dạy tiếng Anh cho con", "Đạt B2 trong năm nay", "Nghe hiểu người bản xứ", "Phát âm chuẩn như MC", "Có bạn bè khắp thế giới", "Đọc báo tiếng Anh mỗi sáng", "Tự tin gọi điện bằng tiếng Anh", "Viết nhật ký tiếng Anh", "Hiểu lời bài hát yêu thích", "Đi làm ở công ty quốc tế"];
+const BASE_WISHES = ["Nói tiếng Anh thật tự tin", "Đạt IELTS 7.0", "Mỗi ngày học 20 từ mới", "Xem phim không cần phụ đề", "Du lịch nước ngoài tự giao tiếp", "Viết email tiếng Anh chuyên nghiệp", "Phỏng vấn tiếng Anh thành công", "Đọc hết một cuốn sách tiếng Anh", "Kết bạn với người nước ngoài", "Kiên trì học mỗi ngày", "Hát trọn bài hát tiếng Anh yêu thích", "Thuyết trình bằng tiếng Anh", "Hiểu podcast tiếng Anh", "Đi du học", "Dạy tiếng Anh cho con", "Đạt B2 trong năm nay", "Nghe hiểu người bản xứ", "Phát âm chuẩn như MC", "Có bạn bè khắp thế giới", "Đọc báo tiếng Anh mỗi sáng", "Tự tin gọi điện bằng tiếng Anh", "Viết nhật ký tiếng Anh", "Hiểu lời bài hát yêu thích", "Đi làm ở công ty quốc tế", "Ngày nào cũng vui khi học", "Thi đậu kỳ thi sắp tới", "Giỏi ngữ pháp", "Nói chuyện với khách nước ngoài", "Học thêm 1000 từ vựng", "Gia đình luôn khỏe mạnh", "Hạnh phúc và bình an"];
 const TAG_COLORS = [["#f472b6", "#fbcfe8"], ["#facc15", "#fef9c3"], ["#38bdf8", "#e0f2fe"], ["#4ade80", "#dcfce7"], ["#a78bfa", "#ede9fe"], ["#fb923c", "#ffedd5"], ["#2dd4bf", "#ccfbf1"], ["#f87171", "#fee2e2"]];
-const BASE_TAGS = [[262, 210], [338, 196], [452, 190], [528, 212], [296, 262], [404, 244], [506, 266], [236, 304], [356, 300], [572, 300], [300, 160], [500, 160], [400, 176], [200, 250], [600, 250], [460, 318], [270, 182], [530, 184], [428, 272], [372, 272], [320, 214], [480, 214], [228, 276], [572, 276]];
+const BASE_TAGS = [[262, 210], [338, 196], [452, 190], [528, 212], [296, 262], [404, 244], [506, 266], [236, 304], [356, 300], [572, 300], [300, 160], [500, 160], [400, 176], [200, 250], [600, 250], [460, 318], [270, 182], [530, 184], [428, 272], [372, 272], [320, 214], [480, 214], [228, 276], [572, 276], [340, 116], [400, 98], [460, 116], [296, 134], [504, 134], [370, 78], [430, 78]];
 const EXTRA_TAGS = [[372, 150], [430, 300], [270, 250], [470, 238], [330, 318], [560, 244], [220, 262], [590, 268], [420, 210], [350, 250], [460, 318], [250, 330], [540, 330], [400, 130], [320, 230], [480, 290], [210, 230], [610, 230]];
 const RIBBONS = [[236, 318, 0], [572, 316, 1], [300, 330, 2], [508, 332, 3], [272, 178, 4], [530, 176, 5], [400, 152, 6]];
 const LANTERNS = [[248, 286], [556, 284], [342, 226], [462, 222], [404, 318]];
+
+const CS = 1.18; // tỉ lệ phóng tán lá quanh (400,250)
+const toScene = ([x, y]) => [400 + (x - 400) * CS, 250 + (y - 250) * CS];
+const tagPos = (i) => toScene(i < BASE_TAGS.length ? BASE_TAGS[i] : EXTRA_TAGS[(i - BASE_TAGS.length) % EXTRA_TAGS.length]);
+const FAIRY_REST = [650, 120];
 
 /* ---------------- Bầu trời ---------------- */
 function useStars(n) {
@@ -136,7 +141,7 @@ function DaySky() {
 }
 
 /* ---------------- Cây ---------------- */
-function Tree({ g, night, wishes, narrow, onTag }) {
+function Tree({ g, night, wishes, narrow, onTag, fairy, onFairy }) {
   const st = stageOf(g);
   const sapling = ease(ramp(g, 0.3, 0.62));       // thân + cành lớn dần
   const mature = ramp(g, 0.55, 0.7);              // bồn đá, biển gỗ
@@ -144,7 +149,7 @@ function Tree({ g, night, wishes, narrow, onTag }) {
   const scale = 0.32 + 0.68 * sapling;
   const layer = (a, b) => ease(ramp(g, a, b));
   const lDark = layer(0.34, 0.5), lMid = layer(0.42, 0.58), lLight = layer(0.5, 0.64);
-  const tags = [...BASE_TAGS.map((p, i) => ({ p, w: BASE_WISHES[i], mine: false, col: i >= 16 ? TAG_COLORS[i - 16] : null })), ...wishes.slice(0, EXTRA_TAGS.length).map((w, i) => ({ p: EXTRA_TAGS[i], w, mine: true }))];
+  const tags = [...BASE_TAGS.map((p, i) => ({ p, w: BASE_WISHES[i], mine: false, col: i >= 16 ? TAG_COLORS[(i - 16) % TAG_COLORS.length] : null })), ...wishes.slice(0, EXTRA_TAGS.length).map((w, i) => ({ p: EXTRA_TAGS[i], w, mine: true }))];
   const glowOp = night ? 0.95 : 0.55;
 
   return (
@@ -254,8 +259,8 @@ function Tree({ g, night, wishes, narrow, onTag }) {
             {/* đèn quấn thân */}
             {dec > 0 && [["M360 474 Q400 494 446 466", 0], ["M364 438 Q400 456 438 430", 1], ["M368 402 Q400 418 432 396", 2], ["M372 368 Q400 382 428 362", 3]].map(([d, k]) => { const nums = d.match(/[\d.]+/g).map(Number), P0 = [nums[0], nums[1]], P1 = [nums[2], nums[3]], P2 = [nums[4], nums[5]]; return (
               <g key={k} style={{ opacity: ramp(dec, 0.1 + k * 0.08, 0.35 + k * 0.08) }}>
-                <path d={d} stroke="#b45309" strokeWidth="1.6" fill="none" />
-                {[0.1, 0.3, 0.5, 0.7, 0.9].map((t, j) => { const [x, y] = qpt(P0, P1, P2, t); return (<g key={j}><circle cx={x} cy={y + 2} r="9" fill="url(#glow)" opacity={glowOp} className="twinkle" style={{ animationDelay: ((j + k) * 0.45) % 3 + "s", animationDuration: "2.4s" }} /><circle cx={x} cy={y + 2} r="2.6" fill="#fde68a" stroke="#b45309" strokeWidth=".6" /></g>); })}
+                <path d={d} stroke="#b45309" strokeWidth=".8" fill="none" />
+                {[0.1, 0.3, 0.5, 0.7, 0.9].map((t, j) => { const [x, y] = qpt(P0, P1, P2, t); return (<g key={j}><circle cx={x} cy={y + 2} r="6.5" fill="url(#glow)" opacity={glowOp} className="twinkle" style={{ animationDelay: ((j + k) * 0.45) % 3 + "s", animationDuration: "2.4s" }} /><circle cx={x} cy={y + 2} r="1.8" fill="#fde68a" stroke="#b45309" strokeWidth=".4" /></g>); })}
               </g>); })}
             <g transform="translate(400 250) scale(1.18) translate(-400 -250)">
             {/* trang trí */}
@@ -264,11 +269,11 @@ function Tree({ g, night, wishes, narrow, onTag }) {
                 {/* dây đèn */}
                 {STRINGS.map((pts, si) => (
                   <g key={si} className="sway-leaf2" style={{ transformOrigin: "400px 500px", opacity: ramp(dec, si * 0.12, 0.3 + si * 0.12) }}>
-                    <path d={pts.slice(1).reduce((d, p, k) => { const q = pts[k]; return d + ` Q${(q[0] + p[0]) / 2} ${(q[1] + p[1]) / 2 + (k % 2 ? -SAG : SAG)} ${p[0]} ${p[1]}`; }, `M${pts[0][0]} ${pts[0][1]}`)} stroke="#b45309" strokeWidth="1.6" fill="none" />
+                    <path d={pts.slice(1).reduce((d, p, k) => { const q = pts[k]; return d + ` Q${(q[0] + p[0]) / 2} ${(q[1] + p[1]) / 2 + (k % 2 ? -SAG : SAG)} ${p[0]} ${p[1]}`; }, `M${pts[0][0]} ${pts[0][1]}`)} stroke="#b45309" strokeWidth=".8" fill="none" />
                     {pts.slice(1).flatMap((p, k) => { const q = pts[k], m = [(q[0] + p[0]) / 2, (q[1] + p[1]) / 2 + (k % 2 ? -SAG : SAG)]; return [0.25, 0.75].map((t, j) => { const [x, y] = qpt(q, m, p, t); return (
                       <g key={k + "-" + j}>
-                        <circle cx={x} cy={y + 3} r="10" fill="url(#glow)" opacity={glowOp} className="twinkle" style={{ animationDelay: ((k * 3 + j) * 0.37 + si) % 3 + "s", animationDuration: "2.6s" }} />
-                        <circle cx={x} cy={y + 3} r="2.8" fill="#fde68a" stroke="#b45309" strokeWidth=".6" />
+                        <circle cx={x} cy={y + 2} r="7" fill="url(#glow)" opacity={glowOp} className="twinkle" style={{ animationDelay: ((k * 3 + j) * 0.37 + si) % 3 + "s", animationDuration: "2.6s" }} />
+                        <circle cx={x} cy={y + 2} r="1.9" fill="#fde68a" stroke="#b45309" strokeWidth=".4" />
                       </g>); }); })}
                   </g>
                 ))}
@@ -287,7 +292,7 @@ function Tree({ g, night, wishes, narrow, onTag }) {
                 ))}
                 {/* thẻ điều ước */}
                 {tags.map(({ p: [x, y], w, mine, col }, i) => (
-                  <g key={i} className="tag cursor-pointer" onClick={() => onTag && onTag({ w, mine })} style={{ transformOrigin: `${x}px ${y}px`, animationDelay: -(i * 0.53) + "s", opacity: mine ? 1 : ramp(dec, 0.3 + (i % 24) * 0.025, 0.5 + (i % 24) * 0.025) }}>
+                  <g key={i} className="tag cursor-pointer" onClick={() => onTag && onTag({ w, mine, i })} style={{ transformOrigin: `${x}px ${y}px`, animationDelay: -(i * 0.53) + "s", opacity: mine ? 1 : ramp(dec, 0.3 + (i % 31) * 0.02, 0.5 + (i % 31) * 0.02) }}>
                     <title>{w}</title><rect x={x - 12} y={y} width="24" height="50" fill="transparent" />
                     <line x1={x} y1={y} x2={x} y2={y + 12} stroke="#78350f" strokeWidth="1" />
                     <rect x={x - 7} y={y + 12} width="14" height="26" rx="1.5" fill={col ? col[0] : mine ? "#e11d48" : "#dc2626"} stroke={col ? "#fff" : "#facc15"} strokeWidth="1.1" />
@@ -297,7 +302,7 @@ function Tree({ g, night, wishes, narrow, onTag }) {
                 ))}
                 {/* đèn lồng */}
                 {LANTERNS.map(([x, y], i) => (
-                  <g key={i} className="tag" style={{ transformOrigin: `${x}px ${y}px`, animationDelay: -(i * 0.8) + "s", animationDuration: "3.4s", opacity: ramp(dec, 0.4 + i * 0.08, 0.6 + i * 0.08) }}>
+                  <g key={i} className="tag-swing" style={{ pointerEvents: "none", transformOrigin: `${x}px ${y}px`, animationDelay: -(i * 0.8) + "s", animationDuration: "3.4s", opacity: ramp(dec, 0.4 + i * 0.08, 0.6 + i * 0.08) }}>
                     <line x1={x} y1={y} x2={x} y2={y + 10} stroke="#78350f" strokeWidth="1.2" />
                     <circle cx={x} cy={y + 26} r="30" fill="url(#glow)" opacity={glowOp} className="pulse" style={{ animationDelay: i * 0.5 + "s" }} />
                     <rect x={x - 7} y={y + 10} width="14" height="4" rx="1" fill="#facc15" stroke="#78350f" strokeWidth=".8" />
@@ -314,6 +319,8 @@ function Tree({ g, night, wishes, narrow, onTag }) {
           </g>
         </g>
       )}
+      {fairy.burst && <StarBurst key={fairy.burst.k} x={fairy.burst.x} y={fairy.burst.y} />}
+      {g >= 0.62 && <SceneFairy x={fairy.x - 14} y={fairy.y - 34} waving={fairy.waving} onClick={onFairy} />}
     </svg>
   );
 }
@@ -321,73 +328,84 @@ function Tree({ g, night, wishes, narrow, onTag }) {
 
 /* ---------------- Tiên nhỏ phép thuật (nhân vật tự vẽ) ---------------- */
 const SPELLS = ["Hô biến!", "Bùm chíu bùm!", "Ước gì được nấy!", "Phép màu bắt đầu!", "Sparkle, sparkle!"];
-function Fairy() {
+/* Cô tiên Rainie trong cảnh: toạ độ nội bộ 0..150 x 0..180, đũa phép ở bên trái (≈ 22,48) */
+function SceneFairy({ x, y, waving, onClick }) {
   return (
-    <div className="flex flex-col items-center">
-    <svg viewBox="0 0 150 180" className="w-32 h-40 sm:w-40 sm:h-48 fairy-float" aria-hidden="true">
-      <defs>
-        <linearGradient id="fhair" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#f9a8d4" /><stop offset=".6" stopColor="#c4b5fd" /><stop offset="1" stopColor="#a5b4fc" /></linearGradient>
-        <linearGradient id="fwing" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#e0f2fe" stopOpacity=".95" /><stop offset=".6" stopColor="#c7d2fe" stopOpacity=".7" /><stop offset="1" stopColor="#f5d0fe" stopOpacity=".55" /></linearGradient>
-        <linearGradient id="fdress" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#e9d5ff" /><stop offset="1" stopColor="#a78bfa" /></linearGradient>
-        <radialGradient id="firis" cx="50%" cy="35%" r="70%"><stop offset="0" stopColor="#c084fc" /><stop offset=".55" stopColor="#7c3aed" /><stop offset="1" stopColor="#3b0764" /></radialGradient>
-        <radialGradient id="fstar" cx="50%" cy="50%" r="50%"><stop offset="0" stopColor="#fff7cc" /><stop offset="1" stopColor="#fde047" stopOpacity="0" /></radialGradient>
-      </defs>
-      {/* tóc sau dài */}
-      <path d="M42 52 C30 80 34 118 26 140 C40 132 46 120 50 104 L100 104 C104 120 110 132 124 140 C116 118 120 80 108 52 Z" fill="url(#fhair)" stroke="#db2777" strokeWidth="1" strokeOpacity=".5" />
-      {/* cánh */}
-      <g className="fairy-wings" style={{ transformOrigin: "75px 98px" }}>
-        <path d="M70 92 C40 52 10 60 14 82 C18 100 48 102 70 98 Z" fill="url(#fwing)" stroke="#a5b4fc" />
-        <path d="M80 92 C110 52 140 60 136 82 C132 100 102 102 80 98 Z" fill="url(#fwing)" stroke="#a5b4fc" />
-        <path d="M70 100 C48 108 32 128 46 134 C58 138 66 118 72 104 Z" fill="url(#fwing)" stroke="#a5b4fc" />
-        <path d="M80 100 C102 108 118 128 104 134 C92 138 84 118 78 104 Z" fill="url(#fwing)" stroke="#a5b4fc" />
-        {[[30, 78], [120, 78], [50, 124], [100, 124]].map(([x, y], i) => <circle key={i} cx={x} cy={y} r="2" fill="#fff" opacity=".9" />)}
-      </g>
-      {/* váy */}
-      <path d="M62 98 Q75 92 88 98 L104 146 Q75 156 46 146 Z" fill="url(#fdress)" stroke="#7c3aed" strokeWidth="1.2" />
-      <path d="M46 146 q5 6 10 0 q5 6 10 0 q5 6 9 0 q5 6 10 0 q5 6 10 0 q5 6 9 0" fill="#f5f3ff" stroke="#a78bfa" strokeWidth="1" />
-      <path d="M64 104 L75 112 L86 104" stroke="#fbcfe8" strokeWidth="2" fill="none" />
-      <path d="M68 110 l-7 -4 l0 8 Z M82 110 l7 -4 l0 8 Z" fill="#f472b6" /><circle cx="75" cy="110" r="2.6" fill="#ec4899" />
-      {[[58, 128], [75, 136], [92, 128], [66, 120], [86, 120]].map(([x, y], i) => <path key={i} d={`M${x} ${y - 2.5} l.8 1.7 1.7 .8 -1.7 .8 -.8 1.7 -.8 -1.7 -1.7 -.8 1.7 -.8 Z`} fill="#fef3c7" />)}
-      {/* chân */}
-      <path d="M66 150 l-1 16 M84 150 l1 16" stroke="#fde2c8" strokeWidth="5" strokeLinecap="round" />
-      <ellipse cx="64" cy="168" rx="5" ry="3" fill="#f472b6" /><ellipse cx="86" cy="168" rx="5" ry="3" fill="#f472b6" />
-      {/* tay cầm đũa */}
-      <path d="M88 104 Q100 102 108 92" stroke="#fde2c8" strokeWidth="5" strokeLinecap="round" fill="none" />
-      <path d="M62 104 Q52 112 54 122" stroke="#fde2c8" strokeWidth="5" strokeLinecap="round" fill="none" />
-      <g className="fairy-wand" style={{ transformOrigin: "108px 92px" }}>
-        <line x1="108" y1="92" x2="124" y2="56" stroke="#fbbf24" strokeWidth="2.4" strokeLinecap="round" />
-        <circle cx="126" cy="50" r="16" fill="url(#fstar)" className="pulse" />
-        <path d="M126 39 l3.2 7.4 8 .8 -6 5.3 1.8 7.8 -7 -4.1 -7 4.1 1.8 -7.8 -6 -5.3 8 -.8 Z" fill="#fde047" stroke="#ca8a04" strokeWidth="1" />
-      </g>
-      {/* mặt */}
-      <path d="M50 58 C50 36 62 28 75 28 C88 28 100 36 100 58 C100 78 90 92 75 92 C60 92 50 78 50 58 Z" fill="#ffe7d6" stroke="#e0a382" strokeWidth="1" />
-      {/* mắt anime */}
-      {[[63, 0], [87, 1]].map(([x, k]) => (
-        <g key={k}>
-          <ellipse cx={x} cy="64" rx="7.2" ry="9.4" fill="#fff" />
-          <ellipse cx={x} cy="65" rx="6" ry="8.4" fill="url(#firis)" />
-          <ellipse cx={x} cy="66" rx="2.8" ry="4" fill="#2e1065" />
-          <ellipse cx={x - 2.2} cy="61" rx="2.4" ry="2.9" fill="#fff" />
-          <circle cx={x + 2.4} cy="69" r="1.2" fill="#fff" opacity=".9" />
-          <path d={`M${x - 8} ${k ? 56.5 : 55.5} Q${x} ${50.5} ${x + 8} ${k ? 55.5 : 56.5}`} stroke="#3b0764" strokeWidth="2.6" fill="none" strokeLinecap="round" />
-          <path d={`M${k ? x + 7.5 : x - 7.5} ${56} l${k ? 3 : -3} -2`} stroke="#3b0764" strokeWidth="1.6" strokeLinecap="round" />
+    <g style={{ transform: `translate(${x}px, ${y}px)`, transition: "transform 1.3s cubic-bezier(.45,.05,.3,1)" }} className="cursor-pointer" onClick={onClick}>
+      <g className="fairy-float"><g transform="scale(.62)">
+        <defs>
+          <linearGradient id="rbw" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#f9a8d4" /><stop offset=".25" stopColor="#fde68a" /><stop offset=".5" stopColor="#a7f3d0" /><stop offset=".75" stopColor="#bae6fd" /><stop offset="1" stopColor="#ddd6fe" /></linearGradient>
+          <linearGradient id="rhair" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#fdba9f" /><stop offset=".55" stopColor="#f9a8b4" /><stop offset="1" stopColor="#f472b6" /></linearGradient>
+          <radialGradient id="riris" cx="50%" cy="35%" r="70%"><stop offset="0" stopColor="#6ee7b7" /><stop offset=".55" stopColor="#0d9488" /><stop offset="1" stopColor="#134e4a" /></radialGradient>
+          <radialGradient id="rglow"><stop offset="0" stopColor="#fff" stopOpacity=".9" /><stop offset="1" stopColor="#fde68a" stopOpacity="0" /></radialGradient>
+          <filter id="wglow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="2.2" result="b" /><feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge></filter>
+        </defs>
+        {/* tóc sau gợn sóng */}
+        <path d="M46 50 C34 74 44 92 34 110 C46 112 42 128 32 140 C48 140 56 126 58 110 L96 110 C98 126 106 140 122 140 C112 128 108 112 120 110 C110 92 120 74 108 50 Z" fill="url(#rhair)" stroke="#e1577a" strokeWidth=".9" strokeOpacity=".5" />
+        {/* cánh bướm ngũ sắc */}
+        <g filter="url(#wglow)" opacity=".78">
+          <g className="wing-l" style={{ transformOrigin: "74px 98px" }}>
+            <path d="M72 94 C46 46 8 52 12 80 C16 102 50 104 72 98 Z" fill="url(#rbw)" stroke="#fff" strokeOpacity=".8" />
+            <path d="M72 102 C50 110 30 132 44 140 C58 146 66 122 74 106 Z" fill="url(#rbw)" stroke="#fff" strokeOpacity=".8" />
+          </g>
+          <g className="wing-r" style={{ transformOrigin: "78px 98px" }}>
+            <path d="M80 94 C106 46 144 52 140 80 C136 102 102 104 80 98 Z" fill="url(#rbw)" stroke="#fff" strokeOpacity=".8" />
+            <path d="M80 102 C102 110 122 132 108 140 C94 146 86 122 78 106 Z" fill="url(#rbw)" stroke="#fff" strokeOpacity=".8" />
+          </g>
         </g>
-      ))}
-      <path d="M58 50 q5 -3 10 -1 M82 49 q5 -2 10 1" stroke="#be185d" strokeWidth="1.2" fill="none" strokeLinecap="round" opacity=".7" />
-      <ellipse cx="58" cy="77" rx="5" ry="2.6" fill="#fda4af" opacity=".55" /><ellipse cx="92" cy="77" rx="5" ry="2.6" fill="#fda4af" opacity=".55" />
-      <path d="M56 77 l2 -2 M59 77 l2 -2 M90 77 l2 -2 M93 77 l2 -2" stroke="#f472b6" strokeWidth=".8" />
-      <path d="M71 79 Q75 84 79 79 Q75 81 71 79 Z" fill="#be123c" />
-      {/* tóc mái */}
-      <path d="M48 60 C46 34 62 22 76 22 C92 22 104 34 102 60 C98 50 96 44 92 40 C90 48 86 52 82 54 C82 46 80 42 78 38 C74 46 68 52 60 54 C62 48 62 44 60 40 C56 46 52 52 48 60 Z" fill="url(#fhair)" stroke="#db2777" strokeWidth="1" strokeOpacity=".6" />
-      {/* tóc hai bên */}
-      <path d="M50 56 C44 70 46 86 40 98 C50 94 54 82 54 68 Z" fill="url(#fhair)" stroke="#db2777" strokeWidth=".8" strokeOpacity=".5" />
-      <path d="M100 56 C106 70 104 86 110 98 C100 94 96 82 96 68 Z" fill="url(#fhair)" stroke="#db2777" strokeWidth=".8" strokeOpacity=".5" />
-      <path d="M62 30 q8 -4 18 -2" stroke="#fff" strokeWidth="2" opacity=".6" fill="none" strokeLinecap="round" />
-      {/* kẹp tóc ngôi sao */}
-      <path d="M96 32 l2.4 5.4 5.8 .6 -4.4 3.9 1.3 5.7 -5.1 -3 -5.1 3 1.3 -5.7 -4.4 -3.9 5.8 -.6 Z" fill="#fde047" stroke="#ca8a04" strokeWidth=".8" />
-    </svg>
-    <span className="-mt-1 rounded-full bg-gradient-to-r from-pink-400 to-violet-400 px-3 py-0.5 text-xs font-extrabold text-white shadow">Rainie</span>
-    </div>
+        {/* váy cánh hoa xếp tầng */}
+        {[[52, 122], [64, 128], [76, 130], [88, 128], [100, 122]].map(([px, py], i) => <path key={"m" + i} d={`M${px} ${py - 22} C${px - 10} ${py - 6} ${px - 6} ${py + 10} ${px} ${py + 14} C${px + 6} ${py + 10} ${px + 10} ${py - 6} ${px} ${py - 22} Z`} fill="#a7f3d0" stroke="#34d399" strokeWidth=".9" />)}
+        {[[58, 112], [70, 116], [82, 116], [94, 112]].map(([px, py], i) => <path key={"p" + i} d={`M${px} ${py - 18} C${px - 9} ${py - 4} ${px - 5} ${py + 8} ${px} ${py + 12} C${px + 5} ${py + 8} ${px + 9} ${py - 4} ${px} ${py - 18} Z`} fill="#fbcfe8" stroke="#f472b6" strokeWidth=".9" />)}
+        <path d="M64 92 Q76 86 88 92 L90 104 Q76 108 62 104 Z" fill="#fbcfe8" stroke="#f472b6" strokeWidth="1" />
+        <circle cx="76" cy="100" r="2.6" fill="#34d399" />
+        <path d="M68 140 l-1 16 M84 140 l1 16" stroke="#ffe4d6" strokeWidth="4.6" strokeLinecap="round" />
+        <ellipse cx="66" cy="158" rx="4.6" ry="2.6" fill="#6ee7b7" /><ellipse cx="86" cy="158" rx="4.6" ry="2.6" fill="#6ee7b7" />
+        {/* tay & đũa (bên trái) */}
+        <path d="M90 98 Q100 108 96 118" stroke="#ffe4d6" strokeWidth="5" strokeLinecap="round" fill="none" />
+        <g className={waving ? "wand-wave" : "wand-idle"} style={{ transformOrigin: "62px 98px" }}>
+          <path d="M62 98 Q50 92 42 80" stroke="#ffe4d6" strokeWidth="5" strokeLinecap="round" fill="none" />
+          <line x1="42" y1="80" x2="24" y2="50" stroke="#fbbf24" strokeWidth="2.4" strokeLinecap="round" />
+          <circle cx="22" cy="46" r="15" fill="url(#rglow)" className="pulse" />
+          <path d="M22 35 l3.2 7.4 8 .8 -6 5.3 1.8 7.8 -7 -4.1 -7 4.1 1.8 -7.8 -6 -5.3 8 -.8 Z" fill="#fde047" stroke="#ca8a04" strokeWidth="1" />
+          {[0, 1, 2, 3, 4, 5].map((i) => <circle key={i} cx={18 + (i % 3) * 4} cy="52" r={1.4 + (i % 2) * .6} fill="#fde047" className="dust" style={{ animationDelay: i * 0.35 + "s" }} />)}
+        </g>
+        {/* mặt */}
+        <path d="M54 56 C54 36 64 28 76 28 C88 28 98 36 98 56 C98 74 89 86 76 86 C63 86 54 74 54 56 Z" fill="#ffeadf" stroke="#e8a98a" strokeWidth="1" />
+        {[[66, 0], [86, 1]].map(([ex, k]) => (
+          <g key={k}>
+            <ellipse cx={ex} cy="61" rx="6.4" ry="8.4" fill="#fff" />
+            <ellipse cx={ex} cy="62" rx="5.4" ry="7.6" fill="url(#riris)" />
+            <ellipse cx={ex} cy="63" rx="2.4" ry="3.6" fill="#042f2e" />
+            <ellipse cx={ex - 2} cy="58.5" rx="2.1" ry="2.6" fill="#fff" />
+            <circle cx={ex + 2.2} cy="66" r="1" fill="#fff" />
+            <path d={`M${ex - 7} ${k ? 54 : 53} Q${ex} ${48.5} ${ex + 7} ${k ? 53 : 54}`} stroke="#5b2134" strokeWidth="2.4" fill="none" strokeLinecap="round" />
+          </g>
+        ))}
+        <ellipse cx="61" cy="72" rx="4.4" ry="2.3" fill="#fda4af" opacity=".55" /><ellipse cx="91" cy="72" rx="4.4" ry="2.3" fill="#fda4af" opacity=".55" />
+        <path d="M72 74 Q76 78 80 74" stroke="#be123c" strokeWidth="1.5" fill="none" strokeLinecap="round" />
+        {/* tóc mái gợn sóng */}
+        <path d="M52 58 C48 32 64 20 77 20 C92 20 104 32 100 58 C98 50 94 44 90 42 C90 50 86 54 82 54 C84 46 80 40 78 38 C74 46 68 50 60 52 C62 46 62 42 60 40 C56 46 54 52 52 58 Z" fill="url(#rhair)" stroke="#e1577a" strokeWidth=".9" strokeOpacity=".6" />
+        <path d="M54 56 C46 66 50 78 44 88 C40 96 46 100 40 106 M98 56 C106 66 102 78 108 88 C112 96 106 100 112 106" stroke="url(#rhair)" strokeWidth="6" fill="none" strokeLinecap="round" />
+        <path d="M64 28 q8 -4 18 -2" stroke="#fff" strokeWidth="2" opacity=".6" fill="none" strokeLinecap="round" />
+        {/* hoa cài tóc */}
+        <g transform="translate(98 34)">
+          {[0, 72, 144, 216, 288].map((r) => <ellipse key={r} cx="0" cy="-4.4" rx="3" ry="4.6" fill="#fff" stroke="#f9a8d4" strokeWidth=".7" transform={`rotate(${r})`} />)}
+          <circle r="2.4" fill="#fde047" />
+        </g>
+        <rect x="52" y="160" width="48" height="13" rx="6.5" fill="#f472b6" opacity=".92" />
+        <text x="76" y="170" textAnchor="middle" fontSize="9" fontWeight="800" fill="#fff" fontFamily="system-ui">Rainie</text>
+      </g></g>
+    </g>
+  );
+}
+function StarBurst({ x, y }) {
+  return (
+    <g style={{ pointerEvents: "none" }}>
+      <circle cx={x} cy={y} r="26" fill="url(#glow)" className="burst-glow" />
+      {Array.from({ length: 12 }, (_, i) => { const a = (i / 12) * Math.PI * 2, d = 34 + (i % 3) * 10; return (
+        <path key={i} className="burst" style={{ "--dx": `${Math.cos(a) * d}px`, "--dy": `${Math.sin(a) * d}px`, animationDelay: (i % 4) * 0.05 + "s" }}
+          d={`M${x} ${y - 5} l1.5 3.5 3.5 1.5 -3.5 1.5 -1.5 3.5 -1.5 -3.5 -3.5 -1.5 3.5 -1.5 Z`} fill={["#fde047", "#fff", "#f9a8d4", "#a7f3d0"][i % 4]} />); })}
+    </g>
   );
 }
 function MagicPopup({ sel, onClose }) {
@@ -399,9 +417,8 @@ function MagicPopup({ sel, onClose }) {
       {dots.map((d, i) => (
         <span key={i} className="absolute magic-dot" style={{ left: d.x + "%", top: "-4%", width: d.s, height: d.s, animationDelay: d.d + "s", animationDuration: d.t + "s" }} />
       ))}
-      <div className="absolute inset-x-0 top-[118px] sm:top-20 flex justify-center px-3">
+      <div className="absolute inset-x-0 bottom-28 sm:bottom-24 flex justify-center px-3">
         <div className="pointer-events-auto flex flex-col sm:flex-row items-center sm:items-end gap-1 magic-in">
-          <Fairy />
           <div className="glass !rounded-2xl px-5 py-4 max-w-xs text-white relative sm:mb-6 text-center sm:text-left">
             <div className="text-[11px] font-semibold text-pink-200">Rainie vẫy đũa thần và hô:</div>
             <div className="text-xl font-extrabold text-amber-200 tracking-wide">✨ {spell} ✨</div>
@@ -431,6 +448,18 @@ export default function App() {
   const [asking, setAsking] = useState(false);
   const [text, setText] = useState("");
   const [sel, setSel] = useState(null);
+  const [fairy, setFairy] = useState({ x: FAIRY_REST[0], y: FAIRY_REST[1], waving: false, burst: null });
+  const ft = useRef([]);
+  const flyTo = (pos, then) => {
+    ft.current.forEach(clearTimeout); ft.current = [];
+    setFairy((f) => ({ ...f, x: pos[0] + 6, y: pos[1] - 4, waving: false }));
+    ft.current.push(setTimeout(() => setFairy((f) => ({ ...f, waving: true, burst: { x: pos[0], y: pos[1] + 20, k: Date.now() } })), 1300));
+    ft.current.push(setTimeout(() => { then && then(); }, 1500));
+    ft.current.push(setTimeout(() => setFairy((f) => ({ ...f, waving: false, burst: null })), 2600));
+    ft.current.push(setTimeout(() => setFairy((f) => ({ ...f, x: FAIRY_REST[0], y: FAIRY_REST[1] })), 6500));
+  };
+  const onTag = (t) => flyTo(tagPos(t.i), () => setSel(t));
+  const onFairy = () => { const n = BASE_TAGS.length + Math.min(wishes.length, EXTRA_TAGS.length), i = Math.floor(Math.random() * n); flyTo(tagPos(i), () => setSel({ w: i < BASE_TAGS.length ? BASE_WISHES[i] : wishes[i - BASE_TAGS.length], mine: i >= BASE_TAGS.length, i })); };
   const raf = useRef(0);
   const [narrow, setNarrow] = useState(() => window.innerWidth < 640);
   useEffect(() => { const f = () => setNarrow(window.innerWidth < 640); addEventListener("resize", f); return () => removeEventListener("resize", f); }, []);
@@ -450,16 +479,18 @@ export default function App() {
   const st = stageOf(g);
   const hang = () => {
     const w = text.trim() || "Học tiếng Anh thật giỏi";
+    const idx = BASE_TAGS.length + Math.min(wishes.length, EXTRA_TAGS.length - 1);
     setWishes((a) => [...a, w].slice(-EXTRA_TAGS.length));
     setText(""); setAsking(false);
     if (g < 1) { setAuto(false); setG(1); }
+    setTimeout(() => flyTo(tagPos(idx), () => setSel({ w, mine: true, i: idx })), 150);
   };
 
   return (
     <div className={`relative w-full h-full overflow-hidden select-none ${night ? "text-slate-50" : "text-slate-900"}`}>
       <div className={`absolute inset-0 transition-opacity duration-1000 ${night ? "opacity-100" : "opacity-0"}`}><NightSky /></div>
       <div className={`absolute inset-0 transition-opacity duration-1000 ${night ? "opacity-0" : "opacity-100"}`}><DaySky /></div>
-      <Tree g={g} night={night} wishes={wishes} narrow={narrow} onTag={setSel} />
+      <Tree g={g} night={night} wishes={wishes} narrow={narrow} onTag={onTag} fairy={fairy} onFairy={onFairy} />
       {sel && <MagicPopup key={sel.w + Math.random()} sel={sel} onClose={() => setSel(null)} />}
 
       {/* thanh điều khiển */}

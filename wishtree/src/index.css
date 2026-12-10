@@ -23,7 +23,8 @@ body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background
 .sway-leaf2{animation:leaf 3.6s ease-in-out infinite alternate-reverse}
 .sway-leaf3{animation:leaf 3.1s ease-in-out infinite alternate}
 @keyframes leaf{from{transform:rotate(-.5deg) translateX(-1.5px)}to{transform:rotate(.5deg) translateX(1.5px)}}
-.tag{animation:tag 2.4s ease-in-out infinite alternate}
+.tag,.tag-swing{animation:tag 2.4s ease-in-out infinite alternate}
+.twinkle,.pulse,.ribbon,.sway-leaf2 path,.burst,.burst-glow,.dust{pointer-events:none}
 @keyframes tag{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}
 .ribbon{animation:ribbon 2.8s ease-in-out infinite alternate}
 @keyframes ribbon{0%{transform:rotate(-3deg) skewX(2deg)}100%{transform:rotate(4deg) skewX(-2.5deg)}}
@@ -37,4 +38,12 @@ body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background
 @keyframes min{from{opacity:0;transform:scale(.4) translateY(30px)}to{opacity:1;transform:none}}
 .magic-dot{background:radial-gradient(circle,#fff 0 20%,#fde68a 35%,rgba(253,224,71,0) 70%);clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);animation:mfall linear forwards;opacity:0}
 @keyframes mfall{0%{opacity:0;transform:translateY(0) rotate(0)}15%{opacity:1}100%{opacity:0;transform:translateY(70vh) rotate(220deg)}}
-@media (prefers-reduced-motion:reduce){.fairy-float,.fairy-wings,.fairy-wand,.magic-dot,.twinkle,.pulse,.shoot,.cloud,.sway,.sway-sm,.sway-leaf,.sway-leaf2,.sway-leaf3,.tag,.ribbon{animation:none!important}}
+.wing-l{animation:wl 1.1s ease-in-out infinite alternate}.wing-r{animation:wr 1.1s ease-in-out infinite alternate}
+@keyframes wl{from{transform:scaleX(1) rotate(0)}to{transform:scaleX(.78) rotate(4deg)}}
+@keyframes wr{from{transform:scaleX(1) rotate(0)}to{transform:scaleX(.78) rotate(-4deg)}}
+.wand-idle{animation:widle 2.4s ease-in-out infinite alternate}@keyframes widle{from{transform:rotate(-4deg)}to{transform:rotate(6deg)}}
+.wand-wave{animation:wwave .32s ease-in-out 4 alternate}@keyframes wwave{from{transform:rotate(-22deg)}to{transform:rotate(26deg)}}
+.dust{animation:dust 2.1s ease-in infinite;opacity:0}@keyframes dust{0%{opacity:0;transform:translate(0,0)}20%{opacity:1}100%{opacity:0;transform:translate(-6px,34px)}}
+.burst{animation:burst 1.1s ease-out forwards}@keyframes burst{from{transform:translate(0,0) scale(1.4);opacity:1}to{transform:translate(var(--dx),var(--dy)) scale(.3);opacity:0}}
+.burst-glow{animation:bglow 1.1s ease-out forwards}@keyframes bglow{0%{opacity:0}30%{opacity:1}100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.wing-l,.wing-r,.wand-idle,.wand-wave,.dust,.burst,.burst-glow,.fairy-float,.fairy-wings,.fairy-wand,.magic-dot,.twinkle,.pulse,.shoot,.cloud,.sway,.sway-sm,.sway-leaf,.sway-leaf2,.sway-leaf3,.tag,.ribbon{animation:none!important}}
