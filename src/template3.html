@@ -397,6 +397,21 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke
 .gleaf{top:-6%;width:7px;height:4px;border-radius:70% 10%;background:#65A30D;opacity:0;animation:gfall 10s linear infinite}
 @keyframes gfall{0%{opacity:0;transform:translate(0,0) rotate(0)}10%{opacity:.9}50%{transform:translate(28px,140px) rotate(200deg)}90%{opacity:.8}100%{opacity:0;transform:translate(-6px,300px) rotate(420deg)}}
 @media (prefers-reduced-motion:reduce){.gsway,.gsp,.gglow,.gleaf{animation:none!important}.gsp,.gleaf{display:none!important}}
+.gplant[data-act=gscene]{cursor:zoom-in}.gzoom{position:absolute;top:6px;right:6px;z-index:2;font-size:11px;font-weight:700;padding:3px 8px;border-radius:99px;background:rgba(15,23,42,.6);color:#fff;pointer-events:none}
+#gsc{position:fixed;inset:0;z-index:9999;color:#f8fafc;transition:background 1s}
+#gsc.day{background:linear-gradient(180deg,#1d6ed8 0%,#56a8f7 48%,#a6d8ff 82%,#e6f5ff 100%)}
+#gsc.night{background:radial-gradient(ellipse at bottom,#1e293b 0%,#090d16 70%,#04060b 100%)}
+#gscc{position:absolute;inset:0;width:100%;height:100%;display:block}
+.gsch{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;justify-content:space-between;padding:16px;pointer-events:none}
+.gsct,.gscbot{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;flex-wrap:wrap}.gsct{align-items:center}
+.gscp{pointer-events:auto;display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:rgba(15,23,42,.55);border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:7px 12px;box-shadow:0 8px 24px rgba(0,0,0,.2)}
+#gscst{font-size:13.5px;font-weight:700;color:#fde68a}
+.gscb{font:inherit;font-size:13px;font-weight:600;color:#fff;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:6px 12px;cursor:pointer}
+.gscb:hover{background:rgba(255,255,255,.26)}.gscb:disabled{opacity:.45;cursor:default}.gscgo{background:#ef4444;border-color:#fca5a5}.gscx{width:34px;height:34px;padding:0}
+.gscw span{font-size:13px;font-weight:600}
+.gscq{pointer-events:auto;max-width:440px;background:rgba(15,23,42,.6);border:1px solid rgba(255,255,255,.18);border-radius:16px;padding:12px 16px;cursor:pointer;display:grid;gap:3px}
+.gscq small{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#93c5fd}.gscq b{font-size:15px;line-height:1.4}.gscq span{font-size:13px;color:#cbd5e1}
+@media (max-width:560px){.gscbot{flex-direction:column-reverse;align-items:stretch}.gscq{max-width:none}}
 </style>
 </head>
 <body>
@@ -2448,6 +2463,7 @@ document.addEventListener("click",ev=>{
  if(a==="imt"){try{recStop()}catch(e){}stopTimer();IMB.tab=t.dataset.t;iemView();window.scrollTo(0,0);return}
  if(a.startsWith("lx")&&typeof lxAct==="function"){lxAct(a,t);return}
  if(a.startsWith("tv")&&typeof tvAct==="function"&&["tvopen","tvt","tvl","tvb","tvold","tvimv","tvimp","tvexp","tvclr"].includes(a)){tvAct(a,t);return}
+ if(a.startsWith("gsc")&&typeof gscAct==="function"){gscAct(a);return}
  if(a.startsWith("srs")&&typeof srsAct==="function"&&["srs","srsgo","srsflip","srsr"].includes(a)){srsAct(a,t);return}
  if(a.startsWith("cd")&&typeof cdAct==="function"&&["cdtab","cdopen","cdback","cdlab","cdqz","cda"].includes(a)){cdAct(a,t);return}
  if(a==="im2tog"){const k=t.dataset.k;IMB.show[k]=!IMB.show[k];const y=scrollY;iemView();scrollTo(0,y);return}
