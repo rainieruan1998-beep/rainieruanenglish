@@ -29,3 +29,7 @@ Mỗi lần chạy: kiểm tra IPA/nghĩa/ví dụ, bỏ từ trùng với kho, 
 ## Tiến độ (cập nhật cuối mỗi lần chạy)
 - LX 5 phần: B1 xong 83/83. B2 xong Unit 49–54 (36 bài, file lx8–lx10). Tiếp theo: B2 Unit 55 → Unit 60, rồi C1 Unit 61–72.
 - Chủ đề từ vựng còn mỏng: T01 Bản thân & Gia đình (43), T05 Thời trang (40), T15 Truyền thông (50), T20 Vấn đề toàn cầu (40).
+
+## Cây Điều Ước (React)
+- Mã nguồn: `wishtree/src` (React + Tailwind + SVG + lucide-react). Trang riêng: `wishtree/index.html` (`bash build.sh`).
+- Web chính nhúng bản build `src/wtembed.js` (tạo bằng `bash build_embed.sh` trong `wishtree/`, rồi copy `dist/wtembed.js` sang `src/`). `src/wtree.js` mở cây khi bấm vào ô Cây điều ước, nối với số lần tưới (S.garden). Đừng sửa tay `wtembed.js`.
