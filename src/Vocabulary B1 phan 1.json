@@ -1,0 +1,1633 @@
+{
+ "schema": "vocabulary-expansion-v1",
+ "levels": "B1 (phần 1)",
+ "topics": [
+  {
+   "id": "social",
+   "level": "B1",
+   "title": "Tech & Social Media",
+   "title_vi": "Công nghệ & mạng xã hội",
+   "category": "Tech",
+   "words": [
+    {
+     "word": "post",
+     "pos": "v",
+     "ipa": "/pəʊst/",
+     "vi": "đăng bài; bài đăng",
+     "word_family": [
+      {
+       "word": "post",
+       "pos": "v"
+      },
+      {
+       "word": "post",
+       "pos": "n"
+      },
+      {
+       "word": "poster",
+       "pos": "n"
+      },
+      {
+       "word": "posting",
+       "pos": "n"
+      }
+     ],
+     "collocations": [
+      "post a photo",
+      "make a post"
+     ],
+     "example": "She posts photos every day."
+    },
+    {
+     "word": "follower",
+     "pos": "n",
+     "ipa": "/ˈfɒləʊə(r)/",
+     "vi": "người theo dõi",
+     "word_family": [
+      {
+       "word": "follow",
+       "pos": "v"
+      },
+      {
+       "word": "follower",
+       "pos": "n"
+      },
+      {
+       "word": "following",
+       "pos": "n"
+      },
+      {
+       "word": "following",
+       "pos": "adj"
+      }
+     ],
+     "collocations": [
+      "gain followers",
+      "loyal followers"
+     ],
+     "example": "He has ten thousand followers."
+    },
+    {
+     "word": "influencer",
+     "pos": "n",
+     "ipa": "/ˈɪnfluənsə(r)/",
+     "vi": "người có ảnh hưởng",
+     "word_family": [
+      {
+       "word": "influence",
+       "pos": "v"
+      },
+      {
+       "word": "influence",
+       "pos": "n"
+      },
+      {
+       "word": "influencer",
+       "pos": "n"
+      },
+      {
+       "word": "influential",
+       "pos": "adj"
+      }
+     ],
+     "collocations": [
+      "social media influencer",
+      "travel influencer"
+     ],
+     "example": "Many influencers promote products."
+    },
+    {
+     "word": "scroll",
+     "pos": "v",
+     "ipa": "/skrəʊl/",
+     "vi": "lướt",
+     "word_family": [
+      {
+       "word": "scroll",
+       "pos": "v"
+      },
+      {
+       "word": "scroll",
+       "pos": "n"
+      },
+      {
+       "word": "scrollable",
+       "pos": "adj"
+      }
+     ],
+     "collocations": [
+      "scroll through your feed",
+      "endless scrolling"
+     ],
+     "example": "I scroll through my feed before bed."
+    },
+    {
+     "word": "privacy",
+     "pos": "n",
+     "ipa": "/ˈprɪvəsi/",
+     "vi": "quyền riêng tư",
+     "word_family": [
+      {
+       "word": "private",
+       "pos": "adj"
+      },
+      {
+       "word": "privacy",
+       "pos": "n"
+      },
+      {
+       "word": "privately",
+       "pos": "adv"
+      }
+     ],
+     "collocations": [
+      "privacy settings",
+      "protect your privacy"
+     ],
+     "example": "Check your privacy settings."
+    },
+    {
+     "word": "addictive",
+     "pos": "adj",
+     "ipa": "/əˈdɪktɪv/",
+     "vi": "gây nghiện",
+     "word_family": [
+      {
+       "word": "addict",
+       "pos": "n"
+      },
+      {
+       "word": "addiction",
+       "pos": "n"
+      },
+      {
+       "word": "addicted",
+       "pos": "adj"
+      },
+      {
+       "word": "addictive",
+       "pos": "adj"
+      }
+     ],
+     "collocations": [
+      "highly addictive",
+      "an addictive app"
+     ],
+     "example": "Some apps are very addictive."
+    },
+    {
+     "word": "content",
+     "pos": "n",
+     "ipa": "/ˈkɒntent/",
+     "vi": "nội dung",
+     "word_family": [
+      {
+       "word": "content",
+       "pos": "n"
+      },
+      {
+       "word": "content creator",
+       "pos": "n"
+      },
+      {
+       "word": "user-generated content",
+       "pos": "phr"
+      }
+     ],
+     "collocations": [
+      "create content",
+      "harmful content"
+     ],
+     "example": "She creates content about cooking."
+    },
+    {
+     "word": "platform",
+     "pos": "n",
+     "ipa": "/ˈplætfɔːm/",
+     "vi": "nền tảng",
+     "word_family": [
+      {
+       "word": "platform",
+       "pos": "n"
+      },
+      {
+       "word": "cross-platform",
+       "pos": "adj"
+      }
+     ],
+     "collocations": [
+      "social media platform",
+      "on the platform"
+     ],
+     "example": "Which platform do you use most?"
+    },
+    {
+     "word": "share",
+     "pos": "v",
+     "ipa": "/ʃeə(r)/",
+     "vi": "chia sẻ",
+     "word_family": [
+      {
+       "word": "share",
+       "pos": "v"
+      },
+      {
+       "word": "share",
+       "pos": "n"
+      },
+      {
+       "word": "shared",
+       "pos": "adj"
+      },
+      {
+       "word": "shareable",
+       "pos": "adj"
+      }
+     ],
+     "collocations": [
+      "share a post",
+      "share photos"
+     ],
+     "example": "She shared the video with all her friends."
+    },
+    {
+     "word": "comment",
+     "pos": "n",
+     "ipa": "/ˈkɒment/",
+     "vi": "bình luận",
+     "word_family": [
+      {
+       "word": "comment",
+       "pos": "n"
+      },
+      {
+       "word": "comment",
+       "pos": "v"
+      },
+      {
+       "word": "commentary",
+       "pos": "n"
+      },
+      {
+       "word": "commentator",
+       "pos": "n"
+      }
+     ],
+     "collocations": [
+      "leave a comment",
+      "negative comments"
+     ],
+     "example": "Please leave a comment below the video."
+    },
+    {
+     "word": "viral",
+     "pos": "adj",
+     "ipa": "/ˈvaɪrəl/",
+     "vi": "lan truyền rộng rãi",
+     "word_family": [
+      {
+       "word": "virus",
+       "pos": "n"
+      },
+      {
+       "word": "viral",
+       "pos": "adj"
+      },
+      {
+       "word": "virality",
+       "pos": "n"
+      },
+      {
+       "word": "go viral",
+       "pos": "phr"
+      }
+     ],
+     "collocations": [
+      "go viral",
+      "a viral video"
+     ],
+     "example": "His dance video went viral overnight."
+    },
+    {
+     "word": "trend",
+     "pos": "n",
+     "ipa": "/trend/",
+     "vi": "xu hướng",
+     "word_family": [
+      {
+       "word": "trend",
+       "pos": "n"
+      },
+      {
+       "word": "trendy",
+       "pos": "adj"
+      },
+      {
+       "word": "trending",
+       "pos": "adj"
+      },
+      {
+       "word": "trendsetter",
+       "pos": "n"
+      }
+     ],
+     "collocations": [
+      "the latest trend",
+      "follow a trend"
+     ],
+     "example": "Short videos are the latest trend online."
+    },
+    {
+     "word": "account",
+     "pos": "n",
+     "ipa": "/əˈkaʊnt/",
+     "vi": "tài khoản",
+     "word_family": [
+      {
+       "word": "account",
+       "pos": "n"
+      },
+      {
+       "word": "account holder",
+       "pos": "n"
+      }
+     ],
+     "collocations": [
+      "create an account",
+      "delete your account"
+     ],
+     "example": "I deleted my old account last year."
+    },
+    {
+     "word": "profile",
+     "pos": "n",
+     "ipa": "/ˈprəʊfaɪl/",
+     "vi": "trang cá nhân, hồ sơ",
+     "word_family": [
+      {
+       "word": "profile",
+       "pos": "n"
+      },
+      {
+       "word": "profile",
+       "pos": "v"
+      },
+      {
+       "word": "profiling",
+       "pos": "n"
+      }
+     ],
+     "collocations": [
+      "profile picture",
+      "update your profile"
+     ],
+     "example": "Update your profile picture regularly."
+    },
+    {
+     "word": "upload",
+     "pos": "v",
+     "ipa": "/ˌʌpˈləʊd/",
+     "vi": "tải lên",
+     "word_family": [
+      {
+       "word": "load",
+       "pos": "v"
+      },
+      {
+       "word": "upload",
+       "pos": "v"
+      },
+      {
+       "word": "upload",
+       "pos": "n"
+      },
+      {
+       "word": "download",
+       "pos": "v"
+      }
+     ],
+     "collocations": [
+      "upload a photo",
+      "upload a video"
+     ],
+     "example": "It takes a few minutes to upload the video."
+    },
+    {
+     "word": "engagement",
+     "pos": "n",
+     "ipa": "/ɪnˈɡeɪdʒmənt/",
+     "vi": "mức độ tương tác",
+     "word_family": [
+      {
+       "word": "engage",
+       "pos": "v"
+      },
+      {
+       "word": "engagement",
+       "pos": "n"
+      },
+      {
+       "word": "engaging",
+       "pos": "adj"
+      },
+      {
+       "word": "engaged",
+       "pos": "adj"
+      }
+     ],
+     "collocations": [
+      "high engagement",
+      "boost engagement"
+     ],
+     "example": "Posts with questions get higher engagement."
+    },
+    {
+     "word": "algorithm",
+     "pos": "n",
+     "ipa": "/ˈælɡərɪðəm/",
+     "vi": "thuật toán",
+     "word_family": [
+      {
+       "word": "algorithm",
+       "pos": "n"
+      },
+      {
+       "word": "algorithmic",
+       "pos": "adj"
+      }
+     ],
+     "collocations": [
+      "the algorithm decides",
+      "a recommendation algorithm"
+     ],
+     "example": "The algorithm shows you videos you might like."
+    },
+    {
+     "word": "cyberbullying",
+     "pos": "n",
+     "ipa": "/ˈsaɪbəbʊliɪŋ/",
+     "vi": "bắt nạt trên mạng",
+     "word_family": [
+      {
+       "word": "bully",
+       "pos": "v"
+      },
+      {
+       "word": "bully",
+       "pos": "n"
+      },
+      {
+       "word": "bullying",
+       "pos": "n"
+      },
+      {
+       "word": "cyberbullying",
+       "pos": "n"
+      }
+     ],
+     "collocations": [
+      "victims of cyberbullying",
+      "tackle cyberbullying"
+     ],
+     "example": "Schools are trying to tackle cyberbullying."
+    },
+    {
+     "word": "connect",
+     "pos": "v",
+     "ipa": "/kəˈnekt/",
+     "vi": "kết nối",
+     "word_family": [
+      {
+       "word": "connect",
+       "pos": "v"
+      },
+      {
+       "word": "connection",
+       "pos": "n"
+      },
+      {
+       "word": "connected",
+       "pos": "adj"
+      },
+      {
+       "word": "connectivity",
+       "pos": "n"
+      }
+     ],
+     "collocations": [
+      "connect with friends",
+      "stay connected"
+     ],
+     "example": "Social media helps me connect with old classmates."
+    },
+    {
+     "word": "authentic",
+     "pos": "adj",
+     "ipa": "/ɔːˈθentɪk/",
+     "vi": "chân thật, xác thực",
+     "word_family": [
+      {
+       "word": "authentic",
+       "pos": "adj"
+      },
+      {
+       "word": "authenticity",
+       "pos": "n"
+      },
+      {
+       "word": "authenticate",
+       "pos": "v"
+      }
+     ],
+     "collocations": [
+      "authentic content",
+      "feel authentic"
+     ],
+     "example": "Followers prefer influencers who seem authentic."
+    }
+   ]
+  },
+  {
+   "id": "green",
+   "level": "B1",
+   "title": "Environment & Green Living",
+   "title_vi": "Môi trường & sống xanh",
+   "category": "Environment",
+   "words": [
+    {
+     "word": "recycle",
+     "pos": "v",
+     "ipa": "/ˌriːˈsaɪkl/",
+     "vi": "tái chế",
+     "word_family": [
+      {
+       "word": "cycle",
+       "pos": "n"
+      },
+      {
+       "word": "recycle",
+       "pos": "v"
+      },
+      {
+       "word": "recycling",
+       "pos": "n"
+      },
+      {
+       "word": "recyclable",
+       "pos": "adj"
+      }
+     ],
+     "collocations": [
+      "recycle plastic",
+      "recycling bin"
+     ],
+     "example": "We recycle paper and glass."
+    },
+    {
+     "word": "waste",
+     "pos": "n",
+     "ipa": "/weɪst/",
+     "vi": "rác thải",
+     "word_family": [
+      {
+       "word": "waste",
+       "pos": "n"
+      },
+      {
+       "word": "waste",
+       "pos": "v"
+      },
+      {
+       "word": "wasteful",
+       "pos": "adj"
+      },
+      {
+       "word": "wastage",
+       "pos": "n"
+      }
+     ],
+     "collocations": [
+      "food waste",
+      "reduce waste"
+     ],
+     "example": "Food waste is a big problem."
+    },
+    {
+     "word": "plastic",
+     "pos": "n",
+     "ipa": "/ˈplæstɪk/",
+     "vi": "nhựa",
+     "word_family": [
+      {
+       "word": "plastic",
+       "pos": "n"
+      },
+      {
+       "word": "plastic",
+       "pos": "adj"
+      },
+      {
+       "word": "plastics",
+       "pos": "n"
+      }
+     ],
+     "collocations": [
+      "plastic bag",
+      "single-use plastic"
+     ],
+     "example": "Say no to plastic bags."
+    },
+    {
+     "word": "pollution",
+     "pos": "n",
+     "ipa": "/pəˈluːʃn/",
+     "vi": "ô nhiễm",
+     "word_family": [
+      {
+       "word": "pollute",
+       "pos": "v"
+      },
+      {
+       "word": "pollution",
+       "pos": "n"
+      },
+      {
+       "word": "pollutant",
+       "pos": "n"
+      },
+      {
+       "word": "polluted",
+       "pos": "adj"
+      }
+     ],
+     "collocations": [
+      "air pollution",
+      "reduce pollution"
+     ],
+     "example": "Air pollution is getting worse."
+    },
+    {
+     "word": "reusable",
+     "pos": "adj",
+     "ipa": "/ˌriːˈjuːzəbl/",
+     "vi": "dùng lại được",
+     "word_family": [
+      {
+       "word": "use",
+       "pos": "v"
+      },
+      {
+       "word": "reuse",
+       "pos": "v"
+      },
+      {
+       "word": "reusable",
+       "pos": "adj"
+      }
+     ],
+     "collocations": [
+      "reusable bag",
+      "reusable bottle"
+     ],
+     "example": "I carry a reusable bottle."
+    },
+    {
+     "word": "energy",
+     "pos": "n",
+     "ipa": "/ˈenədʒi/",
+     "vi": "năng lượng",
+     "word_family": [
+      {
+       "word": "energy",
+       "pos": "n"
+      },
+      {
+       "word": "energetic",
+       "pos": "adj"
+      },
+      {
+       "word": "energise",
+       "pos": "v"
+      }
+     ],
+     "collocations": [
+      "renewable energy",
+      "save energy"
+     ],
+     "example": "Solar energy is clean."
+    },
+    {
+     "word": "eco-friendly",
+     "pos": "adj",
+     "ipa": "/ˌiːkəʊ ˈfrendli/",
+     "vi": "thân thiện môi trường",
+     "word_family": [
+      {
+       "word": "ecology",
+       "pos": "n"
+      },
+      {
+       "word": "ecological",
+       "pos": "adj"
+      },
+      {
+       "word": "eco-friendly",
+       "pos": "adj"
+      }
+     ],
+     "collocations": [
+      "eco-friendly products",
+      "eco-friendly packaging"
+     ],
+     "example": "They sell eco-friendly products."
+    },
+    {
+     "word": "compost",
+     "pos": "n",
+     "ipa": "/ˈkɒmpɒst/",
+     "vi": "phân hữu cơ ủ",
+     "word_family": [
+      {
+       "word": "compost",
+       "pos": "n"
+      },
+      {
+       "word": "compost",
+       "pos": "v"
+      },
+      {
+       "word": "composting",
+       "pos": "n"
+      }
+     ],
+     "collocations": [
+      "compost bin",
+      "make compost"
+     ],
+     "example": "We turn kitchen waste into compost."
+    },
+    {
+     "word": "environment",
+     "pos": "n",
+     "ipa": "/ɪnˈvaɪrənmənt/",
+     "vi": "môi trường",
+     "word_family": [
+      {
+       "word": "environment",
+       "pos": "n"
+      },
+      {
+       "word": "environmental",
+       "pos": "adj"
+      },
+      {
+       "word": "environmentally",
+       "pos": "adv"
+      },
+      {
+       "word": "environmentalist",
+       "pos": "n"
+      }
+     ],
+     "collocations": [
+      "protect the environment",
+      "harm the environment"
+     ],
+     "example": "Plastic bags harm the environment."
+    },
+    {
+     "word": "climate change",
+     "pos": "n",
+     "ipa": "/ˈklaɪmət tʃeɪndʒ/",
+     "vi": "biến đổi khí hậu",
+     "word_family": [
+      {
+       "word": "climate",
+       "pos": "n"
+      },
+      {
+       "word": "climatic",
+       "pos": "adj"
+      },
+      {
+       "word": "change",
+       "pos": "n"
+      }
+     ],
+     "collocations": [
+      "tackle climate change",
+      "the effects of climate change"
+     ],
+     "example": "Climate change is causing more extreme weather."
+    },
+    {
+     "word": "carbon footprint",
+     "pos": "n",
+     "ipa": "/ˌkɑːbən ˈfʊtprɪnt/",
+     "vi": "lượng khí thải carbon cá nhân",
+     "word_family": [
+      {
+       "word": "carbon",
+       "pos": "n"
+      },
+      {
+       "word": "footprint",
+       "pos": "n"
+      },
+      {
+       "word": "carbon-neutral",
+       "pos": "adj"
+      }
+     ],
+     "collocations": [
+      "reduce your carbon footprint",
+      "a large carbon footprint"
+     ],
+     "example": "Flying less can reduce your carbon footprint."
+    },
+    {
+     "word": "renewable",
+     "pos": "adj",
+     "ipa": "/rɪˈnjuːəbl/",
+     "vi": "có thể tái tạo",
+     "word_family": [
+      {
+       "word": "renew",
+       "pos": "v"
+      },
+      {
+       "word": "renewable",
+       "pos": "adj"
+      },
+      {
+       "word": "renewal",
+       "pos": "n"
+      },
+      {
+       "word": "renewables",
+       "pos": "n"
+      }
+     ],
+     "collocations": [
+      "renewable energy",
+      "renewable resources"
+     ],
+     "example": "The country is investing in renewable energy."
+    },
+    {
+     "word": "conserve",
+     "pos": "v",
+     "ipa": "/kənˈsɜːv/",
+     "vi": "bảo tồn, tiết kiệm",
+     "word_family": [
+      {
+       "word": "conserve",
+       "pos": "v"
+      },
+      {
+       "word": "conservation",
+       "pos": "n"
+      },
+      {
+       "word": "conservationist",
+       "pos": "n"
+      }
+     ],
+     "collocations": [
+      "conserve water",
+      "conserve energy"
+     ],
+     "example": "Turn off the tap to conserve water."
+    },
+    {
+     "word": "protect",
+     "pos": "v",
+     "ipa": "/prəˈtekt/",
+     "vi": "bảo vệ",
+     "word_family": [
+      {
+       "word": "protect",
+       "pos": "v"
+      },
+      {
+       "word": "protection",
+       "pos": "n"
+      },
+      {
+       "word": "protective",
+       "pos": "adj"
+      },
+      {
+       "word": "protector",
+       "pos": "n"
+      }
+     ],
+     "collocations": [
+      "protect wildlife",
+      "protect the planet"
+     ],
+     "example": "We must protect rare animals."
+    },
+    {
+     "word": "sustainable",
+     "pos": "adj",
+     "ipa": "/səˈsteɪnəbl/",
+     "vi": "bền vững",
+     "word_family": [
+      {
+       "word": "sustain",
+       "pos": "v"
+      },
+      {
+       "word": "sustainable",
+       "pos": "adj"
+      },
+      {
+       "word": "sustainability",
+       "pos": "n"
+      },
+      {
+       "word": "sustainably",
+       "pos": "adv"
+      }
+     ],
+     "collocations": [
+      "sustainable development",
+      "a sustainable lifestyle"
+     ],
+     "example": "Cycling is a sustainable way to travel."
+    },
+    {
+     "word": "emissions",
+     "pos": "n",
+     "ipa": "/iˈmɪʃnz/",
+     "vi": "khí thải",
+     "word_family": [
+      {
+       "word": "emit",
+       "pos": "v"
+      },
+      {
+       "word": "emission",
+       "pos": "n"
+      },
+      {
+       "word": "emissions",
+       "pos": "n"
+      }
+     ],
+     "collocations": [
+      "carbon emissions",
+      "cut emissions"
+     ],
+     "example": "Cars produce a lot of carbon emissions."
+    },
+    {
+     "word": "deforestation",
+     "pos": "n",
+     "ipa": "/ˌdiːˌfɒrɪˈsteɪʃn/",
+     "vi": "nạn phá rừng",
+     "word_family": [
+      {
+       "word": "forest",
+       "pos": "n"
+      },
+      {
+       "word": "deforest",
+       "pos": "v"
+      },
+      {
+       "word": "deforestation",
+       "pos": "n"
+      },
+      {
+       "word": "reforestation",
+       "pos": "n"
+      }
+     ],
+     "collocations": [
+      "stop deforestation",
+      "rapid deforestation"
+     ],
+     "example": "Deforestation destroys animals' homes."
+    },
+    {
+     "word": "wildlife",
+     "pos": "n",
+     "ipa": "/ˈwaɪldlaɪf/",
+     "vi": "động vật hoang dã",
+     "word_family": [
+      {
+       "word": "wild",
+       "pos": "adj"
+      },
+      {
+       "word": "wildlife",
+       "pos": "n"
+      },
+      {
+       "word": "wilderness",
+       "pos": "n"
+      }
+     ],
+     "collocations": [
+      "protect wildlife",
+      "wildlife reserve"
+     ],
+     "example": "The park is home to a lot of wildlife."
+    },
+    {
+     "word": "solar panel",
+     "pos": "n",
+     "ipa": "/ˌsəʊlə ˈpænl/",
+     "vi": "tấm pin mặt trời",
+     "word_family": [
+      {
+       "word": "sun",
+       "pos": "n"
+      },
+      {
+       "word": "solar",
+       "pos": "adj"
+      },
+      {
+       "word": "panel",
+       "pos": "n"
+      }
+     ],
+     "collocations": [
+      "install solar panels",
+      "rooftop solar panels"
+     ],
+     "example": "We installed solar panels on our roof."
+    },
+    {
+     "word": "litter",
+     "pos": "n",
+     "ipa": "/ˈlɪtə(r)/",
+     "vi": "rác vứt bừa bãi",
+     "word_family": [
+      {
+       "word": "litter",
+       "pos": "n"
+      },
+      {
+       "word": "litter",
+       "pos": "v"
+      },
+      {
+       "word": "litterbug",
+       "pos": "n"
+      }
+     ],
+     "collocations": [
+      "drop litter",
+      "pick up litter"
+     ],
+     "example": "Please don't drop litter on the beach."
+    }
+   ]
+  },
+  {
+   "id": "interview",
+   "level": "B1",
+   "title": "Job Interviews",
+   "title_vi": "Phỏng vấn xin việc",
+   "category": "Work",
+   "words": [
+    {
+     "word": "apply",
+     "pos": "v",
+     "ipa": "/əˈplaɪ/",
+     "vi": "ứng tuyển",
+     "word_family": [
+      {
+       "word": "apply",
+       "pos": "v"
+      },
+      {
+       "word": "application",
+       "pos": "n"
+      },
+      {
+       "word": "applicant",
+       "pos": "n"
+      },
+      {
+       "word": "applicable",
+       "pos": "adj"
+      }
+     ],
+     "collocations": [
+      "apply for a job",
+      "apply online"
+     ],
+     "example": "I've applied for three jobs."
+    },
+    {
+     "word": "candidate",
+     "pos": "n",
+     "ipa": "/ˈkændɪdət/",
+     "vi": "ứng viên",
+     "word_family": [
+      {
+       "word": "candidate",
+       "pos": "n"
+      },
+      {
+       "word": "candidacy",
+       "pos": "n"
+      }
+     ],
+     "collocations": [
+      "a strong candidate",
+      "the ideal candidate"
+     ],
+     "example": "She was the best candidate."
+    },
+    {
+     "word": "experience",
+     "pos": "n",
+     "ipa": "/ɪkˈspɪəriəns/",
+     "vi": "kinh nghiệm",
+     "word_family": [
+      {
+       "word": "experience",
+       "pos": "n"
+      },
+      {
+       "word": "experience",
+       "pos": "v"
+      },
+      {
+       "word": "experienced",
+       "pos": "adj"
+      },
+      {
+       "word": "inexperienced",
+       "pos": "adj"
+      }
+     ],
+     "collocations": [
+      "work experience",
+      "gain experience"
+     ],
+     "example": "I have two years of experience."
+    },
+    {
+     "word": "strength",
+     "pos": "n",
+     "ipa": "/streŋθ/",
+     "vi": "điểm mạnh",
+     "word_family": [
+      {
+       "word": "strong",
+       "pos": "adj"
+      },
+      {
+       "word": "strength",
+       "pos": "n"
+      },
+      {
+       "word": "strengthen",
+       "pos": "v"
+      },
+      {
+       "word": "strongly",
+       "pos": "adv"
+      }
+     ],
+     "collocations": [
+      "my main strength",
+      "strengths and weaknesses"
+     ],
+     "example": "My main strength is teamwork."
+    },
+    {
+     "word": "weakness",
+     "pos": "n",
+     "ipa": "/ˈwiːknəs/",
+     "vi": "điểm yếu",
+     "word_family": [
+      {
+       "word": "weak",
+       "pos": "adj"
+      },
+      {
+       "word": "weakness",
+       "pos": "n"
+      },
+      {
+       "word": "weaken",
+       "pos": "v"
+      },
+      {
+       "word": "weakly",
+       "pos": "adv"
+      }
+     ],
+     "collocations": [
+      "biggest weakness",
+      "overcome a weakness"
+     ],
+     "example": "My weakness is public speaking."
+    },
+    {
+     "word": "salary",
+     "pos": "n",
+     "ipa": "/ˈsæləri/",
+     "vi": "mức lương",
+     "word_family": [
+      {
+       "word": "salary",
+       "pos": "n"
+      },
+      {
+       "word": "salaried",
+       "pos": "adj"
+      }
+     ],
+     "collocations": [
+      "a good salary",
+      "salary expectations"
+     ],
+     "example": "What salary do you expect?"
+    },
+    {
+     "word": "responsible",
+     "pos": "adj",
+     "ipa": "/rɪˈspɒnsəbl/",
+     "vi": "chịu trách nhiệm",
+     "word_family": [
+      {
+       "word": "responsible",
+       "pos": "adj"
+      },
+      {
+       "word": "responsibility",
+       "pos": "n"
+      },
+      {
+       "word": "responsibly",
+       "pos": "adv"
+      },
+      {
+       "word": "irresponsible",
+       "pos": "adj"
+      }
+     ],
+     "collocations": [
+      "responsible for sth",
+      "a responsible person"
+     ],
+     "example": "I was responsible for customer service."
+    },
+    {
+     "word": "hire",
+     "pos": "v",
+     "ipa": "/ˈhaɪə(r)/",
+     "vi": "thuê, tuyển",
+     "word_family": [
+      {
+       "word": "hire",
+       "pos": "v"
+      },
+      {
+       "word": "hire",
+       "pos": "n"
+      },
+      {
+       "word": "hiring",
+       "pos": "n"
+      }
+     ],
+     "collocations": [
+      "hire staff",
+      "get hired"
+     ],
+     "example": "They hired me after two interviews."
+    },
+    {
+     "word": "CV",
+     "pos": "n",
+     "ipa": "/ˌsiː ˈviː/",
+     "vi": "sơ yếu lý lịch",
+     "word_family": [
+      {
+       "word": "CV",
+       "pos": "n"
+      },
+      {
+       "word": "curriculum vitae",
+       "pos": "n"
+      }
+     ],
+     "collocations": [
+      "update your CV",
+      "send a CV"
+     ],
+     "example": "Please send your CV by Friday."
+    },
+    {
+     "word": "qualification",
+     "pos": "n",
+     "ipa": "/ˌkwɒlɪfɪˈkeɪʃn/",
+     "vi": "bằng cấp, trình độ",
+     "word_family": [
+      {
+       "word": "qualify",
+       "pos": "v"
+      },
+      {
+       "word": "qualification",
+       "pos": "n"
+      },
+      {
+       "word": "qualified",
+       "pos": "adj"
+      },
+      {
+       "word": "unqualified",
+       "pos": "adj"
+      }
+     ],
+     "collocations": [
+      "academic qualifications",
+      "the right qualifications"
+     ],
+     "example": "She has excellent qualifications for the job."
+    },
+    {
+     "word": "employer",
+     "pos": "n",
+     "ipa": "/ɪmˈplɔɪə(r)/",
+     "vi": "nhà tuyển dụng, chủ",
+     "word_family": [
+      {
+       "word": "employ",
+       "pos": "v"
+      },
+      {
+       "word": "employer",
+       "pos": "n"
+      },
+      {
+       "word": "employee",
+       "pos": "n"
+      },
+      {
+       "word": "employment",
+       "pos": "n"
+      }
+     ],
+     "collocations": [
+      "a good employer",
+      "potential employers"
+     ],
+     "example": "Employers value good communication skills."
+    },
+    {
+     "word": "position",
+     "pos": "n",
+     "ipa": "/pəˈzɪʃn/",
+     "vi": "vị trí công việc",
+     "word_family": [
+      {
+       "word": "position",
+       "pos": "n"
+      },
+      {
+       "word": "position",
+       "pos": "v"
+      },
+      {
+       "word": "positional",
+       "pos": "adj"
+      }
+     ],
+     "collocations": [
+      "apply for a position",
+      "a senior position"
+     ],
+     "example": "I'm applying for the position of sales manager."
+    },
+    {
+     "word": "vacancy",
+     "pos": "n",
+     "ipa": "/ˈveɪkənsi/",
+     "vi": "vị trí còn trống",
+     "word_family": [
+      {
+       "word": "vacant",
+       "pos": "adj"
+      },
+      {
+       "word": "vacancy",
+       "pos": "n"
+      },
+      {
+       "word": "vacate",
+       "pos": "v"
+      }
+     ],
+     "collocations": [
+      "job vacancies",
+      "fill a vacancy"
+     ],
+     "example": "There are three vacancies in the marketing team."
+    },
+    {
+     "word": "reference",
+     "pos": "n",
+     "ipa": "/ˈrefrəns/",
+     "vi": "thư giới thiệu, người tham chiếu",
+     "word_family": [
+      {
+       "word": "refer",
+       "pos": "v"
+      },
+      {
+       "word": "reference",
+       "pos": "n"
+      },
+      {
+       "word": "referee",
+       "pos": "n"
+      }
+     ],
+     "collocations": [
+      "a reference letter",
+      "provide references"
+     ],
+     "example": "My old manager wrote me a good reference."
+    },
+    {
+     "word": "teamwork",
+     "pos": "n",
+     "ipa": "/ˈtiːmwɜːk/",
+     "vi": "làm việc nhóm",
+     "word_family": [
+      {
+       "word": "team",
+       "pos": "n"
+      },
+      {
+       "word": "teamwork",
+       "pos": "n"
+      },
+      {
+       "word": "teammate",
+       "pos": "n"
+      }
+     ],
+     "collocations": [
+      "good teamwork",
+      "teamwork skills"
+     ],
+     "example": "This job requires strong teamwork skills."
+    },
+    {
+     "word": "recruit",
+     "pos": "v",
+     "ipa": "/rɪˈkruːt/",
+     "vi": "tuyển dụng",
+     "word_family": [
+      {
+       "word": "recruit",
+       "pos": "v"
+      },
+      {
+       "word": "recruit",
+       "pos": "n"
+      },
+      {
+       "word": "recruitment",
+       "pos": "n"
+      },
+      {
+       "word": "recruiter",
+       "pos": "n"
+      }
+     ],
+     "collocations": [
+      "recruit staff",
+      "recruit graduates"
+     ],
+     "example": "The company is recruiting new staff."
+    },
+    {
+     "word": "promotion",
+     "pos": "n",
+     "ipa": "/prəˈməʊʃn/",
+     "vi": "sự thăng chức",
+     "word_family": [
+      {
+       "word": "promote",
+       "pos": "v"
+      },
+      {
+       "word": "promotion",
+       "pos": "n"
+      },
+      {
+       "word": "promotional",
+       "pos": "adj"
+      }
+     ],
+     "collocations": [
+      "get a promotion",
+      "chances of promotion"
+     ],
+     "example": "She got a promotion after two years."
+    },
+    {
+     "word": "flexible",
+     "pos": "adj",
+     "ipa": "/ˈfleksəbl/",
+     "vi": "linh hoạt",
+     "word_family": [
+      {
+       "word": "flex",
+       "pos": "v"
+      },
+      {
+       "word": "flexible",
+       "pos": "adj"
+      },
+      {
+       "word": "flexibility",
+       "pos": "n"
+      },
+      {
+       "word": "inflexible",
+       "pos": "adj"
+      }
+     ],
+     "collocations": [
+      "flexible hours",
+      "a flexible approach"
+     ],
+     "example": "The job offers flexible working hours."
+    },
+    {
+     "word": "confident",
+     "pos": "adj",
+     "ipa": "/ˈkɒnfɪdənt/",
+     "vi": "tự tin",
+     "word_family": [
+      {
+       "word": "confide",
+       "pos": "v"
+      },
+      {
+       "word": "confidence",
+       "pos": "n"
+      },
+      {
+       "word": "confident",
+       "pos": "adj"
+      },
+      {
+       "word": "confidently",
+       "pos": "adv"
+      }
+     ],
+     "collocations": [
+      "feel confident",
+      "confident speaker"
+     ],
+     "example": "Try to look confident in the interview."
+    },
+    {
+     "word": "interviewer",
+     "pos": "n",
+     "ipa": "/ˈɪntəvjuːə(r)/",
+     "vi": "người phỏng vấn",
+     "word_family": [
+      {
+       "word": "interview",
+       "pos": "n"
+      },
+      {
+       "word": "interview",
+       "pos": "v"
+      },
+      {
+       "word": "interviewer",
+       "pos": "n"
+      },
+      {
+       "word": "interviewee",
+       "pos": "n"
+      }
+     ],
+     "collocations": [
+      "impress the interviewer",
+      "the interviewer asked"
+     ],
+     "example": "The interviewer asked about my last job."
+    }
+   ]
+  }
+ ]
+}

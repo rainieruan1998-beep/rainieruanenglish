@@ -1,0 +1,901 @@
+{
+ "schema": "vocabulary-expansion-v1",
+ "range": "v31–v60",
+ "levels": "A1–C1",
+ "items": [
+  {
+   "id": "v31",
+   "level": "A1",
+   "topic": "Finance",
+   "topic_vi": "Tài chính",
+   "word": "wallet",
+   "pos": "n",
+   "ipa": "/ˈwɒlɪt/",
+   "vi": "cái ví",
+   "word_family": [
+    {
+     "word": "wallet",
+     "pos": "n"
+    },
+    {
+     "word": "e-wallet",
+     "pos": "n"
+    }
+   ],
+   "collocations": [
+    "a leather wallet",
+    "lose your wallet"
+   ],
+   "example": "I left my wallet at home, so I paid by phone."
+  },
+  {
+   "id": "v32",
+   "level": "A2",
+   "topic": "Finance",
+   "topic_vi": "Tài chính",
+   "word": "loan",
+   "pos": "n",
+   "ipa": "/ləʊn/",
+   "vi": "khoản vay",
+   "word_family": [
+    {
+     "word": "loan",
+     "pos": "n"
+    },
+    {
+     "word": "loan",
+     "pos": "v"
+    },
+    {
+     "word": "lend",
+     "pos": "v"
+    },
+    {
+     "word": "lender",
+     "pos": "n"
+    }
+   ],
+   "collocations": [
+    "take out a loan",
+    "pay back a loan"
+   ],
+   "example": "She took out a loan to buy a car."
+  },
+  {
+   "id": "v33",
+   "level": "B1",
+   "topic": "Finance",
+   "topic_vi": "Tài chính",
+   "word": "invest",
+   "pos": "v",
+   "ipa": "/ɪnˈvest/",
+   "vi": "đầu tư",
+   "word_family": [
+    {
+     "word": "invest",
+     "pos": "v"
+    },
+    {
+     "word": "investment",
+     "pos": "n"
+    },
+    {
+     "word": "investor",
+     "pos": "n"
+    }
+   ],
+   "collocations": [
+    "invest money in",
+    "invest wisely"
+   ],
+   "example": "My parents invested their savings in land."
+  },
+  {
+   "id": "v34",
+   "level": "B1",
+   "topic": "Finance",
+   "topic_vi": "Tài chính",
+   "word": "income",
+   "pos": "n",
+   "ipa": "/ˈɪnkʌm/",
+   "vi": "thu nhập",
+   "word_family": [
+    {
+     "word": "income",
+     "pos": "n"
+    },
+    {
+     "word": "low-income",
+     "pos": "adj"
+    },
+    {
+     "word": "income tax",
+     "pos": "n"
+    }
+   ],
+   "collocations": [
+    "a monthly income",
+    "a source of income"
+   ],
+   "example": "Tourism is the main source of income for the island."
+  },
+  {
+   "id": "v35",
+   "level": "B2",
+   "topic": "Finance",
+   "topic_vi": "Tài chính",
+   "word": "mortgage",
+   "pos": "n",
+   "ipa": "/ˈmɔːɡɪdʒ/",
+   "vi": "khoản vay thế chấp (mua nhà)",
+   "word_family": [
+    {
+     "word": "mortgage",
+     "pos": "n"
+    },
+    {
+     "word": "mortgage",
+     "pos": "v"
+    },
+    {
+     "word": "mortgaged",
+     "pos": "adj"
+    }
+   ],
+   "collocations": [
+    "take out a mortgage",
+    "pay off the mortgage"
+   ],
+   "example": "It took them twenty years to pay off the mortgage."
+  },
+  {
+   "id": "v36",
+   "level": "B2",
+   "topic": "Finance",
+   "topic_vi": "Tài chính",
+   "word": "profitable",
+   "pos": "adj",
+   "ipa": "/ˈprɒfɪtəbl/",
+   "vi": "có lãi, sinh lời",
+   "word_family": [
+    {
+     "word": "profit",
+     "pos": "n"
+    },
+    {
+     "word": "profit",
+     "pos": "v"
+    },
+    {
+     "word": "profitable",
+     "pos": "adj"
+    },
+    {
+     "word": "profitability",
+     "pos": "n"
+    }
+   ],
+   "collocations": [
+    "highly profitable",
+    "a profitable business"
+   ],
+   "example": "Online shops can be highly profitable."
+  },
+  {
+   "id": "v37",
+   "level": "C1",
+   "topic": "Finance",
+   "topic_vi": "Tài chính",
+   "word": "fluctuate",
+   "pos": "v",
+   "ipa": "/ˈflʌktʃueɪt/",
+   "vi": "dao động, lên xuống thất thường",
+   "word_family": [
+    {
+     "word": "fluctuate",
+     "pos": "v"
+    },
+    {
+     "word": "fluctuation",
+     "pos": "n"
+    },
+    {
+     "word": "fluctuating",
+     "pos": "adj"
+    }
+   ],
+   "collocations": [
+    "prices fluctuate",
+    "fluctuate wildly"
+   ],
+   "example": "The price of gold fluctuates daily."
+  },
+  {
+   "id": "v38",
+   "level": "C1",
+   "topic": "Finance",
+   "topic_vi": "Tài chính",
+   "word": "volatile",
+   "pos": "adj",
+   "ipa": "/ˈvɒlətaɪl/",
+   "vi": "biến động mạnh, bất ổn",
+   "word_family": [
+    {
+     "word": "volatile",
+     "pos": "adj"
+    },
+    {
+     "word": "volatility",
+     "pos": "n"
+    }
+   ],
+   "collocations": [
+    "a volatile market",
+    "highly volatile"
+   ],
+   "example": "Cryptocurrency is a highly volatile investment."
+  },
+  {
+   "id": "v39",
+   "level": "A1",
+   "topic": "Psychology",
+   "topic_vi": "Tâm lý học",
+   "word": "worried",
+   "pos": "adj",
+   "ipa": "/ˈwʌrid/",
+   "vi": "lo lắng",
+   "word_family": [
+    {
+     "word": "worry",
+     "pos": "v"
+    },
+    {
+     "word": "worry",
+     "pos": "n"
+    },
+    {
+     "word": "worried",
+     "pos": "adj"
+    },
+    {
+     "word": "worrying",
+     "pos": "adj"
+    }
+   ],
+   "collocations": [
+    "worried about",
+    "look worried"
+   ],
+   "example": "I'm worried about my exam tomorrow."
+  },
+  {
+   "id": "v40",
+   "level": "A2",
+   "topic": "Psychology",
+   "topic_vi": "Tâm lý học",
+   "word": "memory",
+   "pos": "n",
+   "ipa": "/ˈmeməri/",
+   "vi": "trí nhớ, kỷ niệm",
+   "word_family": [
+    {
+     "word": "memory",
+     "pos": "n"
+    },
+    {
+     "word": "memorise",
+     "pos": "v"
+    },
+    {
+     "word": "memorable",
+     "pos": "adj"
+    }
+   ],
+   "collocations": [
+    "a good memory",
+    "childhood memories"
+   ],
+   "example": "My grandmother has a very good memory."
+  },
+  {
+   "id": "v41",
+   "level": "B1",
+   "topic": "Psychology",
+   "topic_vi": "Tâm lý học",
+   "word": "personality",
+   "pos": "n",
+   "ipa": "/ˌpɜːsəˈnæləti/",
+   "vi": "tính cách",
+   "word_family": [
+    {
+     "word": "person",
+     "pos": "n"
+    },
+    {
+     "word": "personal",
+     "pos": "adj"
+    },
+    {
+     "word": "personality",
+     "pos": "n"
+    },
+    {
+     "word": "personally",
+     "pos": "adv"
+    }
+   ],
+   "collocations": [
+    "a strong personality",
+    "personality traits"
+   ],
+   "example": "She has a warm and friendly personality."
+  },
+  {
+   "id": "v42",
+   "level": "B1",
+   "topic": "Psychology",
+   "topic_vi": "Tâm lý học",
+   "word": "motivation",
+   "pos": "n",
+   "ipa": "/ˌməʊtɪˈveɪʃn/",
+   "vi": "động lực",
+   "word_family": [
+    {
+     "word": "motivate",
+     "pos": "v"
+    },
+    {
+     "word": "motivation",
+     "pos": "n"
+    },
+    {
+     "word": "motivated",
+     "pos": "adj"
+    },
+    {
+     "word": "motivational",
+     "pos": "adj"
+    }
+   ],
+   "collocations": [
+    "a lack of motivation",
+    "boost motivation"
+   ],
+   "example": "Setting small goals can boost your motivation."
+  },
+  {
+   "id": "v43",
+   "level": "B2",
+   "topic": "Psychology",
+   "topic_vi": "Tâm lý học",
+   "word": "self-esteem",
+   "pos": "n",
+   "ipa": "/ˌself ɪˈstiːm/",
+   "vi": "lòng tự trọng, sự tự tin vào bản thân",
+   "word_family": [
+    {
+     "word": "esteem",
+     "pos": "n"
+    },
+    {
+     "word": "esteem",
+     "pos": "v"
+    },
+    {
+     "word": "self-esteem",
+     "pos": "n"
+    }
+   ],
+   "collocations": [
+    "low self-esteem",
+    "boost self-esteem"
+   ],
+   "example": "Constant criticism can lead to low self-esteem."
+  },
+  {
+   "id": "v44",
+   "level": "B2",
+   "topic": "Psychology",
+   "topic_vi": "Tâm lý học",
+   "word": "behaviour",
+   "pos": "n",
+   "ipa": "/bɪˈheɪvjə(r)/",
+   "vi": "hành vi",
+   "word_family": [
+    {
+     "word": "behave",
+     "pos": "v"
+    },
+    {
+     "word": "behaviour",
+     "pos": "n"
+    },
+    {
+     "word": "behavioural",
+     "pos": "adj"
+    }
+   ],
+   "collocations": [
+    "human behaviour",
+    "change your behaviour"
+   ],
+   "example": "Advertising can influence consumer behaviour."
+  },
+  {
+   "id": "v45",
+   "level": "C1",
+   "topic": "Psychology",
+   "topic_vi": "Tâm lý học",
+   "word": "cognitive",
+   "pos": "adj",
+   "ipa": "/ˈkɒɡnətɪv/",
+   "vi": "thuộc về nhận thức",
+   "word_family": [
+    {
+     "word": "cognition",
+     "pos": "n"
+    },
+    {
+     "word": "cognitive",
+     "pos": "adj"
+    },
+    {
+     "word": "cognitively",
+     "pos": "adv"
+    }
+   ],
+   "collocations": [
+    "cognitive development",
+    "cognitive decline"
+   ],
+   "example": "Reading regularly may slow cognitive decline."
+  },
+  {
+   "id": "v46",
+   "level": "C1",
+   "topic": "Psychology",
+   "topic_vi": "Tâm lý học",
+   "word": "resilience",
+   "pos": "n",
+   "ipa": "/rɪˈzɪliəns/",
+   "vi": "khả năng phục hồi, sức bật tinh thần",
+   "word_family": [
+    {
+     "word": "resilience",
+     "pos": "n"
+    },
+    {
+     "word": "resilient",
+     "pos": "adj"
+    },
+    {
+     "word": "resiliently",
+     "pos": "adv"
+    }
+   ],
+   "collocations": [
+    "build resilience",
+    "emotional resilience"
+   ],
+   "example": "Sport helps children build emotional resilience."
+  },
+  {
+   "id": "v47",
+   "level": "A1",
+   "topic": "Environment",
+   "topic_vi": "Môi trường",
+   "word": "nature",
+   "pos": "n",
+   "ipa": "/ˈneɪtʃə(r)/",
+   "vi": "thiên nhiên",
+   "word_family": [
+    {
+     "word": "nature",
+     "pos": "n"
+    },
+    {
+     "word": "natural",
+     "pos": "adj"
+    },
+    {
+     "word": "naturally",
+     "pos": "adv"
+    }
+   ],
+   "collocations": [
+    "in nature",
+    "protect nature"
+   ],
+   "example": "I feel relaxed when I'm in nature."
+  },
+  {
+   "id": "v48",
+   "level": "A2",
+   "topic": "Environment",
+   "topic_vi": "Môi trường",
+   "word": "flood",
+   "pos": "n",
+   "ipa": "/flʌd/",
+   "vi": "lũ lụt",
+   "word_family": [
+    {
+     "word": "flood",
+     "pos": "n"
+    },
+    {
+     "word": "flood",
+     "pos": "v"
+    },
+    {
+     "word": "flooding",
+     "pos": "n"
+    },
+    {
+     "word": "flooded",
+     "pos": "adj"
+    }
+   ],
+   "collocations": [
+    "heavy floods",
+    "a flood warning"
+   ],
+   "example": "Heavy floods hit central Viet Nam last October."
+  },
+  {
+   "id": "v49",
+   "level": "B1",
+   "topic": "Environment",
+   "topic_vi": "Môi trường",
+   "word": "drought",
+   "pos": "n",
+   "ipa": "/draʊt/",
+   "vi": "hạn hán",
+   "word_family": [
+    {
+     "word": "drought",
+     "pos": "n"
+    },
+    {
+     "word": "drought-stricken",
+     "pos": "adj"
+    }
+   ],
+   "collocations": [
+    "a severe drought",
+    "a long drought"
+   ],
+   "example": "The drought destroyed most of the rice crop."
+  },
+  {
+   "id": "v50",
+   "level": "B1",
+   "topic": "Environment",
+   "topic_vi": "Môi trường",
+   "word": "endangered",
+   "pos": "adj",
+   "ipa": "/ɪnˈdeɪndʒəd/",
+   "vi": "có nguy cơ tuyệt chủng",
+   "word_family": [
+    {
+     "word": "danger",
+     "pos": "n"
+    },
+    {
+     "word": "endanger",
+     "pos": "v"
+    },
+    {
+     "word": "endangered",
+     "pos": "adj"
+    }
+   ],
+   "collocations": [
+    "endangered species",
+    "critically endangered"
+   ],
+   "example": "The saola is a critically endangered animal."
+  },
+  {
+   "id": "v51",
+   "level": "B2",
+   "topic": "Environment",
+   "topic_vi": "Môi trường",
+   "word": "habitat",
+   "pos": "n",
+   "ipa": "/ˈhæbɪtæt/",
+   "vi": "môi trường sống (của sinh vật)",
+   "word_family": [
+    {
+     "word": "habitat",
+     "pos": "n"
+    },
+    {
+     "word": "inhabit",
+     "pos": "v"
+    },
+    {
+     "word": "inhabitant",
+     "pos": "n"
+    },
+    {
+     "word": "habitable",
+     "pos": "adj"
+    }
+   ],
+   "collocations": [
+    "natural habitat",
+    "habitat loss"
+   ],
+   "example": "Habitat loss is the biggest threat to wildlife."
+  },
+  {
+   "id": "v52",
+   "level": "C1",
+   "topic": "Environment",
+   "topic_vi": "Môi trường",
+   "word": "degradation",
+   "pos": "n",
+   "ipa": "/ˌdeɡrəˈdeɪʃn/",
+   "vi": "sự suy thoái",
+   "word_family": [
+    {
+     "word": "degrade",
+     "pos": "v"
+    },
+    {
+     "word": "degradation",
+     "pos": "n"
+    },
+    {
+     "word": "degradable",
+     "pos": "adj"
+    }
+   ],
+   "collocations": [
+    "environmental degradation",
+    "land degradation"
+   ],
+   "example": "Overfarming leads to land degradation."
+  },
+  {
+   "id": "v53",
+   "level": "C1",
+   "topic": "Environment",
+   "topic_vi": "Môi trường",
+   "word": "depletion",
+   "pos": "n",
+   "ipa": "/dɪˈpliːʃn/",
+   "vi": "sự cạn kiệt",
+   "word_family": [
+    {
+     "word": "deplete",
+     "pos": "v"
+    },
+    {
+     "word": "depletion",
+     "pos": "n"
+    },
+    {
+     "word": "depleted",
+     "pos": "adj"
+    }
+   ],
+   "collocations": [
+    "ozone depletion",
+    "resource depletion"
+   ],
+   "example": "Overfishing has caused serious depletion of fish stocks."
+  },
+  {
+   "id": "v54",
+   "level": "B1",
+   "topic": "IELTS Speaking",
+   "topic_vi": "IELTS Speaking",
+   "word": "describe",
+   "pos": "v",
+   "ipa": "/dɪˈskraɪb/",
+   "vi": "mô tả",
+   "word_family": [
+    {
+     "word": "describe",
+     "pos": "v"
+    },
+    {
+     "word": "description",
+     "pos": "n"
+    },
+    {
+     "word": "descriptive",
+     "pos": "adj"
+    }
+   ],
+   "collocations": [
+    "describe a person",
+    "describe in detail"
+   ],
+   "example": "Describe a place you would like to visit."
+  },
+  {
+   "id": "v55",
+   "level": "B1",
+   "topic": "IELTS Speaking",
+   "topic_vi": "IELTS Speaking",
+   "word": "memorable",
+   "pos": "adj",
+   "ipa": "/ˈmemərəbl/",
+   "vi": "đáng nhớ",
+   "word_family": [
+    {
+     "word": "memory",
+     "pos": "n"
+    },
+    {
+     "word": "memorise",
+     "pos": "v"
+    },
+    {
+     "word": "memorable",
+     "pos": "adj"
+    },
+    {
+     "word": "memorably",
+     "pos": "adv"
+    }
+   ],
+   "collocations": [
+    "a memorable experience",
+    "truly memorable"
+   ],
+   "example": "My most memorable trip was to Ha Giang."
+  },
+  {
+   "id": "v56",
+   "level": "B2",
+   "topic": "IELTS Speaking",
+   "topic_vi": "IELTS Speaking",
+   "word": "fascinating",
+   "pos": "adj",
+   "ipa": "/ˈfæsɪneɪtɪŋ/",
+   "vi": "cuốn hút, hấp dẫn",
+   "word_family": [
+    {
+     "word": "fascinate",
+     "pos": "v"
+    },
+    {
+     "word": "fascination",
+     "pos": "n"
+    },
+    {
+     "word": "fascinating",
+     "pos": "adj"
+    },
+    {
+     "word": "fascinated",
+     "pos": "adj"
+    }
+   ],
+   "collocations": [
+    "absolutely fascinating",
+    "a fascinating insight"
+   ],
+   "example": "I find ancient history absolutely fascinating."
+  },
+  {
+   "id": "v57",
+   "level": "B2",
+   "topic": "IELTS Speaking",
+   "topic_vi": "IELTS Speaking",
+   "word": "elaborate",
+   "pos": "v",
+   "ipa": "/ɪˈlæbəreɪt/",
+   "vi": "nói rõ thêm, triển khai ý",
+   "word_family": [
+    {
+     "word": "elaborate",
+     "pos": "v"
+    },
+    {
+     "word": "elaborate",
+     "pos": "adj"
+    },
+    {
+     "word": "elaboration",
+     "pos": "n"
+    }
+   ],
+   "collocations": [
+    "elaborate on",
+    "elaborate further"
+   ],
+   "example": "Always elaborate on your answers in Part 1."
+  },
+  {
+   "id": "v58",
+   "level": "B2",
+   "topic": "IELTS Speaking",
+   "topic_vi": "IELTS Speaking",
+   "word": "fluency",
+   "pos": "n",
+   "ipa": "/ˈfluːənsi/",
+   "vi": "sự trôi chảy",
+   "word_family": [
+    {
+     "word": "fluent",
+     "pos": "adj"
+    },
+    {
+     "word": "fluency",
+     "pos": "n"
+    },
+    {
+     "word": "fluently",
+     "pos": "adv"
+    }
+   ],
+   "collocations": [
+    "fluency and coherence",
+    "improve your fluency"
+   ],
+   "example": "Shadowing is a great way to improve your fluency."
+  },
+  {
+   "id": "v59",
+   "level": "C1",
+   "topic": "IELTS Speaking",
+   "topic_vi": "IELTS Speaking",
+   "word": "articulate",
+   "pos": "v",
+   "ipa": "/ɑːˈtɪkjuleɪt/",
+   "vi": "diễn đạt rõ ràng, mạch lạc",
+   "word_family": [
+    {
+     "word": "articulate",
+     "pos": "v"
+    },
+    {
+     "word": "articulate",
+     "pos": "adj"
+    },
+    {
+     "word": "articulation",
+     "pos": "n"
+    }
+   ],
+   "collocations": [
+    "articulate your ideas",
+    "articulate clearly"
+   ],
+   "example": "Part 3 tests how well you can articulate abstract ideas."
+  },
+  {
+   "id": "v60",
+   "level": "C1",
+   "topic": "IELTS Speaking",
+   "topic_vi": "IELTS Speaking",
+   "word": "anecdote",
+   "pos": "n",
+   "ipa": "/ˈænɪkdəʊt/",
+   "vi": "giai thoại, câu chuyện ngắn có thật",
+   "word_family": [
+    {
+     "word": "anecdote",
+     "pos": "n"
+    },
+    {
+     "word": "anecdotal",
+     "pos": "adj"
+    },
+    {
+     "word": "anecdotally",
+     "pos": "adv"
+    }
+   ],
+   "collocations": [
+    "tell an anecdote",
+    "a personal anecdote"
+   ],
+   "example": "A short personal anecdote makes your Part 2 answer vivid."
+  }
+ ]
+}

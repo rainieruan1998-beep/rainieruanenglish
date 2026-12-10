@@ -1,0 +1,14 @@
+const {JSDOM,VirtualConsole}=require('jsdom');let html=require('fs').readFileSync(process.argv[2]||'index.html','utf8');
+const i=html.lastIndexOf("}\n</script>");html=html.slice(0,i)+`window.__qa=()=>{const R=KB(),bad=[];
+R.g.filter(x=>!x.dup).forEach(x=>{(x.q||[]).forEach((q,k)=>{if(!Array.isArray(q[1])||q[2]==null||q[2]<0||q[2]>=q[1].length)bad.push("g-ans:"+x.n+"#"+k);if(new Set(q[1]).size!==q[1].length)bad.push("g-dupopt:"+x.n+"#"+k);if(q[0].includes("___")&&q[1][q[2]]===undefined)bad.push("g-blank:"+x.n)});if(!x.f||!x.f.length)bad.push("g-nofml:"+x.n);if(!x.use)bad.push("g-nouse:"+x.n)});
+const names={};R.g.filter(x=>!x.dup).forEach(x=>{const k=x.n.toLowerCase();names[k]=(names[k]||0)+1});Object.entries(names).filter(e=>e[1]>1).forEach(e=>bad.push("g-dupname:"+e[0]));
+GT25.forEach((x,k)=>x[7].forEach((q,j)=>{if(q[2]<0||q[2]>=q[1].length)bad.push("gt25:"+k+"#"+j)}));
+GR.forEach(x=>x.q.forEach((q,j)=>{if(q[2]>=q[1].length)bad.push("gr:"+x.id)}));
+UPD.forEach(x=>{if(!x.s.includes("["))bad.push("upg:"+x.b)});
+const vw={};VBANK.forEach(x=>{const k=x.word.toLowerCase();vw[k]=(vw[k]||0)+1;if(!x.ipa||!x.vi||!x.example)bad.push("vb-missing:"+x.word)});Object.entries(vw).filter(e=>e[1]>1).forEach(e=>bad.push("vb-dup:"+e[0]));
+const ids={};VBANK.forEach(x=>{ids[x.id]=(ids[x.id]||0)+1});Object.entries(ids).filter(e=>e[1]>1).forEach(e=>bad.push("vb-dupid:"+e[0]));
+R.i.filter(x=>!x.dup).forEach(x=>{if(!x.fig||!x.ex)bad.push("i-missing:"+x.e)});
+return {g:R.g.filter(x=>!x.dup).length,i:R.i.filter(x=>!x.dup).length,v:R.v.length,p:R.p.length,vb:VBANK.length,gr:GR.length,bad}};`+html.slice(i);
+const errs=[];const vc=new VirtualConsole();vc.on('jsdomError',e=>errs.push(e.message));vc.on('error',e=>errs.push(String(e)));
+const dom=new JSDOM(html,{runScripts:'dangerously',pretendToBeVisual:true,virtualConsole:vc,url:'https://x.test/'});
+setTimeout(()=>{const r=dom.window.__qa();console.log(JSON.stringify({...r,bad:r.bad.length}));console.log(r.bad.slice(0,60).join("\n"));console.log("errors",errs.filter(e=>!/scrollTo/.test(e)).slice(0,5));process.exit(0)},2500);
