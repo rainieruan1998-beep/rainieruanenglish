@@ -384,6 +384,19 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke
 .gimg{width:100%;max-width:260px;border-radius:16px;display:block;box-shadow:0 6px 18px rgba(0,0,0,.18)}
 .ggift{margin:2px 4px 0;font-size:14px;color:var(--ink)}.gbtns2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.gbtns2 .go{width:100%;font-size:13.5px;padding:0 8px;line-height:1.2;text-align:center}
 .gmsg{display:grid;gap:4px;padding:12px 14px;border-radius:14px;background:color-mix(in srgb,var(--surf) 80%,transparent);color:var(--ink);text-align:center}.gmsg b{font-size:15px}.gmsg span{font-size:13.5px;color:var(--mute)}
+.gsway{transform-origin:50% 100%;animation:gsway 4.8s ease-in-out infinite alternate;will-change:transform}
+.gsway-img{transform-origin:50% 92%;animation-duration:5.6s}
+@keyframes gsway{0%{transform:skewX(1.4deg)}100%{transform:skewX(-1.4deg)}}
+.gimgw{position:relative;width:100%;max-width:260px;overflow:hidden;border-radius:16px;box-shadow:0 6px 18px rgba(0,0,0,.18);line-height:0}
+.gimgw .gimg{box-shadow:none;border-radius:0;max-width:none;transform:scale(1.04)}
+.gimgw i{position:absolute;pointer-events:none;display:block}
+.gsp{width:9px;height:9px;margin:-4.5px;background:radial-gradient(circle,#fff 0 18%,rgba(255,248,200,.9) 30%,transparent 70%);clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%);animation:gtw 2.8s ease-in-out infinite;opacity:0}
+@keyframes gtw{0%,100%{opacity:0;transform:scale(.3) rotate(0)}45%{opacity:1;transform:scale(1.25) rotate(45deg)}60%{opacity:.9;transform:scale(1) rotate(60deg)}}
+.gglow{width:16px;height:16px;margin:-8px;border-radius:50%;background:radial-gradient(circle,rgba(255,230,140,.85),rgba(255,200,90,0) 70%);animation:gpulse 3s ease-in-out infinite}
+@keyframes gpulse{0%,100%{opacity:.25;transform:scale(.8)}50%{opacity:.9;transform:scale(1.25)}}
+.gleaf{top:-6%;width:7px;height:4px;border-radius:70% 10%;background:#65A30D;opacity:0;animation:gfall 10s linear infinite}
+@keyframes gfall{0%{opacity:0;transform:translate(0,0) rotate(0)}10%{opacity:.9}50%{transform:translate(28px,140px) rotate(200deg)}90%{opacity:.8}100%{opacity:0;transform:translate(-6px,300px) rotate(420deg)}}
+@media (prefers-reduced-motion:reduce){.gsway,.gsp,.gglow,.gleaf{animation:none!important}.gsp,.gleaf{display:none!important}}
 </style>
 </head>
 <body>

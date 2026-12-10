@@ -37,6 +37,15 @@ const GMSG=[["Small steps every day lead to big results.","Mỗi ngày một bư
 ["The more you practise, the luckier you get.","Càng luyện tập, bạn càng gặp may."],
 ["Nothing is impossible to a willing heart.","Không gì là không thể với trái tim quyết tâm."]];
 let GSVGN=0;
+function gImgAnim(){/* lấp lánh: vị trí trên tán cây (%), độ trễ khác nhau */
+ const SP=[[22,30,0],[35,18,.7],[50,12,1.4],[64,20,.3],[78,30,1.1],[30,44,1.8],[46,36,.5],[60,42,2.2],[72,46,.9],[86,40,1.6],[40,56,2.6],[58,58,.2],[20,52,1.2],[82,56,2]];
+ const GL=[[27,41],[38,46],[62,38],[75,48],[46,58],[66,56]];
+ const LF=[[30,1],[55,3.5],[75,6],[42,8.5]];
+ return `<div class="gimgw"><div class="gsway gsway-img"><img class="gimg" src="${GTREEIMG}" alt="Cây điều ước nở hoa"></div>
+ ${GL.map(([x,y],i)=>`<i class="gglow" style="left:${x}%;top:${y}%;animation-delay:${(i*.6).toFixed(1)}s"></i>`).join("")}
+ ${SP.map(([x,y,d])=>`<i class="gsp" style="left:${x}%;top:${y}%;animation-delay:${d}s"></i>`).join("")}
+ ${LF.map(([x,d])=>`<i class="gleaf" style="left:${x}%;animation-delay:${d}s"></i>`).join("")}</div>`}
+
 function gRib(x,y,l,c){c=c||"#DC2626";const sw=(l*.18).toFixed(1),e=(y+l).toFixed(1);
  return `<g><path d="M${x-1.3} ${y} C${x-1.3+(+sw)} ${y+l*.35} ${x-1.8-(+sw)} ${y+l*.7} ${x-0.6} ${e} L${x+0.6} ${(+e-1.6).toFixed(1)} L${x+1.9} ${e} C${x+0.6-(+sw)} ${y+l*.7} ${x+1.3+(+sw)} ${y+l*.35} ${x+1.3} ${y} Z" fill="${c}"/><path d="M${x+0.3} ${y+1.5} C${x+0.3+(+sw)*.8} ${y+l*.35} ${x-(+sw)*.8} ${y+l*.6} ${x+0.2} ${(y+l*.85).toFixed(1)}" stroke="#FCA5A5" stroke-width=".6" fill="none" opacity=".7"/><rect x="${x-2.2}" y="${y-1.2}" width="4.4" height="2.2" rx="1" fill="#7F1D1D"/></g>`}
 function gBow(x,y,c){return `<g transform="translate(${x} ${y})"><path d="M0 0 C-5 -5 -9 -1 -7 3 C-5 5 -2 3 0 0 Z M0 0 C5 -5 9 -1 7 3 C5 5 2 3 0 0 Z" fill="${c||"#DC2626"}"/><path d="M0 0 l-3 8 M0 0 l3 8" stroke="${c||"#DC2626"}" stroke-width="1.8" stroke-linecap="round"/><circle r="1.6" fill="#991B1B"/></g>`}
@@ -97,7 +106,7 @@ function gardenCard(){const g=gS(),st=gStage(g.w),dr=gDrops(),nx=GSTAGE[st+1],cu
  else btn=`<div class="gbtns"><button class="go"${dr?"":" disabled"} data-act="gwater">💧 Tưới${dr?` <small>(còn ${dr} giọt)</small>`:""}</button>${dr>=10?`<button class="go gmany" data-act="gwater10">💧×10</button>`:""}</div>`;
  const W=g.wl.slice(-3).reverse().map(x=>typeof x==="string"?{t:"w",s:x}:x);
  return `<div class="tc gdn"><div class="th"><span class="ic" style="font-size:20px">🌳</span>Cây điều ước<small>${g.f?`${g.f} cây đã nở hoa`:"Cây đầu tiên"}</small></div>
- <div class="gbox"><div class="gplant${GPOP?" pop":""}">${GPOP?`<span class="gdrop">💧</span>`:""}${st===GMAX&&typeof GTREEIMG!=="undefined"?`<img class="gimg" src="${GTREEIMG}" alt="Cây điều ước nở hoa">`:gSvg(st,g.f,1)}</div>
+ <div class="gbox"><div class="gplant${GPOP?" pop":""}">${GPOP?`<span class="gdrop">💧</span>`:""}${st===GMAX&&typeof GTREEIMG!=="undefined"?gImgAnim():`<div class="gsway">${gSvg(st,g.f,1)}</div>`}</div>
  <div class="ginfo"><b>${cur[1]}</b><p>${cur[2]}</p><div class="pbar" title="${total}/100 lần tưới"><i style="width:${total}%"></i></div><small>${nx?`Đã tưới ${total}/100 · còn ${toNext} lần → “${nx[1]}”`:"Đã tưới đủ 100/100 lần"}</small>
  <small class="gtip">${dr?`💧 ${dr} giọt · ${GPER} XP = 1 giọt`:`Học thêm <b>${xpLeft} XP</b> để có giọt mới`}</small></div></div>
  ${W.length?`<div class="gwl">${W.map(w=>`<span>${w.t==="m"?"💌":"🎋"} ${esc(w.s)}</span>`).join("")}</div>`:""}
