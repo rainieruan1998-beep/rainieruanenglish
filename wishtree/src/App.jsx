@@ -322,34 +322,71 @@ function Tree({ g, night, wishes, narrow, onTag }) {
 const SPELLS = ["Hô biến!", "Bùm chíu bùm!", "Ước gì được nấy!", "Phép màu bắt đầu!", "Sparkle, sparkle!"];
 function Fairy() {
   return (
-    <svg viewBox="0 0 140 160" className="w-28 h-32 sm:w-36 sm:h-40 fairy-float" aria-hidden="true">
+    <div className="flex flex-col items-center">
+    <svg viewBox="0 0 150 180" className="w-32 h-40 sm:w-40 sm:h-48 fairy-float" aria-hidden="true">
       <defs>
-        <radialGradient id="fw" cx="50%" cy="50%" r="60%"><stop offset="0" stopColor="#e0f2fe" stopOpacity=".95" /><stop offset="1" stopColor="#a5b4fc" stopOpacity=".35" /></radialGradient>
-        <radialGradient id="fs" cx="50%" cy="50%" r="50%"><stop offset="0" stopColor="#fff7cc" /><stop offset="1" stopColor="#fde047" stopOpacity="0" /></radialGradient>
+        <linearGradient id="fhair" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#f9a8d4" /><stop offset=".6" stopColor="#c4b5fd" /><stop offset="1" stopColor="#a5b4fc" /></linearGradient>
+        <linearGradient id="fwing" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#e0f2fe" stopOpacity=".95" /><stop offset=".6" stopColor="#c7d2fe" stopOpacity=".7" /><stop offset="1" stopColor="#f5d0fe" stopOpacity=".55" /></linearGradient>
+        <linearGradient id="fdress" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#e9d5ff" /><stop offset="1" stopColor="#a78bfa" /></linearGradient>
+        <radialGradient id="firis" cx="50%" cy="35%" r="70%"><stop offset="0" stopColor="#c084fc" /><stop offset=".55" stopColor="#7c3aed" /><stop offset="1" stopColor="#3b0764" /></radialGradient>
+        <radialGradient id="fstar" cx="50%" cy="50%" r="50%"><stop offset="0" stopColor="#fff7cc" /><stop offset="1" stopColor="#fde047" stopOpacity="0" /></radialGradient>
       </defs>
-      <g className="fairy-wings" style={{ transformOrigin: "62px 72px" }}>
-        <ellipse cx="38" cy="58" rx="26" ry="18" fill="url(#fw)" stroke="#c7d2fe" transform="rotate(-25 38 58)" />
-        <ellipse cx="86" cy="58" rx="26" ry="18" fill="url(#fw)" stroke="#c7d2fe" transform="rotate(25 86 58)" />
-        <ellipse cx="44" cy="84" rx="16" ry="11" fill="url(#fw)" stroke="#c7d2fe" transform="rotate(20 44 84)" />
-        <ellipse cx="80" cy="84" rx="16" ry="11" fill="url(#fw)" stroke="#c7d2fe" transform="rotate(-20 80 84)" />
+      {/* tóc sau dài */}
+      <path d="M42 52 C30 80 34 118 26 140 C40 132 46 120 50 104 L100 104 C104 120 110 132 124 140 C116 118 120 80 108 52 Z" fill="url(#fhair)" stroke="#db2777" strokeWidth="1" strokeOpacity=".5" />
+      {/* cánh */}
+      <g className="fairy-wings" style={{ transformOrigin: "75px 98px" }}>
+        <path d="M70 92 C40 52 10 60 14 82 C18 100 48 102 70 98 Z" fill="url(#fwing)" stroke="#a5b4fc" />
+        <path d="M80 92 C110 52 140 60 136 82 C132 100 102 102 80 98 Z" fill="url(#fwing)" stroke="#a5b4fc" />
+        <path d="M70 100 C48 108 32 128 46 134 C58 138 66 118 72 104 Z" fill="url(#fwing)" stroke="#a5b4fc" />
+        <path d="M80 100 C102 108 118 128 104 134 C92 138 84 118 78 104 Z" fill="url(#fwing)" stroke="#a5b4fc" />
+        {[[30, 78], [120, 78], [50, 124], [100, 124]].map(([x, y], i) => <circle key={i} cx={x} cy={y} r="2" fill="#fff" opacity=".9" />)}
       </g>
-      <path d="M50 78 Q62 70 74 78 L84 124 Q62 132 40 124 Z" fill="#c4b5fd" stroke="#7c3aed" strokeWidth="1.4" />
-      <path d="M44 112 Q62 120 80 112" stroke="#fde68a" strokeWidth="2" fill="none" />
-      {[[52, 98], [66, 106], [72, 92]].map(([x, y], i) => <circle key={i} cx={x} cy={y} r="1.6" fill="#fef3c7" />)}
-      <path d="M54 124 l-2 14 M70 124 l2 14" stroke="#fcd9b6" strokeWidth="4" strokeLinecap="round" />
-      <circle cx="62" cy="52" r="18" fill="#fde2c8" stroke="#c08457" strokeWidth="1.2" />
-      <path d="M44 50 Q44 28 62 28 Q80 28 80 50 Q76 38 62 38 Q50 38 44 50 Z" fill="#f472b6" stroke="#be185d" strokeWidth="1.2" />
-      <circle cx="62" cy="24" r="7" fill="#f472b6" stroke="#be185d" strokeWidth="1.2" />
-      <path d="M56 50 q2 -2 4 0 M64 50 q2 -2 4 0" stroke="#3b2210" strokeWidth="1.6" fill="none" strokeLinecap="round" />
-      <circle cx="53" cy="56" r="2.6" fill="#fda4af" opacity=".7" /><circle cx="71" cy="56" r="2.6" fill="#fda4af" opacity=".7" />
-      <path d="M58 59 q4 4 8 0" stroke="#be185d" strokeWidth="1.5" fill="none" strokeLinecap="round" />
-      <g className="fairy-wand" style={{ transformOrigin: "80px 92px" }}>
-        <path d="M78 90 Q90 84 100 74 L104 66" stroke="#fcd9b6" strokeWidth="4" strokeLinecap="round" fill="none" />
-        <line x1="104" y1="66" x2="118" y2="40" stroke="#a16207" strokeWidth="2.2" strokeLinecap="round" />
-        <circle cx="120" cy="36" r="14" fill="url(#fs)" className="pulse" />
-        <path d="M120 26 l3 7 l7 1 l-5 5 l1.5 7 l-6.5 -3.5 l-6.5 3.5 l1.5 -7 l-5 -5 l7 -1 Z" fill="#fde047" stroke="#ca8a04" strokeWidth="1" />
+      {/* váy */}
+      <path d="M62 98 Q75 92 88 98 L104 146 Q75 156 46 146 Z" fill="url(#fdress)" stroke="#7c3aed" strokeWidth="1.2" />
+      <path d="M46 146 q5 6 10 0 q5 6 10 0 q5 6 9 0 q5 6 10 0 q5 6 10 0 q5 6 9 0" fill="#f5f3ff" stroke="#a78bfa" strokeWidth="1" />
+      <path d="M64 104 L75 112 L86 104" stroke="#fbcfe8" strokeWidth="2" fill="none" />
+      <path d="M68 110 l-7 -4 l0 8 Z M82 110 l7 -4 l0 8 Z" fill="#f472b6" /><circle cx="75" cy="110" r="2.6" fill="#ec4899" />
+      {[[58, 128], [75, 136], [92, 128], [66, 120], [86, 120]].map(([x, y], i) => <path key={i} d={`M${x} ${y - 2.5} l.8 1.7 1.7 .8 -1.7 .8 -.8 1.7 -.8 -1.7 -1.7 -.8 1.7 -.8 Z`} fill="#fef3c7" />)}
+      {/* chân */}
+      <path d="M66 150 l-1 16 M84 150 l1 16" stroke="#fde2c8" strokeWidth="5" strokeLinecap="round" />
+      <ellipse cx="64" cy="168" rx="5" ry="3" fill="#f472b6" /><ellipse cx="86" cy="168" rx="5" ry="3" fill="#f472b6" />
+      {/* tay cầm đũa */}
+      <path d="M88 104 Q100 102 108 92" stroke="#fde2c8" strokeWidth="5" strokeLinecap="round" fill="none" />
+      <path d="M62 104 Q52 112 54 122" stroke="#fde2c8" strokeWidth="5" strokeLinecap="round" fill="none" />
+      <g className="fairy-wand" style={{ transformOrigin: "108px 92px" }}>
+        <line x1="108" y1="92" x2="124" y2="56" stroke="#fbbf24" strokeWidth="2.4" strokeLinecap="round" />
+        <circle cx="126" cy="50" r="16" fill="url(#fstar)" className="pulse" />
+        <path d="M126 39 l3.2 7.4 8 .8 -6 5.3 1.8 7.8 -7 -4.1 -7 4.1 1.8 -7.8 -6 -5.3 8 -.8 Z" fill="#fde047" stroke="#ca8a04" strokeWidth="1" />
       </g>
+      {/* mặt */}
+      <path d="M50 58 C50 36 62 28 75 28 C88 28 100 36 100 58 C100 78 90 92 75 92 C60 92 50 78 50 58 Z" fill="#ffe7d6" stroke="#e0a382" strokeWidth="1" />
+      {/* mắt anime */}
+      {[[63, 0], [87, 1]].map(([x, k]) => (
+        <g key={k}>
+          <ellipse cx={x} cy="64" rx="7.2" ry="9.4" fill="#fff" />
+          <ellipse cx={x} cy="65" rx="6" ry="8.4" fill="url(#firis)" />
+          <ellipse cx={x} cy="66" rx="2.8" ry="4" fill="#2e1065" />
+          <ellipse cx={x - 2.2} cy="61" rx="2.4" ry="2.9" fill="#fff" />
+          <circle cx={x + 2.4} cy="69" r="1.2" fill="#fff" opacity=".9" />
+          <path d={`M${x - 8} ${k ? 56.5 : 55.5} Q${x} ${50.5} ${x + 8} ${k ? 55.5 : 56.5}`} stroke="#3b0764" strokeWidth="2.6" fill="none" strokeLinecap="round" />
+          <path d={`M${k ? x + 7.5 : x - 7.5} ${56} l${k ? 3 : -3} -2`} stroke="#3b0764" strokeWidth="1.6" strokeLinecap="round" />
+        </g>
+      ))}
+      <path d="M58 50 q5 -3 10 -1 M82 49 q5 -2 10 1" stroke="#be185d" strokeWidth="1.2" fill="none" strokeLinecap="round" opacity=".7" />
+      <ellipse cx="58" cy="77" rx="5" ry="2.6" fill="#fda4af" opacity=".55" /><ellipse cx="92" cy="77" rx="5" ry="2.6" fill="#fda4af" opacity=".55" />
+      <path d="M56 77 l2 -2 M59 77 l2 -2 M90 77 l2 -2 M93 77 l2 -2" stroke="#f472b6" strokeWidth=".8" />
+      <path d="M71 79 Q75 84 79 79 Q75 81 71 79 Z" fill="#be123c" />
+      {/* tóc mái */}
+      <path d="M48 60 C46 34 62 22 76 22 C92 22 104 34 102 60 C98 50 96 44 92 40 C90 48 86 52 82 54 C82 46 80 42 78 38 C74 46 68 52 60 54 C62 48 62 44 60 40 C56 46 52 52 48 60 Z" fill="url(#fhair)" stroke="#db2777" strokeWidth="1" strokeOpacity=".6" />
+      {/* tóc hai bên */}
+      <path d="M50 56 C44 70 46 86 40 98 C50 94 54 82 54 68 Z" fill="url(#fhair)" stroke="#db2777" strokeWidth=".8" strokeOpacity=".5" />
+      <path d="M100 56 C106 70 104 86 110 98 C100 94 96 82 96 68 Z" fill="url(#fhair)" stroke="#db2777" strokeWidth=".8" strokeOpacity=".5" />
+      <path d="M62 30 q8 -4 18 -2" stroke="#fff" strokeWidth="2" opacity=".6" fill="none" strokeLinecap="round" />
+      {/* kẹp tóc ngôi sao */}
+      <path d="M96 32 l2.4 5.4 5.8 .6 -4.4 3.9 1.3 5.7 -5.1 -3 -5.1 3 1.3 -5.7 -4.4 -3.9 5.8 -.6 Z" fill="#fde047" stroke="#ca8a04" strokeWidth=".8" />
     </svg>
+    <span className="-mt-1 rounded-full bg-gradient-to-r from-pink-400 to-violet-400 px-3 py-0.5 text-xs font-extrabold text-white shadow">Tiên Rainie</span>
+    </div>
   );
 }
 function MagicPopup({ sel, onClose }) {
@@ -365,10 +402,11 @@ function MagicPopup({ sel, onClose }) {
         <div className="pointer-events-auto flex flex-col sm:flex-row items-center sm:items-end gap-1 magic-in">
           <Fairy />
           <div className="glass !rounded-2xl px-5 py-4 max-w-xs text-white relative sm:mb-6 text-center sm:text-left">
+            <div className="text-[11px] font-semibold text-pink-200">Tiên Rainie vẫy đũa thần và hô:</div>
             <div className="text-xl font-extrabold text-amber-200 tracking-wide">✨ {spell} ✨</div>
             <div className="text-[11px] font-semibold uppercase tracking-wider text-pink-200 mt-1">🏮 {sel.mine ? "Điều ước của bạn" : "Điều ước trên cây"}</div>
             <div className="text-lg font-bold leading-snug mt-0.5">“{sel.w}”</div>
-            <div className="text-sm text-slate-200 mt-1">Tiên nhỏ đã gửi phép màu. Cứ chăm chỉ mỗi ngày, điều ước sẽ thành sự thật!</div>
+            <div className="text-sm text-slate-200 mt-1">Rainie đã gửi phép màu. Cứ chăm chỉ mỗi ngày, điều ước sẽ thành sự thật!</div>
             <button className="gbtn mt-3" onClick={onClose}><X size={14} /> Đóng</button>
           </div>
         </div>
