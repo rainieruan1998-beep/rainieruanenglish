@@ -390,10 +390,12 @@ const LS = "rainie_wishtree_v1";
 function load() { try { return JSON.parse(localStorage.getItem(LS) || "{}"); } catch { return {}; } }
 function save(d) { try { localStorage.setItem(LS, JSON.stringify(d)); } catch {} }
 
-export default function App() {
-  const init = useMemo(load, []);
+export default function App(props = {}) {
+  const emb = !!props.embedded;
+  const init = useMemo(() => (emb ? { g: props.growth ?? 0, wishes: props.wishes || [] } : load()), []);
   const [g, setG] = useState(init.g ?? 0);
-  const [auto, setAuto] = useState(init.g == null);
+  const [auto, setAuto] = useState(emb ? false : init.g == null);
+  const [info, setInfo] = useState(props.info || null);
   const [night, setNight] = useState(() => { const h = new Date().getHours(); return h >= 18 || h < 6; });
   const [q, setQ] = useState(() => Math.floor(Math.random() * QUOTES.length));
   const [wishes, setWishes] = useState(init.wishes || []);
@@ -416,12 +418,12 @@ export default function App() {
   const [narrow, setNarrow] = useState(() => window.innerWidth < 640);
   useEffect(() => { const f = () => setNarrow(window.innerWidth < 640); addEventListener("resize", f); return () => removeEventListener("resize", f); }, []);
 
-  useEffect(() => { save({ g, wishes }); }, [g, wishes]);
+  useEffect(() => { if (!emb) save({ g, wishes }); }, [g, wishes]);
   useEffect(() => {
     if (!auto) return;
     let last = 0;
     const step = (t) => {
-      if (last) setG((v) => { const n = Math.min(1, v + (t - last) / 14000); if (n >= 1) setAuto(false); return n; });
+      if (last) setG((v) => { const top = emb ? (props.growth ?? 1) : 1; const n = Math.min(top, v + (t - last) / 14000); if (n >= top) setAuto(false); return n; });
       last = t; raf.current = requestAnimationFrame(step);
     };
     raf.current = requestAnimationFrame(step);
@@ -431,6 +433,7 @@ export default function App() {
   const st = stageOf(g);
   const hang = () => {
     const w = text.trim() || "Học tiếng Anh thật giỏi";
+    if (emb) { if (!props.onHang || !props.onHang(w)) { setAsking(false); return; } setInfo(props.getInfo ? props.getInfo() : info); }
     const idx = BASE_TAGS.length + Math.min(wishes.length, EXTRA_TAGS.length - 1);
     setWishes((a) => [...a, w].slice(-EXTRA_TAGS.length));
     setText(""); setAsking(false);
@@ -452,14 +455,15 @@ export default function App() {
           <input type="range" min="0" max="1000" value={Math.round(g * 1000)} aria-label="Mức phát triển"
             onChange={(e) => { setAuto(false); setG(+e.target.value / 1000); }} className="w-32 accent-rose-400 cursor-pointer" />
           <button className="gbtn" onClick={() => { if (g >= 1) setG(0); setAuto((a) => !a); }}>
-            {auto ? <Pause size={14} /> : <Play size={14} />} {auto ? "Tạm dừng" : "Tự lớn từ hạt"}
+            {auto ? <Pause size={14} /> : <Play size={14} />} {auto ? "Tạm dừng" : emb ? "Xem lớn từ hạt" : "Tự lớn từ hạt"}
           </button>
           <button className="gbtn" onClick={() => { setG(0); setAuto(true); }} title="Trồng lại từ hạt"><RotateCcw size={14} /></button>
         </div>
-        <div className="glass pointer-events-auto px-2 py-2">
+        <div className="glass pointer-events-auto px-2 py-2 flex gap-2">
           <button className="gbtn" onClick={() => setNight((n) => !n)}>
             {night ? <Sun size={14} /> : <Moon size={14} />} {night ? "Bầu trời Anime" : "Bầu trời Galaxy"}
           </button>
+          {emb && <button className="gbtn" onClick={() => props.onClose && props.onClose()} aria-label="Đóng"><X size={14} /> Đóng</button>}
         </div>
       </div>
 
@@ -479,7 +483,11 @@ export default function App() {
               <button className="gbtn" onClick={() => setAsking(false)} aria-label="Huỷ"><X size={14} /></button>
             </>
           ) : (
-            <button className="gbtn bg-rose-500/90 border-rose-300" onClick={() => setAsking(true)}>🏮 Treo thêm điều ước{wishes.length ? ` (${wishes.length})` : ""}</button>
+            <>
+              {emb && info && !info.canHang && <span className="text-[13px] font-semibold text-white">💧 {info.drops} giọt · {info.w}/100</span>}
+              {emb && info && !info.canHang && <button className="gbtn" disabled={!info.drops} onClick={() => { const n = props.onWater ? props.onWater(10) : null; if (n) { setInfo(n); setG(Math.min(1, n.w / 100)); } }}>💧 Tưới ×10</button>}
+              <button className="gbtn bg-rose-500/90 border-rose-300 disabled:opacity-50" disabled={emb && info && !info.canHang} title={emb && info && !info.canHang ? "Tưới đủ 100 lần để nhận 1 điều ước" : ""} onClick={() => setAsking(true)}>🏮 {emb && info && !info.canHang ? "Tưới đủ 100 lần để treo điều ước" : "Treo thêm điều ước"}{!emb && wishes.length ? ` (${wishes.length})` : ""}</button>
+            </>
           )}
         </div>
       </div>
