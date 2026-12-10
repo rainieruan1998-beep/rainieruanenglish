@@ -38,6 +38,8 @@ body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background
 @keyframes min{from{opacity:0;transform:scale(.4) translateY(30px)}to{opacity:1;transform:none}}
 .magic-dot{background:radial-gradient(circle,#fff 0 20%,#fde68a 35%,rgba(253,224,71,0) 70%);clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);animation:mfall linear forwards;opacity:0}
 @keyframes mfall{0%{opacity:0;transform:translateY(0) rotate(0)}15%{opacity:1}100%{opacity:0;transform:translateY(70vh) rotate(220deg)}}
+.fairy-sway{animation:fsway 3.2s ease-in-out infinite alternate}@keyframes fsway{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
+.fairy-cast{animation:fcast .34s ease-in-out 4 alternate}@keyframes fcast{from{transform:rotate(-9deg)}to{transform:rotate(7deg) translateY(-3px)}}
 .wing-l{animation:wl 1.1s ease-in-out infinite alternate}.wing-r{animation:wr 1.1s ease-in-out infinite alternate}
 @keyframes wl{from{transform:scaleX(1) rotate(0)}to{transform:scaleX(.78) rotate(4deg)}}
 @keyframes wr{from{transform:scaleX(1) rotate(0)}to{transform:scaleX(.78) rotate(-4deg)}}
@@ -46,4 +48,4 @@ body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background
 .dust{animation:dust 2.1s ease-in infinite;opacity:0}@keyframes dust{0%{opacity:0;transform:translate(0,0)}20%{opacity:1}100%{opacity:0;transform:translate(-6px,34px)}}
 .burst{animation:burst 1.1s ease-out forwards}@keyframes burst{from{transform:translate(0,0) scale(1.4);opacity:1}to{transform:translate(var(--dx),var(--dy)) scale(.3);opacity:0}}
 .burst-glow{animation:bglow 1.1s ease-out forwards}@keyframes bglow{0%{opacity:0}30%{opacity:1}100%{opacity:0}}
-@media (prefers-reduced-motion:reduce){.wing-l,.wing-r,.wand-idle,.wand-wave,.dust,.burst,.burst-glow,.fairy-float,.fairy-wings,.fairy-wand,.magic-dot,.twinkle,.pulse,.shoot,.cloud,.sway,.sway-sm,.sway-leaf,.sway-leaf2,.sway-leaf3,.tag,.ribbon{animation:none!important}}
+@media (prefers-reduced-motion:reduce){.fairy-sway,.fairy-cast,.wing-l,.wing-r,.wand-idle,.wand-wave,.dust,.burst,.burst-glow,.fairy-float,.fairy-wings,.fairy-wand,.magic-dot,.twinkle,.pulse,.shoot,.cloud,.sway,.sway-sm,.sway-leaf,.sway-leaf2,.sway-leaf3,.tag,.ribbon{animation:none!important}}
