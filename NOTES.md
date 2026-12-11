@@ -26,6 +26,9 @@ Thêm file mới: thêm tên vào danh sách trong `src/build.py` (bài LX thêm
 Rainie có thể bỏ file `T01.json`…`T20.json` (output script Gemini: `{id, words:[{word,ipa,pos,level,meaning_vi,collocations,example_en,example_vi,word_family}]}`).
 Mỗi lần chạy: kiểm tra IPA/nghĩa/ví dụ, bỏ từ trùng với kho, sửa lỗi, rồi đưa vào web (ví dụ tạo `src/vocabjson.js` đẩy vào KB). Sau khi đã đưa vào, chuyển file sang `vocab/done/`.
 
+## Ngữ pháp C2
+- `src/c2gram.js`: tầng C2 của trang chuyên đề (5 chuyên đề, cấu trúc ở `C2KL.g`, mỗi cấu trúc có cat "C2 · …" khớp regex của chuyên đề). Thêm cấu trúc C2 mới: thêm object vào mảng `g` với cat đúng chuyên đề. Thêm chuyên đề mới: `CD38.push([4,"Tên","\\[C2 · Tên nhóm\\]","",0])`.
+
 ## Chống lặp kiến thức
 - `src/dedupe.js` chạy sau khi dựng lộ trình: (1) mỗi từ vựng chỉ thuộc bài đầu tiên dạy nó, bài sau bỏ từ trùng (giữ 8 từ trọng tâm LX, tối thiểu 16 từ/bài); ô tìm kiếm gom từ trùng thành một dòng. (2) Mỗi điểm ngữ pháp chỉ dạy chính thức một lần trên A0 → C2; bài tự sinh trùng sẽ tự đổi sang điểm ngữ pháp chưa dùng. Bài LX (5 phần) KHÔNG được tự đổi, nên khi viết bài LX mới phải chọn ngữ pháp CHƯA có ở bài LX nào khác (tìm `g:["` trong các file lx*.js, c2*.js trước khi viết).
 

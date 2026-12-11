@@ -96,7 +96,7 @@ const GX_GLOSS=[
  [/đại từ|pronoun/i,"Đại từ","Từ thay cho danh từ: I, you, he, she, it, we, they (chủ ngữ); me, him, her, us, them (tân ngữ)."],
  [/chủ ngữ|\bS\b/,"Chủ ngữ (S)","Người hoặc vật thực hiện hành động hay được nói đến, thường đứng đầu câu: Lan, My brother, They."],
  [/tân ngữ|\bO\b/,"Tân ngữ (O)","Người hoặc vật chịu tác động của động từ, đứng sau động từ: I love music. She calls me."]];
-function gxGloss(text){const t=String(text||"");const hit=GX_GLOSS.filter(g=>g[0].test(t)).slice(0,4);if(!hit.length)return "";
+function gxGloss(text,max,lite){const t=String(text||"");const hit=GX_GLOSS.filter(g=>g[0].test(t)&&!(lite&&/Chủ ngữ|Tân ngữ|Đại từ|Mệnh đề/.test(g[1]))).slice(0,max||4);if(!hit.length)return "";
  return `<div class="gxgl"><h4>📘 Thuật ngữ trong bài</h4>${hit.map(g=>`<p><b>${esc(g[1])}:</b> ${esc(g[2])}</p>`).join("")}</div>`}
 /* ---- dùng chung: hộp mổ xẻ ví dụ + ghi nhớ nhanh cho Thư viện ngữ pháp và 25 chuyên đề ---- */
 function gxBreak(en,vi){en=lecTxt(en).replace(/\s*\(.*?\)/g,"");if(!en)return "";const T=g2Tag(en);
@@ -105,7 +105,7 @@ function gxQuick(rule,ex){const q=lecTxt(rule).replace(/^\s*Công thức:\s*/i,"
 /* Thư viện ngữ pháp (thẻ cấu trúc) */
 {const _cardG=cardG;const nw=function(x,i){let h=_cardG(x,i);try{const good=(x.dont&&x.dont[0])?x.dont[0][1]:((x.q||[]).find(q=>/_{2,}/.test(q[0]))||[]).length?(()=>{const q=x.q.find(q=>/_{2,}/.test(q[0]));return q[0].replace(/_{2,}/,q[1][q[2]])})():"";
   const rule=x.fl?x.fl.map(r=>(r[1]||[]).map(p=>p[0]).join(" ")).join(" · "):(x.f||[]).map(p=>p[0]).join(" ");
-  const add=gxGloss(x.n+" "+rule+" "+x.use)+(good?gxBreak(good,""):"")+gxQuick(rule,good);h=h.replace(/(<p class="guse">[\s\S]*?<\/p>)/,"$1"+add)}catch(e){}return h};
+  const add=gxGloss(x.n+" "+x.use,2,1)+(good?gxBreak(good,""):"")+gxQuick(rule,good);h=h.replace(/(<p class="guse">[\s\S]*?<\/p>)/,"$1"+add)}catch(e){}return h};
  cardG=nw;try{CARD.g=nw}catch(e){}}
 /* 25 chuyên đề trọng tâm */
 {const _gtv=gtView;gtView=function(){_gtv.apply(this,arguments);try{if(GTS.id==null)return;const x=GT25[GTS.id],b=$("lbody");const c=b.querySelector(".gtcard");if(!c||b.querySelector(".gxex"))return;
