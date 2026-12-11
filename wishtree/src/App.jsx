@@ -61,9 +61,9 @@ const CANOPY = {
   light: [[400, 84, 76, 46], [338, 104, 66, 46], [462, 104, 66, 46], [400, 140, 88, 54], [310, 200, 74, 54], [490, 200, 74, 54], [290, 262, 58, 44], [510, 262, 58, 44], [400, 204, 92, 56]],
 };
 const BRANCHES = [
-  ["M386 348 C360 320 318 300 252 292", 12], ["M414 348 C440 320 482 300 548 292", 12],
-  ["M392 342 C382 302 360 272 330 246", 10], ["M408 342 C418 302 440 272 470 246", 10],
-  ["M400 344 C397 306 403 280 398 250", 9],
+  ["M390 330 C362 316 318 300 252 292", 12], ["M410 330 C438 316 482 300 548 292", 12],
+  ["M394 330 C384 300 360 272 330 246", 10], ["M406 330 C416 300 440 272 470 246", 10],
+  ["M400 330 C397 300 403 280 398 250", 9],
   ["M306 296 C296 284 288 276 276 266", 5], ["M494 296 C504 284 512 276 524 266", 5],
   ["M352 286 C344 278 336 272 324 270", 4], ["M448 286 C456 278 464 272 476 270", 4],
 ];
@@ -248,13 +248,20 @@ export function Tree({ g, night, wishes, narrow, onTag, fairy, onFairy, thumb })
               {CANOPY.dark.map(([cx, cy, rx, ry], i) => <path key={"s" + i} d={leafBlob(cx, cy - ry * 0.12, rx * 0.8, ry * 0.7, 18, i + 3)} fill="#4a8a34" opacity=".7" />)}
             </g></g>
             {/* cành: tỏa từ thân lên, ngọn giấu trong tán */}
-            {BRANCHES.map(([d, w], i) => (
-              <g key={i} style={{ opacity: ramp(g, 0.32 + (i % 5) * 0.03, 0.5 + (i % 5) * 0.03) }}>
-                <path d={d} stroke="#3b2210" strokeWidth={w + 3} strokeLinecap="round" fill="none" />
-                <path d={d} stroke="url(#bark)" strokeWidth={w} strokeLinecap="round" fill="none" />
-                {w > 8 && <path d={d} stroke="#c08a52" strokeWidth={w * 0.22} strokeLinecap="round" fill="none" opacity=".55" transform="translate(-1.5 -1.5)" />}
+            <g style={{ opacity: ramp(g, 0.32, 0.5) }}>
+              {BRANCHES.map(([d, w], i) => <path key={"o" + i} d={d} stroke="#3b2210" strokeWidth={w + 3} strokeLinecap="round" fill="none" />)}
+              {/* chạc cây: nối liền thân với các cành, không lộ đường viền */}
+              
+              {/* vẽ lại thân (toạ độ gốc) để thân liền với cành, không lộ lớp lá phía sau */}
+              <g transform="translate(400 250) scale(0.84746) translate(-400 -250)">
+                <path d="M346 502 C366 470 372 440 366 410 C360 382 380 362 384 336 L416 336 C420 360 440 380 432 410 C426 440 432 470 454 502 Z" fill="url(#bark)" stroke="#3b2210" strokeWidth="2" />
+                {["M372 492 C382 460 376 430 380 400 C384 380 392 366 394 346", "M398 496 C402 466 396 436 402 410 C406 390 400 370 404 348", "M424 492 C418 462 426 432 420 404 C416 384 414 364 410 346", "M386 470 C392 455 388 440 392 428", "M414 468 C410 452 416 438 412 424"].map((d, i) => <path key={i} d={d} stroke="#4a2a12" strokeWidth={i < 3 ? 1.8 : 1.2} fill="none" opacity=".75" strokeLinecap="round" />)}
+                <ellipse cx="410" cy="430" rx="7" ry="10" fill="#5a3418" stroke="#3b2210" strokeWidth="1.5" />
+                <ellipse cx="410" cy="431" rx="4" ry="6.5" fill="#2b1608" />
               </g>
-            ))}
+              {BRANCHES.map(([d, w], i) => <path key={"f" + i} d={d} stroke="url(#bark)" strokeWidth={w} strokeLinecap="round" fill="none" />)}
+              {BRANCHES.map(([d, w], i) => w > 8 && <path key={"h" + i} d={d} stroke="#c08a52" strokeWidth={w * 0.22} strokeLinecap="round" fill="none" opacity=".45" transform="translate(-1.5 -1.5)" />)}
+            </g>
             {/* cụm lá xù (giữa) */}
             <g style={{ opacity: lMid, transform: `scale(${0.7 + 0.3 * lMid})`, transformOrigin: "400px 260px" }}><g className="sway-leaf2" style={{ transformOrigin: "400px 500px" }}>
               {CANOPY.mid.map((c, i) => <Clump key={i} c={c} i={i + 7} base="#6fb43c" />)}
