@@ -26,6 +26,9 @@ Thêm file mới: thêm tên vào danh sách trong `src/build.py` (bài LX thêm
 Rainie có thể bỏ file `T01.json`…`T20.json` (output script Gemini: `{id, words:[{word,ipa,pos,level,meaning_vi,collocations,example_en,example_vi,word_family}]}`).
 Mỗi lần chạy: kiểm tra IPA/nghĩa/ví dụ, bỏ từ trùng với kho, sửa lỗi, rồi đưa vào web (ví dụ tạo `src/vocabjson.js` đẩy vào KB). Sau khi đã đưa vào, chuyển file sang `vocab/done/`.
 
+## Chống lặp kiến thức
+- `src/dedupe.js` chạy sau khi dựng lộ trình: mỗi điểm ngữ pháp chỉ dạy chính thức một lần trên A0 → C2; bài tự sinh trùng sẽ tự đổi sang điểm ngữ pháp chưa dùng. Bài LX (5 phần) KHÔNG được tự đổi, nên khi viết bài LX mới phải chọn ngữ pháp CHƯA có ở bài LX nào khác (tìm `g:["` trong các file lx*.js, c2*.js trước khi viết).
+
 ## Tiến độ (cập nhật cuối mỗi lần chạy)
 - LX 5 phần: B1 xong 83/83. B2 xong Unit 49–56 (48 bài, file lx8–lx11). Tiếp theo: B2 Unit 57 → Unit 60, rồi C1 Unit 61–72.
 - Chặng C2 "Thành thạo & Tinh tế" (file `src/c2a.js`, thêm `c2b.js`, `c2c.js`… vào build.py sau file trước): mỗi bài là `LX("C2","Tên bài",{v,g,f,e,l})` + `C2X["Tên bài"]=[…6 từ mở rộng [từ, IPA, nghĩa, ví dụ]]`, rồi thêm Unit vào mảng `C2PLAN` (ở file mới: `C2PLAN.push(["Unit 75 · … – …",["Bài 1","Bài 2","Bài 3"]])`). Bài chỉ hiện khi đã có dữ liệu LX. Xong: Unit 73–74 (6 bài).
