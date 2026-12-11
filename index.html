@@ -67147,19 +67147,19 @@ let GRLV=null;function grLv(){if(GRLV)return GRLV;GRLV={};const O=["A0","A1","A2
   b.querySelectorAll(".grc[data-id]").forEach(el=>{const x=GR.find(y=>y.id===el.dataset.id);const k=GRK2[x&&x.k];if(!k)return;const t=el.querySelector(".grk");if(t){t.textContent=k[0];t.className="grk "+k[1]}if(GRF!=="all"&&x.k!==GRF)el.hidden=true});
   b.querySelectorAll("h3.sec").forEach(h=>{const g=h.nextElementSibling;if(g&&g.classList.contains("grg")){const n=[...g.children].filter(c=>!c.hidden).length;h.hidden=g.hidden=!n;const sm=h.querySelector("small");if(sm)sm.textContent=n+" bài"}});
   const intro=b.querySelector(".intro");const kinds=Object.keys(GRK2).filter(k=>GR.some(x=>x.k===k));
-  if(intro){intro.querySelector("p").innerHTML=`<b>${GR.length} bài đọc</b> từ A0 đến C1, nhiều thể loại: báo, truyện, hội thoại, ngụ ngôn, cổ tích, truyện cười, thư & nhật ký, tiểu sử và <b>truyện tranh</b>. Từ mới được <b>chú thích nghĩa ngay trên chữ</b>; bấm vào bất kỳ từ nào để xem IPA và lưu vào sổ từ. Mỗi bài có 4–6 câu hỏi, câu đúng được 1 giọt 💧.`;
+  if(intro){intro.querySelector("p").innerHTML=`<b>${GR.length} bài đọc</b> từ A0 đến C1, nhiều thể loại: báo, truyện, hội thoại, ngụ ngôn, cổ tích, truyện cười, thư & nhật ký, tiểu sử và <b>truyện tranh</b>. Từ mới được <b>tô sáng</b>; bấm vào bất kỳ từ nào để xem nghĩa, IPA và lưu vào sổ từ. Mỗi bài có 4–6 câu hỏi, câu đúng được 1 giọt 💧.`;
    intro.insertAdjacentHTML("afterend",`<div class="grfl">${[["all","Tất cả"]].concat(kinds.map(k=>[k,GRK2[k][0]])).map(([k,l])=>`<button class="cchip${GRF===k?" on":""}" data-act="grfk" data-k="${esc(k)}">${l} <small>${k==="all"?GR.length:GR.filter(x=>x.k===k).length}</small></button>`).join("")}</div>`)}
   return}
  const x=GR.find(y=>y.id===GRS.id);if(!x)return;
  const k=GRK2[x.k];if(k){const lp=$("lprog");if(lp)lp.innerHTML=`<span class="lst">${lvBadge(x.lv)} ${k[0]}</span>`}
- const bar=b.querySelector(".grbar");if(bar&&!bar.querySelector('[data-act="grann"]'))bar.insertAdjacentHTML("afterbegin",`<label class="grsw"><input type="checkbox" data-act="grann" ${GRS.ann?"checked":""}><span></span>Chú thích từ mới</label>`);
+ const bar=b.querySelector(".grbar");if(bar&&!bar.querySelector('[data-act="grann"]'))bar.insertAdjacentHTML("afterbegin",`<label class="grsw"><input type="checkbox" data-act="grann" ${GRS.ann?"checked":""}><span></span>Tô sáng từ mới</label>`);
  const tok=s=>esc(s).replace(/([A-Za-zÀ-ÿ][A-Za-zÀ-ÿ'’-]*)/g,m=>`<span class="grw" data-act="grw" data-w="${m}">${m}</span>`);
  if(x.panels){const art=b.querySelector("article.grtext");let n=0;
   if(art)art.outerHTML=`<div class="cmx">${x.panels.map((pn,pi)=>`<div class="cmp" style="background:${pn.bg}"><span class="cmn">${pi+1}</span><span class="cms">${esc(pn.sc||"")}</span><div class="cmc">${pn.ch.map(c=>`<span>${c}</span>`).join("")}</div>${pn.say.map(sy=>{const id=n++;return `<div class="cmb${GRS.pi===id?" now":""}" id="grp-${id}"><i>${pn.ch[sy[0]]||""}</i><div><p class="gre">${tok(sy[1])}</p>${GRS.vi?`<p class="grv">${esc(sy[2])}</p>`:""}</div></div>`}).join("")}</div>`).join("")}</div>`}
  if(GRS.ann){const G=x.g||{},L2=grLv(),O=["A0","A1","A2","B1","B2","C1","C2"],li=O.indexOf(x.lv),seen=new Set();let c=0;
   b.querySelectorAll(".gre .grw").forEach(el=>{const raw=el.dataset.w,w=raw.toLowerCase().replace(/’/g,"'").replace(/'s$/,"");if(seen.has(w)||c>=14)return;
    const isG=!!G[w],hard=!isG&&w.length>3&&L2[w]!=null&&L2[w]>li+0;if(!isG&&!hard)return;const info=grLookup(raw,x);if(!info||!info.vi)return;seen.add(w);c++;
-   el.classList.add("grnew");el.innerHTML=`<ruby>${esc(raw)}<rt>${esc(String(info.vi).split(/[;,]/)[0].slice(0,22))}</rt></ruby>`})}
+   el.classList.add("grnew");el.title=String(info.vi)})}
  const sm=[...b.querySelectorAll("h3.sec small")].find(z=>/câu$/.test(z.textContent));if(sm)sm.textContent=x.q.length+" câu"}catch(e){console.error(e)}}}
 document.addEventListener("click",ev=>{const t=ev.target.closest("[data-act]");if(!t)return;const a=t.dataset.act;
  if(a==="grfk"){ev.stopPropagation();GRF=t.dataset.k;grView();return}
@@ -67168,7 +67168,6 @@ document.addEventListener("click",ev=>{const t=ev.target.closest("[data-act]");i
 .grfl{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 6px}
 .grk.fable{background:#fde68a}.grk.folk{background:#fecaca}.grk.joke{background:#fbcfe8}.grk.letter{background:#e0e7ff}.grk.bio{background:#ccfbf1}.grk.comic{background:#fed7aa}
 .grnew ruby{ruby-position:over}.grnew rt{font-size:.62em;color:#c2410c;font-weight:700;letter-spacing:0;line-height:1.1}.grnew{background:color-mix(in srgb,#fde68a 45%,transparent);border-radius:4px}
-.grtext .gre,.cmx .gre{line-height:2.25}
 .cmx{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:6px 0 18px}@media(max-width:640px){.cmx{grid-template-columns:1fr}}
 .cmp{position:relative;border:3px solid #1e293b;border-radius:14px;padding:34px 14px 14px;box-shadow:4px 4px 0 #1e293b;color:#1e293b}
 .cmn{position:absolute;left:10px;top:8px;background:#1e293b;color:#fff;border-radius:999px;width:22px;height:22px;display:grid;place-items:center;font-size:12px;font-weight:800}
