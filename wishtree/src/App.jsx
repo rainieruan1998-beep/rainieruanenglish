@@ -60,6 +60,9 @@ const CANOPY = {
   mid: [[214, 268, 62, 50], [586, 268, 62, 50], [246, 318, 60, 40], [554, 318, 60, 40], [262, 206, 74, 54], [538, 206, 74, 54], [326, 146, 78, 54], [474, 146, 78, 54], [204, 226, 48, 40], [596, 226, 48, 40]],
   light: [[400, 84, 76, 46], [338, 104, 66, 46], [462, 104, 66, 46], [400, 140, 88, 54], [310, 200, 74, 54], [490, 200, 74, 54], [290, 262, 58, 44], [510, 262, 58, 44], [400, 204, 92, 56]],
 };
+const TRUNK_D = "M346 502 C366 470 372 440 366 410 C362 392 356 380 340 366 C306 346 266 334 222 326 L218 308 C262 312 306 322 342 338 C344 322 334 298 314 270 L330 262 C352 290 366 314 376 334 C382 310 384 280 386 236 L404 234 C406 276 412 306 422 332 C432 312 448 288 472 262 L486 272 C464 298 456 320 458 340 C494 322 536 312 582 308 L584 326 C540 334 500 348 464 366 C446 380 438 392 432 410 C426 440 432 470 454 502 Z";
+const TRUNK_LINES = ["M372 492 C382 460 376 430 380 404 C382 382 368 362 344 350 C312 336 274 326 236 320", "M398 496 C402 466 396 436 402 410 C404 380 396 350 392 300 C391 280 393 260 394 244", "M424 492 C418 462 426 432 422 404 C420 382 436 360 462 348 C496 332 536 322 572 318", "M386 470 C392 455 388 440 392 428", "M414 468 C410 452 416 438 412 424", "M384 340 C376 318 362 298 336 272", "M414 338 C426 316 444 296 474 270"];
+const TRUNK_HI = ["M357 486 C370 456 366 428 372 404", "M248 314 C286 318 316 326 342 336", "M394 300 C393 280 395 260 396 244"];
 const BRANCHES = [
   ["M390 330 C362 316 318 300 252 292", 12], ["M410 330 C438 316 482 300 548 292", 12],
   ["M394 330 C384 300 360 272 330 246", 10], ["M406 330 C416 300 440 272 470 246", 10],
@@ -285,17 +288,12 @@ export function Tree({ g, night, wishes, narrow, onTag, fairy, onFairy, thumb })
               {CANOPY.dark.map(([cx, cy, rx, ry], i) => <path key={i} d={leafBlob(cx, cy, rx, ry, 22, i)} fill="#3d7a2c" stroke="#24501b" strokeWidth="1.4" strokeOpacity=".7" strokeLinejoin="round" />)}
               {CANOPY.dark.map(([cx, cy, rx, ry], i) => <path key={"s" + i} d={leafBlob(cx, cy - ry * 0.12, rx * 0.8, ry * 0.7, 18, i + 3)} fill="#4a8a34" opacity=".7" />)}
             </g></g>
-            {/* cành: tỏa từ thân lên, ngọn giấu trong tán */}
+            {/* thân + cành liền một khối (toạ độ gốc), ngọn cành giấu trong tán */}
             <g style={{ opacity: ramp(g, 0.32, 0.5) }}>
-              {BRANCHES.map(([d, w], i) => <path key={"o" + i} d={d} stroke="#3b2210" strokeWidth={w + 3} strokeLinecap="round" fill="none" />)}
-              {BRANCHES.map(([d, w], i) => <path key={"f" + i} d={d} stroke="url(#bark)" strokeWidth={w} strokeLinecap="round" fill="none" />)}
-              {BRANCHES.map(([d, w], i) => w > 8 && <path key={"h" + i} d={d} stroke="#c08a52" strokeWidth={w * 0.22} strokeLinecap="round" fill="none" opacity=".45" transform="translate(-1.5 -1.5)" />)}
-              {/* chạc cây: nối liền thân với các cành, không lộ đường viền */}
-              
-              {/* vẽ lại thân (toạ độ gốc) để thân liền với cành, không lộ lớp lá phía sau */}
               <g transform="translate(400 250) scale(0.84746) translate(-400 -250)">
-                <path d="M346 502 C366 470 372 440 366 410 C360 384 370 362 356 340 C376 338 388 326 400 320 C412 326 424 338 444 340 C430 362 440 384 432 410 C426 440 432 470 454 502 Z" fill="url(#bark)" stroke="#3b2210" strokeWidth="2" strokeLinejoin="round" />
-                {["M372 492 C382 460 376 430 380 400 C384 380 392 366 394 346", "M398 496 C402 466 396 436 402 410 C406 390 400 370 404 348", "M424 492 C418 462 426 432 420 404 C416 384 414 364 410 346", "M386 470 C392 455 388 440 392 428", "M414 468 C410 452 416 438 412 424"].map((d, i) => <path key={i} d={d} stroke="#4a2a12" strokeWidth={i < 3 ? 1.8 : 1.2} fill="none" opacity=".75" strokeLinecap="round" />)}
+                <path d={TRUNK_D} fill="url(#bark)" stroke="#3b2210" strokeWidth="2.2" strokeLinejoin="round" />
+                {TRUNK_LINES.map((d, i) => <path key={i} d={d} stroke="#4a2a12" strokeWidth={i < 5 ? 1.7 : 1.2} fill="none" opacity=".7" strokeLinecap="round" />)}
+                {TRUNK_HI.map((d, i) => <path key={"h" + i} d={d} stroke="#c08a52" strokeWidth="2.4" fill="none" opacity=".45" strokeLinecap="round" />)}
                 <TreeFace />
               </g>
             </g>
