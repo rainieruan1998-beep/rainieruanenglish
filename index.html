@@ -64734,7 +64734,7 @@ function g2Formula(rule){const rows=lecTxt(rule).replace(/^\s*Công thức:\s*/i
    p.split(/,\s*/).forEach((q,j)=>{if(j)html.push(`<i class="gxplus">,</i>`);if(!q)return;const k=g2Kind(q),[bg,fg]=G2C[k];html.push(`<span class="gxtok" style="background:${bg};color:${fg}">${esc(q)}</span>`)})});
   return `<div class="gxfr">${html.join("")}</div>`}).join("")}
 /* --- nhận diện từ loại đơn giản cho câu ví dụ --- */
-const G2W={pron:"i you he she it we they",obj:"me him her us them",det:"a an the some any every each no",poss:"my your his its our their",dem:"this that these those",be:"am is are was were be been being",aux:"do does did will would shall should can could may might must have has had",prep:"despite in on at to for from with by of about into onto over under after before during without between through across behind near since until up down off out",conj:"and but or so because although though while when if unless whereas however therefore",num:"one two three four five six seven eight nine ten eleven twelve twenty thirty forty fifty hundred thousand million first second third fourth fifth sixth seventh eighth ninth tenth last",q:"what where when why how who which whose",adv:"very really often always never usually sometimes already yet still just also too quite rather well fast hard soon now then here there today tomorrow yesterday not",adj:"good bad big small happy sad red blue green new old young tired bored boring interesting expensive cheap beautiful nice hot cold busy free late early easy difficult hard important tall short long fast slow rich poor clean dirty full empty great high low kind angry ready sure true wrong right best better worse worst"};
+const G2W={pron:"i you he she it we they",obj:"me him her us them",det:"a an the some any every each no",poss:"my your his its our their",dem:"this that these those",be:"am is are was were be been being",aux:"do does did will would shall should can could may might must have has had",prep:"despite in on at to for from with by of about into onto over under after before during without between through across behind near since until up down off out",conj:"and but or so because although though while when if unless whereas however therefore",num:"one two three four five six seven eight nine ten eleven twelve twenty thirty forty fifty hundred thousand million first second third fourth fifth sixth seventh eighth ninth tenth last",q:"what where when why how who which whose",adv:"very really often always never usually sometimes already yet still just also too quite rather well fast hard soon now then here there today tomorrow yesterday not",adj:"good bad big small happy sad red blue green new old young tired bored boring interesting expensive cheap beautiful nice hot cold busy free late early easy difficult hard important tall short long fast slow rich poor clean dirty full empty great high low kind angry ready sure true wrong right best better worse worst black white yellow pink brown grey gray orange purple dark light warm cool sunny rainy cheap safe dangerous delicious famous friendly lovely ugly lazy funny healthy"};
 const G2S={};Object.keys(G2W).forEach(k=>G2W[k].split(" ").forEach(w=>{if(!G2S[w])G2S[w]=k}));
 function g2Tag(sent){const raw=(sent.match(/[A-Za-z][A-Za-z'’-]*|\d+|[.,;:!?]/g)||[]);const out=[];let verb=false,subj=false,first=true,n=0,pp=false;
  const NOTLY=/(family|only|friendly|lovely|ugly|early|silly|daily|likely|lonely|holy|jelly|belly|rely|reply|apply|supply|italy|july)$/,NOTADJ=/(hospital|animal|festival|capital|signal|arrival|music|traffic|topic|logic|clinic|panic|picnic|total|interval|tribal)$/;
@@ -64759,6 +64759,7 @@ function g2Tag(sent){const raw=(sent.match(/[A-Za-z][A-Za-z'’-]*|\d+|[.,;:!?]/
   else if(after&&after[1]==="be"&&/ing$/.test(w))tag=["V-ing","v"];
   else if(after&&after[1]==="be"&&/ed$/.test(w))tag=["Adj-ed / V3","adj"];
   else if(k==="adj"||(/(ful|ous|ive|able|ible|less|ish|ic|al)$/.test(w)&&w.length>4&&!NOTADJ.test(w))||(/est$/.test(w)&&w.length>4&&!/(interest|test|rest|forest|guest|west|nest|chest|request|contest|protest|harvest|suggest)$/.test(w)))tag=["Adj (Tính từ)","adj"];
+  else if(after&&after[1]==="be"&&!k)tag=["Bổ ngữ (Adj/N)","adj"];
   else if(subj&&!verb){tag=[/ing$/.test(w)&&after&&after[2]==="Trợ ĐT"?"V-ing":"V (Động từ)","v"];verb=true}
   else if(!subj&&!verb&&!pp&&(first||(after&&(/Mạo từ|sở hữu|chỉ định|Số từ/.test(after[2])||after[1]==="adj")))){tag=[/^[A-Z]/.test(t)&&!first?"S (Danh từ riêng)":"S (Danh từ)","s"];subj=true}
   else if(/^[A-Z]/.test(t))tag=["N (Danh từ riêng)","n"];
@@ -64775,6 +64776,7 @@ function g2View(o){const ex=g2PickEx(o.ex||[]);const T=ex?g2Tag(lecTxt(ex[0])):[
  return `<div class="gx"><h3 class="gxt">${esc(o.name)}</h3>
  <div class="gxlab">Công thức tổng quát</div><div class="gxf">${g2Formula(o.rule)}</div>
  <p class="gxuse">${g2Bold(lecCut(o.use,320))}</p>
+ ${gxGloss(o.name+" "+lecTxt(o.rule)+" "+o.use)}
  ${ex?`<div class="gxex"><div class="gxexh"><span>🔍 Mổ xẻ ví dụ chuẩn (nhận diện từ loại)</span><button class="say" data-act="say" data-s="${esc(lecTxt(ex[0]))}" aria-label="Nghe câu ví dụ">${SPK}</button></div>
   <div class="gxtoks">${T.map(([w,k,l])=>`<span class="gxw"><b class="k-${k}">${esc(w)}</b><small class="k-${k}">${esc(l)}</small></span>`).join("")}</div>
   <p class="gxvi">→ ${esc(lecTxt(ex[1]||""))}</p></div>`:""}
@@ -64791,6 +64793,43 @@ function g2View(o){const ex=g2PickEx(o.ex||[]);const T=ex?g2Tag(lecTxt(ex[0])):[
 {const _lessonG2=lesson;lesson=function(){_lessonG2.apply(this,arguments);try{if(cur.tab!=="gram")return;const un=U(),lv=L[cur.l];if(LXD[lv.id+"|"+un.t]||LXD["*|"+un.t])return;const g=un.gr||{};
  const more=String(g.more||"");const extra=more.replace(/Lỗi hay gặp:[^<]*(?:<s>.*?<\/s>\s*→\s*<b>.*?<\/b>[^<]*)*/g,"").trim();
  $("lbody").innerHTML=g2View({name:un.g,rule:g.rule,use:g.p,ex:g.ex||[],mist:lecMistakes(un,null),why:"",n:(un.q||[]).length?10:0,extra:extra.length>20?extra:"",card:1})}catch(e){console.error(e)}}}
+
+
+/* ---- 📘 Thuật ngữ: giải thích ngay các khái niệm xuất hiện trong bài (nguyên âm, phụ âm, tân ngữ…) ---- */
+const GX_GLOSS=[
+ [/nguyên âm|vowel/i,"Nguyên âm","Âm phát ra mà luồng hơi không bị môi, răng, lưỡi cản lại. Chữ viết thường là a, e, i, o, u, nhưng điều quan trọng là ÂM ĐỌC đầu tiên chứ không phải chữ cái: an apple /ˈæpl/, an egg /eɡ/, an hour /ˈaʊə(r)/ (chữ h câm, bắt đầu bằng âm /aʊ/) → dùng an."],
+ [/phụ âm|consonant/i,"Phụ âm","Âm phát ra khi luồng hơi bị môi, răng hoặc lưỡi chặn lại, ví dụ /b/, /k/, /t/, /m/, /s/. Chú ý: a university /ˌjuːnɪˈvɜːsəti/ và a European bắt đầu bằng âm /j/; a one-day trip bắt đầu bằng âm /w/ → đều là phụ âm nên dùng a."],
+ [/không đếm được|uncountable/i,"Danh từ không đếm được","Danh từ không đếm trực tiếp bằng số, không có dạng số nhiều, không đi với a/an: water, rice, money, information, advice. Muốn đếm phải dùng đơn vị: a glass of water, two pieces of advice."],
+ [/(?<!không )đếm được|countable/i,"Danh từ đếm được","Danh từ đếm bằng số được, có số ít và số nhiều: a book → two books, a child → three children."],
+ [/số ít/i,"Số ít","Chỉ MỘT người/vật (a cat, the house, she, it). Với thì hiện tại đơn, chủ ngữ số ít (he/she/it) thì động từ thêm -s/-es."],
+ [/số nhiều/i,"Số nhiều","Chỉ từ HAI trở lên (cats, children, they, we). Động từ đi với chủ ngữ số nhiều giữ nguyên mẫu ở hiện tại đơn."],
+ [/mệnh đề|clause/i,"Mệnh đề","Một cụm có đủ chủ ngữ + động từ: I was tired / because it rained. Một câu có thể gồm nhiều mệnh đề."],
+ [/to be|am \/ is \/ are|am\/is\/are/i,"Động từ to be","am / is / are (hiện tại), was / were (quá khứ). Nghĩa 'thì, là, ở', dùng để giới thiệu, miêu tả trạng thái, vị trí. Không đi cùng động từ thường: ✗ I am go."],
+ [/động từ thường/i,"Động từ thường","Động từ chỉ hành động: go, eat, play, study. Khi phủ định/hỏi ở hiện tại đơn và quá khứ đơn phải mượn trợ động từ do/does/did."],
+ [/trợ động từ|\baux\b/i,"Trợ động từ","Động từ 'phụ' giúp tạo câu hỏi, phủ định, thì: do/does/did, have/has, will, be (trong thì tiếp diễn, bị động)."],
+ [/V-ing|danh động từ|gerund/i,"V-ing","Động từ thêm -ing: dùng trong thì tiếp diễn (I am reading) hoặc làm danh từ (Reading is fun)."],
+ [/\bV3\b|quá khứ phân từ|past participle|phân từ/i,"V3 (quá khứ phân từ)","Cột thứ ba trong bảng động từ bất quy tắc (go – went – gone) hoặc V-ed với động từ có quy tắc. Dùng cho thì hoàn thành và câu bị động."],
+ [/tính từ|\badj\b/i,"Tính từ (Adj)","Từ miêu tả đặc điểm của danh từ: big, happy, beautiful. Đứng trước danh từ (a big house) hoặc sau to be (The house is big)."],
+ [/trạng từ|\badv\b/i,"Trạng từ (Adv)","Bổ nghĩa cho động từ, tính từ hoặc cả câu: quickly, very, always. Nhiều trạng từ = tính từ + ly (slow → slowly)."],
+ [/mạo từ|article/i,"Mạo từ","a / an (chưa xác định, lần đầu nhắc) và the (đã xác định, người nghe biết là cái nào)."],
+ [/đại từ|pronoun/i,"Đại từ","Từ thay cho danh từ: I, you, he, she, it, we, they (chủ ngữ); me, him, her, us, them (tân ngữ)."],
+ [/chủ ngữ|\bS\b/,"Chủ ngữ (S)","Người hoặc vật thực hiện hành động hay được nói đến, thường đứng đầu câu: Lan, My brother, They."],
+ [/tân ngữ|\bO\b/,"Tân ngữ (O)","Người hoặc vật chịu tác động của động từ, đứng sau động từ: I love music. She calls me."]];
+function gxGloss(text){const t=String(text||"");const hit=GX_GLOSS.filter(g=>g[0].test(t)).slice(0,4);if(!hit.length)return "";
+ return `<div class="gxgl"><h4>📘 Thuật ngữ trong bài</h4>${hit.map(g=>`<p><b>${esc(g[1])}:</b> ${esc(g[2])}</p>`).join("")}</div>`}
+/* ---- dùng chung: hộp mổ xẻ ví dụ + ghi nhớ nhanh cho Thư viện ngữ pháp và 25 chuyên đề ---- */
+function gxBreak(en,vi){en=lecTxt(en).replace(/\s*\(.*?\)/g,"");if(!en)return "";const T=g2Tag(en);
+ return `<div class="gxex"><div class="gxexh"><span>🔍 Mổ xẻ ví dụ chuẩn (nhận diện từ loại)</span><button class="say" data-act="say" data-s="${esc(en)}" aria-label="Nghe câu ví dụ">${SPK}</button></div><div class="gxtoks">${T.map(([w,k,l])=>`<span class="gxw"><b class="k-${k}">${esc(w)}</b><small class="k-${k}">${esc(l)}</small></span>`).join("")}</div>${vi?`<p class="gxvi">→ ${esc(lecTxt(vi))}</p>`:""}</div>`}
+function gxQuick(rule,ex){const q=lecTxt(rule).replace(/^\s*Công thức:\s*/i,"").split(/\s+·\s+|;\s+/)[0];return `<div class="gxgood gxq1"><h4>✓ Ghi nhớ nhanh</h4><p class="gxq">${esc(lecCut(q,90))}</p>${ex?`<small>VD: ${esc(lecCut(ex,90))}</small>`:""}</div>`}
+/* Thư viện ngữ pháp (thẻ cấu trúc) */
+{const _cardG=cardG;const nw=function(x,i){let h=_cardG(x,i);try{const good=(x.dont&&x.dont[0])?x.dont[0][1]:((x.q||[]).find(q=>/_{2,}/.test(q[0]))||[]).length?(()=>{const q=x.q.find(q=>/_{2,}/.test(q[0]));return q[0].replace(/_{2,}/,q[1][q[2]])})():"";
+  const rule=x.fl?x.fl.map(r=>(r[1]||[]).map(p=>p[0]).join(" ")).join(" · "):(x.f||[]).map(p=>p[0]).join(" ");
+  const add=gxGloss(x.n+" "+rule+" "+x.use)+(good?gxBreak(good,""):"")+gxQuick(rule,good);h=h.replace(/(<p class="guse">[\s\S]*?<\/p>)/,"$1"+add)}catch(e){}return h};
+ cardG=nw;try{CARD.g=nw}catch(e){}}
+/* 25 chuyên đề trọng tâm */
+{const _gtv=gtView;gtView=function(){_gtv.apply(this,arguments);try{if(GTS.id==null)return;const x=GT25[GTS.id],b=$("lbody");const c=b.querySelector(".gtcard");if(!c||b.querySelector(".gxex"))return;
+  const ex=x[5][0]||[];const rule=(x[3][0]?x[3][0][1]:"").split("|").map(t=>t.split("@")[0]).join(" ");
+  c.insertAdjacentHTML("beforeend",gxGloss(x[1]+" "+x[2]+" "+rule+" "+x[4])+gxBreak(ex[0]||"",ex[1]||"")+gxQuick(rule,ex[0]||""))}catch(e){console.error(e)}}}
 (function(){if(typeof document==="undefined")return;const st=document.createElement("style");st.textContent=`
 .gx{max-width:760px}.gxt{font-size:26px;margin:0 0 10px;font-weight:800}
 .gxlab{font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--mut,#64748b);margin:6px 0 6px}
@@ -64810,6 +64849,8 @@ function g2View(o){const ex=g2PickEx(o.ex||[]);const T=ex?g2Tag(lecTxt(ex[0])):[
 .gxw .k-adv{color:#c2410c;border-color:#fdba74}.gxw small.k-adv{background:#ffedd5}
 .gxw .k-n{color:#1d4ed8;border-color:#93c5fd}.gxw small.k-n{background:#dbeafe}
 .gxw .k-w,.gxw .k-x{color:#334155;border-color:#cbd5e1}.gxw small.k-w,.gxw small.k-x{background:#e2e8f0}
+.gxq1{margin:0 0 12px}
+.gxgl{border:1.5px solid #bfdbfe;background:#eff6ff;color:#1e3a8a;border-radius:14px;padding:12px 14px;margin:0 0 14px}.gxgl h4{margin:0 0 8px;font-size:13px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:#1d4ed8}.gxgl p{margin:0 0 6px;font-size:14.5px;line-height:1.55}
 .gxvi{margin:12px 0 0;font-style:italic;color:var(--mut,#475569);font-size:14.5px}
 .gxtwo{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}@media(max-width:560px){.gxtwo{grid-template-columns:1fr}}
 .gxbad,.gxgood{border-radius:14px;padding:12px 14px;border:1.5px solid}.gxbad{background:#fff1f2;border-color:#fecdd3;color:#7f1d1d}.gxgood{background:#f0fdf4;border-color:#bbf7d0;color:#14532d}
