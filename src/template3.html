@@ -1312,7 +1312,7 @@ const order=(l,u)=>L.slice(0,l).reduce((s,x)=>s+x.units.length,0)+u;
 /* sounds + confetti */
 let AC=null;
 const tone=(notes,type)=>{if(!opt("sfx"))return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const t0=AC.currentTime;notes.forEach((f,i)=>{const o=AC.createOscillator(),g=AC.createGain();o.type=type||"sine";o.frequency.value=f;g.gain.setValueAtTime(0,t0+i*.09);g.gain.linearRampToValueAtTime(.16,t0+i*.09+.02);g.gain.exponentialRampToValueAtTime(.001,t0+i*.09+.28);o.connect(g).connect(AC.destination);o.start(t0+i*.09);o.stop(t0+i*.09+.3)})}catch(e){}};
-const sGood=()=>{try{gAnsHit()}catch(e){}tone([660,880,1175])},sBad=()=>{try{gAnsHit()}catch(e){}tone([300,220],"triangle")},sWin=()=>tone([523,659,784,1047,1319]),sTap=()=>tone([520],"triangle");
+const sGood=()=>{try{gAnsHit()}catch(e){}tone([660,880,1175])},sBad=()=>tone([300,220],"triangle"),sWin=()=>tone([523,659,784,1047,1319]),sTap=()=>tone([520],"triangle");
 const RM=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
 let parts=[],raf=0;
 const confetti=(x,y,n)=>{if(RM)return;const cv=$("fx"),cols=["#ff7aa8","#ffd23f","#9b7cf0","#3fc476","#7cc6f0","#f19cc0"];

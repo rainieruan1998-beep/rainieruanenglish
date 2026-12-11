@@ -3,7 +3,7 @@ const GSTAGE=[[0,"Hạt giống","Hạt điều ước đã gieo. Tưới nướ
 const GCOL=[["#F472B6","#FBCFE8"],["#FB923C","#FED7AA"],["#A78BFA","#DDD6FE"],["#FACC15","#FEF08A"],["#F87171","#FECACA"],["#60A5FA","#BFDBFE"]];
 const GPER=2,GFREE=20,GMAX=GSTAGE.length-1;let GPOP=0,GWISH=false;
 function gS(){S.garden=S.garden||{w:0,u:0,f:0};S.garden.wl=S.garden.wl||[];if(!S.garden.v2){S.garden.v2=1;S.garden.qa=0;S.garden.u=0}return S.garden}
-/* 💧 Giọt nước chỉ có khi làm bài tập: mỗi câu hoàn thành (đúng hay sai) = 1 giọt */
+/* 💧 Giọt nước chỉ có khi làm bài tập: mỗi câu trả lời ĐÚNG = 1 giọt */
 let GANS_E=null;const GEXC=new Set(["gpick","gwishopen","gmsg","gwater","gwater10","gwback","gscene","vault","star","wins","shstart","rec","recgo","tvimp","tvexp","tvclr","reset","resetok"]);
 function gAnsHit(){const e=typeof window!=="undefined"?window.event:null;if(!e||!e.isTrusted||GANS_E===e)return;GANS_E=e;
  const t=e.target&&e.target.closest?e.target.closest("[data-act]"):null,a=t?t.dataset.act:(e.type==="keydown"?"key":"");if(!a||GEXC.has(a))return;
@@ -113,7 +113,7 @@ function gardenCard(){const g=gS(),st=gStage(g.w),dr=gDrops(),nx=GSTAGE[st+1],cu
  return `<div class="tc gdn"><div class="th"><span class="ic" style="font-size:20px">🌳</span>Cây điều ước<small>${g.f?`${g.f} cây đã nở hoa`:"Cây đầu tiên"}</small></div>
  <div class="gbox"><div class="gplant${GPOP?" pop":""}" data-act="gscene" role="button" tabindex="0" aria-label="Xem toàn cảnh cây điều ước"><span class="gzoom">⤢ Xem toàn cảnh</span>${GPOP?`<span class="gdrop">💧</span>`:""}${typeof WishTreeEmbed!=="undefined"?`<div class="wtr wtthumb" data-g="${typeof wtG==="function"?wtG(g.w):Math.min(1,g.w/100)}"></div>`:(st===GMAX&&typeof GTREEIMG!=="undefined"?gImgAnim():`<div class="gsway">${gSvg(st,g.f,1)}</div>`)}</div>
  <div class="ginfo"><b>${cur[1]}</b><p>${cur[2]}</p><div class="pbar" title="${total}/100 lần tưới"><i style="width:${total}%"></i></div><small>${nx?`Đã tưới ${total}/100 · còn ${toNext} lần → “${nx[1]}”`:"Đã tưới đủ 100/100 lần"}</small>
- <small class="gtip">${dr?`💧 ${dr} giọt · mỗi câu bài tập làm xong = 1 giọt`:`Làm <b>1 câu bài tập</b> để có 1 giọt nước mới`}</small></div></div>
+ <small class="gtip">${dr?`💧 ${dr} giọt · mỗi câu trả lời đúng = 1 giọt`:`Trả lời đúng <b>1 câu bài tập</b> để có 1 giọt nước mới`}</small></div></div>
  ${g.wl.length?`<div class="gwl"><span>🎋 Đã treo ${g.wl.length} điều ước trên cây · bấm vào thẻ trên cây để xem</span></div>`:""}
  ${g.f?`<div class="gshelf">${Array.from({length:Math.min(g.f,12)},(_,i)=>gSvg(6,i,0)).join("")}${g.f>12?`<small>+${g.f-12}</small>`:""}</div>`:""}${btn}</div>`}
 function gWaterN(n){const g=gS();n=Math.min(n,gDrops(),100-g.w);if(n<=0){toast(gDrops()?"Cây đã đủ nước rồi":"Hết nước rồi, học thêm để có giọt mới nhé",lastXY[0],lastXY[1]-10);return}
