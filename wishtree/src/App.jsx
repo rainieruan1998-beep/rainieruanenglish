@@ -56,11 +56,12 @@ function leafBlob(cx, cy, rx, ry, n = 14, seed = 1) {
 }
 
 const CANOPY = {
-  dark: [[400, 210, 176, 112], [236, 262, 96, 82], [564, 262, 96, 82], [400, 300, 150, 58], [208, 300, 62, 50], [592, 300, 62, 50]],
+  dark: [[400, 210, 176, 112], [236, 262, 96, 82], [564, 262, 96, 82], [400, 272, 150, 44], [208, 300, 62, 50], [592, 300, 62, 50]],
   mid: [[214, 268, 62, 50], [586, 268, 62, 50], [246, 318, 60, 40], [554, 318, 60, 40], [262, 206, 74, 54], [538, 206, 74, 54], [326, 146, 78, 54], [474, 146, 78, 54], [204, 226, 48, 40], [596, 226, 48, 40]],
   light: [[400, 84, 76, 46], [338, 104, 66, 46], [462, 104, 66, 46], [400, 140, 88, 54], [310, 200, 74, 54], [490, 200, 74, 54], [290, 262, 58, 44], [510, 262, 58, 44], [400, 204, 92, 56]],
 };
 const TRUNK_D = "M346 502 C366 470 372 440 366 410 C362 392 356 380 340 366 C306 346 266 334 222 326 L218 308 C262 312 306 322 342 338 C344 322 334 298 314 270 L330 262 C352 290 366 314 376 334 C382 310 384 280 386 236 L404 234 C406 276 412 306 422 332 C432 312 448 288 472 262 L486 272 C464 298 456 320 458 340 C494 322 536 312 582 308 L584 326 C540 334 500 348 464 366 C446 380 438 392 432 410 C426 440 432 470 454 502 Z";
+const MOSS = [[358, 494, 14, 5], [372, 488, 8, 4], [446, 492, 12, 5], [430, 484, 6, 3], [368, 452, 4, 7], [434, 446, 4, 6]];
 const TRUNK_LINES = ["M372 492 C382 460 376 430 380 404 C382 382 368 362 344 350 C312 336 274 326 236 320", "M398 496 C402 466 396 436 402 410 C404 380 396 350 392 300 C391 280 393 260 394 244", "M424 492 C418 462 426 432 422 404 C420 382 436 360 462 348 C496 332 536 322 572 318", "M386 470 C392 455 388 440 392 428", "M414 468 C410 452 416 438 412 424", "M384 340 C376 318 362 298 336 272", "M414 338 C426 316 444 296 474 270"];
 const TRUNK_HI = ["M357 486 C370 456 366 428 372 404", "M248 314 C286 318 316 326 342 336", "M394 300 C393 280 395 260 396 244"];
 const BRANCHES = [
@@ -105,8 +106,8 @@ function TreeFace() {
 }
 function Clump({ c: [cx, cy, rx, ry], i, base }) {
   return (<g>
-    <path d={leafBlob(cx, cy + 4, rx, ry, 20, i)} fill="#3f7d2d" stroke="#2a5620" strokeWidth="1.2" strokeOpacity=".55" strokeLinejoin="round" />
-    <path d={leafBlob(cx - 1, cy - 1, rx * 0.95, ry * 0.92, 20, i)} fill={base} />
+    <path d={leafBlob(cx, cy + 4, rx, ry, 28, i)} fill="#3f7d2d" stroke="#2a5620" strokeWidth="1.2" strokeOpacity=".55" strokeLinejoin="round" />
+    <path d={leafBlob(cx - 1, cy - 1, rx * 0.95, ry * 0.92, 28, i)} fill={base} />
     <path d={leafBlob(cx - rx * 0.12, cy - ry * 0.2, rx * 0.62, ry * 0.55, 16, i + 5)} fill="#a6d95a" opacity=".85" />
     <path d={leafBlob(cx - rx * 0.2, cy - ry * 0.34, rx * 0.3, ry * 0.26, 10, i + 9)} fill="#cdec85" opacity=".75" />
     {[[-0.45, 0.1], [0.3, 0.25], [-0.1, 0.45], [0.5, -0.1]].map(([a, b], k) => <path key={k} d={`M${cx + rx * a} ${cy + ry * b} q3 6 7 1`} stroke="#3f7d2d" strokeWidth="1.4" fill="none" strokeLinecap="round" opacity=".55" />)}
@@ -182,22 +183,24 @@ function NightSky() {
   );
 }
 
-function Cloud({ className, style }) {
+function Cloud({ className, style, tint }) {
   return (
     <svg viewBox="0 0 200 80" className={className} style={style} aria-hidden="true">
-      <path d="M30 62 C8 62 6 38 28 36 C30 18 58 12 70 28 C80 8 118 8 126 32 C146 22 172 32 168 50 C190 52 190 66 170 66 Z" fill="#fff" opacity=".95" />
-      <path d="M40 60 C60 66 140 66 166 60" stroke="#dbeafe" strokeWidth="3" fill="none" />
+      <path d="M30 62 C8 62 6 38 28 36 C30 18 58 12 70 28 C80 8 118 8 126 32 C146 22 172 32 168 50 C190 52 190 66 170 66 Z" fill={tint || "#fff"} opacity=".95" />
+      <path d="M40 60 C60 66 140 66 166 60" stroke={tint ? "#eab0bf" : "#dbeafe"} strokeWidth="3" fill="none" />
     </svg>
   );
 }
+const DUSK_STARS = [[6, 6, 3], [14, 18, 2], [22, 4, 2], [31, 12, 3], [42, 7, 2], [55, 3, 2], [63, 15, 3], [72, 8, 2], [8, 30, 2], [26, 26, 2], [48, 22, 2], [78, 24, 2], [88, 34, 3], [94, 12, 2], [36, 34, 2], [60, 30, 2]];
 function DaySky() {
   return (
-    <div className="absolute inset-0 overflow-hidden" style={{ background: "linear-gradient(180deg,#1d6ed8 0%,#56a8f7 45%,#a6d8ff 78%,#e6f5ff 100%)" }}>
-      <div className="absolute rounded-full" style={{ right: "10%", top: "8%", width: 140, height: 140, background: "radial-gradient(circle,#fffbe6 0 30%,rgba(255,240,180,.5) 45%,rgba(255,240,180,0) 70%)" }} />
-      <Cloud className="absolute cloud" style={{ top: "8%", width: 220, animationDuration: "95s", animationDelay: "-20s" }} />
-      <Cloud className="absolute cloud" style={{ top: "22%", width: 160, animationDuration: "120s", animationDelay: "-70s" }} />
-      <Cloud className="absolute cloud" style={{ top: "14%", width: 260, animationDuration: "140s", animationDelay: "-110s" }} />
-      <Cloud className="absolute cloud" style={{ top: "32%", width: 130, animationDuration: "85s", animationDelay: "-40s" }} />
+    <div className="absolute inset-0 overflow-hidden" style={{ background: "linear-gradient(180deg,#34428c 0%,#5e64ad 20%,#a88cc4 42%,#e9b3b8 62%,#fbcfa8 82%,#fde3bf 100%)" }}>
+      {DUSK_STARS.map(([x, y, r], i) => <span key={i} className="absolute rounded-full twinkle" style={{ left: x + "%", top: y + "%", width: r, height: r, background: "#fff", boxShadow: "0 0 6px #fff", animationDelay: (i * 0.41) % 3 + "s", animationDuration: 2 + (i % 4) * 0.6 + "s" }} />)}
+      <div className="absolute rounded-full" style={{ right: "9%", top: "5%", width: 220, height: 220, background: "radial-gradient(circle,#fffdf0 0 22%,rgba(255,244,214,.75) 30%,rgba(255,226,190,.35) 48%,rgba(255,220,180,0) 70%)" }} />
+      <Cloud tint="#fbe2e4" className="absolute cloud" style={{ top: "10%", width: 240, animationDuration: "110s", animationDelay: "-20s" }} />
+      <Cloud tint="#f9d6dc" className="absolute cloud" style={{ top: "30%", width: 170, animationDuration: "130s", animationDelay: "-70s" }} />
+      <Cloud tint="#fde4dc" className="absolute cloud" style={{ top: "58%", width: 300, animationDuration: "160s", animationDelay: "-110s" }} />
+      <Cloud tint="#f7cdd6" className="absolute cloud" style={{ top: "70%", width: 220, animationDuration: "95s", animationDelay: "-40s" }} />
     </div>
   );
 }
@@ -232,6 +235,20 @@ export function Tree({ g, night, wishes, narrow, onTag, fairy, onFairy, thumb })
       {[[160, 540], [215, 520], [610, 528], [650, 545], [470, 506], [330, 506]].map(([x, y], i) => (
         <path key={i} d={`M${x} ${y} l-5 -12 M${x + 4} ${y} l1 -15 M${x + 8} ${y} l6 -11`} stroke="#1b4325" strokeWidth="1.6" strokeLinecap="round" fill="none" />
       ))}
+
+      {/* nấm & hoa trên đồi */}
+      <g style={{ opacity: mature }}>
+        {[[330, 500, 1], [342, 506, .7], [480, 500, .9], [492, 507, .6]].map(([x, y, k], i) => (
+          <g key={"mu" + i} transform={`translate(${x} ${y}) scale(${k})`}>
+            <rect x="-2.4" y="-10" width="4.8" height="11" rx="2" fill="#fef3c7" stroke="#a16207" strokeWidth=".7" />
+            <path d="M-9 -9 Q0 -20 9 -9 Z" fill={i % 2 ? "#f97316" : "#dc2626"} stroke="#7c2d12" strokeWidth=".8" />
+            <circle cx="-3" cy="-12" r="1.3" fill="#fff" /><circle cx="3" cy="-13" r="1" fill="#fff" />
+          </g>
+        ))}
+        {[[180, 538, "#f9a8d4"], [250, 524, "#fde68a"], [300, 516, "#c4b5fd"], [520, 514, "#fde68a"], [560, 522, "#f9a8d4"], [620, 534, "#bfdbfe"], [450, 512, "#fca5a5"], [200, 550, "#fde68a"], [600, 548, "#c4b5fd"]].map(([x, y, c], i) => (
+          <g key={"fw" + i}>{[0, 72, 144, 216, 288].map((a) => <circle key={a} cx={x + 2.4 * Math.cos(a * Math.PI / 180)} cy={y + 2.4 * Math.sin(a * Math.PI / 180)} r="1.8" fill={c} />)}<circle cx={x} cy={y} r="1.1" fill="#f59e0b" /></g>
+        ))}
+      </g>
 
       {/* bồn đá & biển gỗ */}
       <g style={{ opacity: mature, transition: "opacity .4s" }}>
@@ -285,7 +302,7 @@ export function Tree({ g, night, wishes, narrow, onTag, fairy, onFairy, thumb })
             <g transform="translate(400 250) scale(1.18) translate(-400 -250)">
             {/* lớp lá nền tối (phía sau cành) */}
             <g style={{ opacity: lDark, transform: `scale(${0.7 + 0.3 * lDark})`, transformOrigin: "400px 300px" }}><g className="sway-leaf" style={{ transformOrigin: "400px 500px" }}>
-              {CANOPY.dark.map(([cx, cy, rx, ry], i) => <path key={i} d={leafBlob(cx, cy, rx, ry, 22, i)} fill="#3d7a2c" stroke="#24501b" strokeWidth="1.4" strokeOpacity=".7" strokeLinejoin="round" />)}
+              {CANOPY.dark.map(([cx, cy, rx, ry], i) => <path key={i} d={leafBlob(cx, cy, rx, ry, 32, i)} fill="#3d7a2c" stroke="#24501b" strokeWidth="1.4" strokeOpacity=".7" strokeLinejoin="round" />)}
               {CANOPY.dark.map(([cx, cy, rx, ry], i) => <path key={"s" + i} d={leafBlob(cx, cy - ry * 0.12, rx * 0.8, ry * 0.7, 18, i + 3)} fill="#4a8a34" opacity=".7" />)}
             </g></g>
             {/* thân + cành liền một khối (toạ độ gốc), ngọn cành giấu trong tán */}
@@ -294,7 +311,8 @@ export function Tree({ g, night, wishes, narrow, onTag, fairy, onFairy, thumb })
                 <path d={TRUNK_D} fill="url(#bark)" stroke="#3b2210" strokeWidth="2.2" strokeLinejoin="round" />
                 {TRUNK_LINES.map((d, i) => <path key={i} d={d} stroke="#4a2a12" strokeWidth={i < 5 ? 1.7 : 1.2} fill="none" opacity=".7" strokeLinecap="round" />)}
                 {TRUNK_HI.map((d, i) => <path key={"h" + i} d={d} stroke="#c08a52" strokeWidth="2.4" fill="none" opacity=".45" strokeLinecap="round" />)}
-                <TreeFace />
+                <g transform="translate(400 436) scale(.8) translate(-400 -404)"><TreeFace /></g>
+                {MOSS.map(([x, y, rx, ry], i) => <ellipse key={"m" + i} cx={x} cy={y} rx={rx} ry={ry} fill={i % 2 ? "#6f9e3f" : "#5c8a35"} opacity=".8" />)}
               </g>
             </g>
             {/* cụm lá xù (giữa) */}
@@ -308,7 +326,7 @@ export function Tree({ g, night, wishes, narrow, onTag, fairy, onFairy, thumb })
 
             </g>
             {/* đèn quấn thân */}
-            {dec > 0 && [["M360 474 Q400 494 446 466", 0], ["M364 438 Q400 456 438 430", 1], ["M372 368 Q400 382 428 362", 3]].map(([d, k]) => { const nums = d.match(/[\d.]+/g).map(Number), P0 = [nums[0], nums[1]], P1 = [nums[2], nums[3]], P2 = [nums[4], nums[5]]; return (
+            {dec > 0 && [["M360 474 Q400 494 446 466", 0], ["M352 496 Q400 516 450 494", 1], ["M372 368 Q400 382 428 362", 3]].map(([d, k]) => { const nums = d.match(/[\d.]+/g).map(Number), P0 = [nums[0], nums[1]], P1 = [nums[2], nums[3]], P2 = [nums[4], nums[5]]; return (
               <g key={k} style={{ opacity: ramp(dec, 0.1 + k * 0.08, 0.35 + k * 0.08) }}>
                 <path d={d} stroke="#b45309" strokeWidth=".8" fill="none" />
                 {[0.1, 0.3, 0.5, 0.7, 0.9].map((t, j) => { const [x, y] = qpt(P0, P1, P2, t); return (<g key={j}><circle cx={x} cy={y + 2} r="6.5" fill="url(#glow)" opacity={glowOp} className="twinkle" style={{ animationDelay: ((j + k) * 0.45) % 3 + "s", animationDuration: "2.4s" }} /><circle cx={x} cy={y + 2} r="1.8" fill="#fde68a" stroke="#b45309" strokeWidth=".4" /></g>); })}
