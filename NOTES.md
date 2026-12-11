@@ -27,7 +27,7 @@ Rainie có thể bỏ file `T01.json`…`T20.json` (output script Gemini: `{id, 
 Mỗi lần chạy: kiểm tra IPA/nghĩa/ví dụ, bỏ từ trùng với kho, sửa lỗi, rồi đưa vào web (ví dụ tạo `src/vocabjson.js` đẩy vào KB). Sau khi đã đưa vào, chuyển file sang `vocab/done/`.
 
 ## Chống lặp kiến thức
-- `src/dedupe.js` chạy sau khi dựng lộ trình: mỗi điểm ngữ pháp chỉ dạy chính thức một lần trên A0 → C2; bài tự sinh trùng sẽ tự đổi sang điểm ngữ pháp chưa dùng. Bài LX (5 phần) KHÔNG được tự đổi, nên khi viết bài LX mới phải chọn ngữ pháp CHƯA có ở bài LX nào khác (tìm `g:["` trong các file lx*.js, c2*.js trước khi viết).
+- `src/dedupe.js` chạy sau khi dựng lộ trình: (1) mỗi từ vựng chỉ thuộc bài đầu tiên dạy nó, bài sau bỏ từ trùng (giữ 8 từ trọng tâm LX, tối thiểu 16 từ/bài); ô tìm kiếm gom từ trùng thành một dòng. (2) Mỗi điểm ngữ pháp chỉ dạy chính thức một lần trên A0 → C2; bài tự sinh trùng sẽ tự đổi sang điểm ngữ pháp chưa dùng. Bài LX (5 phần) KHÔNG được tự đổi, nên khi viết bài LX mới phải chọn ngữ pháp CHƯA có ở bài LX nào khác (tìm `g:["` trong các file lx*.js, c2*.js trước khi viết).
 
 ## Tiến độ (cập nhật cuối mỗi lần chạy)
 - LX 5 phần: B1 xong 83/83. B2 xong Unit 49–56 (48 bài, file lx8–lx11). Tiếp theo: B2 Unit 57 → Unit 60, rồi C1 Unit 61–72.

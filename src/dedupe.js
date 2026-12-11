@@ -32,7 +32,14 @@ function dedupeRoad(){try{const R=KB(),G=(R.g||[]).filter(x=>!x.dup&&x.q&&x.q.le
   const li=DDLV.indexOf(u._lv);const cand=G.filter(x=>!usedG.has(x)&&!isDup(gname(x))&&!/^Word Form/.test(x.n)).map(x=>{const d=DDLV.indexOf(x.lv);return [d<0?9:Math.abs(d-li)+(d<li?.5:0),x]}).filter(z=>z[0]<=1.5).sort((a,b)=>a[0]-b[0]);
   if(!cand.length){ps.forEach(take);return}
   const g=cand[0][1];usedG.add(g);take(gname(g));ddApply(u,g,rule,gname);fixed++});
- if(typeof window!=="undefined")window.__dd=fixed}catch(e){console.error(e)}}
+ /* từ vựng: một từ chỉ xuất hiện ở bài đầu tiên dạy nó; bài sau bỏ từ trùng (giữ 8 từ trọng tâm của bài LX, mỗi bài giữ tối thiểu 16 từ) */
+ const SW=new Set();let wdrop=0;const wk=w=>ddNorm(w[0]).replace(/^(to|a|an|the) /,"");
+ ALL.forEach(u=>{const D=LXD[u._lv+"|"+u.t]||LXD["*|"+u.t],core=new Set(D?D.v.map(v=>ddNorm(v[0])):[]);
+  const keep=[],dup=[];(u.w||[]).forEach(w=>{const k=wk(w);if(core.has(ddNorm(w[0]))||!SW.has(k))keep.push(w);else dup.push(w)});
+  const need=Math.max(0,Math.min(16,(u.w||[]).length)-keep.length);const back=dup.slice(0,need);
+  if(dup.length-back.length>0){wdrop+=dup.length-back.length;u.w=(u.w||[]).filter(w=>keep.includes(w)||back.includes(w))}
+  if(u.core>u.w.length)u.core=u.w.length;u.w.forEach(w=>SW.add(wk(w)))});
+ if(typeof window!=="undefined"){window.__dd=fixed;window.__wd=wdrop}}catch(e){console.error(e)}}
 function ddApply(u,g,rule,gname){const gq=[];(g.q||[]).forEach(q=>gq.push([q[0],q[1],q[2],q[3]]));
  (g.dont||[]).forEach(([bad,good],i)=>{if(gq.length<3){const o=i%2?[bad,good]:[good,bad];gq.push(["Chọn câu đúng:",o,o.indexOf(good),"Câu đúng: "+good])}});
  const ex=[];gq.forEach(q=>{if(ex.length<4&&/___/.test(q[0]))ex.push([q[0].replace(/_{2,}/,q[1][q[2]]),q[3]])});(g.dont||[]).forEach(([bad,good])=>{if(ex.length<4)ex.push([good,"Tránh viết: "+bad])});

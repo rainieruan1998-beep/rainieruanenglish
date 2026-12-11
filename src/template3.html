@@ -2369,16 +2369,21 @@ function ieltsView(){
 }
 /* ---------- search ---------- */
 function search(v){
- const r=$("sres"),q=norm(v);
+ const r=$("sres"),q=norm(v),vl=v.trim().toLowerCase();
  if(!q){r.hidden=true;return}
- const out=[];
+ const out=[],WM=new Map();
+ /* gom từ trùng: mỗi từ chỉ hiện một lần, kèm số bài khác có từ đó */
+ const addW=(w,act,src)=>{const k=norm(w[0]);const o=WM.get(k);if(o){o.n++;return}WM.set(k,{w,act,src,n:0,ex:k===q?0:norm(w[0]).startsWith(q)?1:2})};
  L.forEach((lv,l)=>lv.units.forEach((u,ui)=>{
   if(norm(u.t+" "+u.g).includes(q)||lv.id.toLowerCase()===q)out.push(`<button class="sr" data-act="unit" data-l="${l}" data-u="${ui}"><span><b>${esc(u.t)}</b><br><small>${esc(u.g)}</small></span><small>${lv.id} · Bài ${ui+1}</small></button>`);
-  u.w.forEach(w=>{if(norm(w[0]).includes(q)||norm(w[2]).includes(q)||w[2].toLowerCase().includes(v.trim().toLowerCase()))out.push(`<button class="sr" data-act="unit" data-l="${l}" data-u="${ui}"><span><b>${esc(w[0])}</b> <span class="ipa">${esc(w[1])}</span><br><small>${esc(w[2])}</small></span><small>${lv.id} · ${esc(u.t)}</small></button>`)});
+  u.w.forEach(w=>{if(norm(w[0]).includes(q)||norm(w[2]).includes(q)||String(w[2]).toLowerCase().includes(vl))addW(w,`data-act="unit" data-l="${l}" data-u="${ui}"`,`${lv.id} · ${u.t}`)});
  }));
- STOP.forEach(T=>{if(norm(T.t).includes(q)||T.vi.toLowerCase().includes(v.trim().toLowerCase()))out.push(`<button class="sr" data-act="stopic" data-id="${T.id}"><span><b>${esc(T.t)}</b><br><small>${esc(T.vi)}</small></span><small>Chủ đề · ${T.lv}</small></button>`)});
- TOPICS.forEach(T=>{if(norm(T.t).includes(q)||T.vi.toLowerCase().includes(v.trim().toLowerCase()))out.unshift(`<button class="sr" data-act="topic" data-id="${T.id}"><span><b>${esc(T.t)}</b><br><small>${esc(T.vi)}</small></span><small>Chủ đề · ${T.lv}</small></button>`);T.w.forEach(w=>{if(norm(w[0]).includes(q)||w[2].toLowerCase().includes(v.trim().toLowerCase()))out.push(`<button class="sr" data-act="topic" data-id="${T.id}"><span><b>${esc(w[0])}</b> <span class="ipa">${esc(w[1])}</span><br><small>${esc(w[2])}</small></span><small>${T.lv} · ${esc(T.vi)}</small></button>`)})});
- IDIOMS.forEach((g,gi)=>g.i.forEach(x=>{if(norm(x[0]).includes(q)||x[1].toLowerCase().includes(v.trim().toLowerCase()))out.push(`<button class="sr" data-act="idg" data-g="${gi}"><span><b>${esc(x[0])}</b><br><small>${esc(x[1])}</small></span><small>Thành ngữ</small></button>`)}));
+ STOP.forEach(T=>{if(norm(T.t).includes(q)||T.vi.toLowerCase().includes(vl))out.push(`<button class="sr" data-act="stopic" data-id="${T.id}"><span><b>${esc(T.t)}</b><br><small>${esc(T.vi)}</small></span><small>Chủ đề · ${T.lv}</small></button>`)});
+ TOPICS.forEach(T=>{if(norm(T.t).includes(q)||T.vi.toLowerCase().includes(vl))out.unshift(`<button class="sr" data-act="topic" data-id="${T.id}"><span><b>${esc(T.t)}</b><br><small>${esc(T.vi)}</small></span><small>Chủ đề · ${T.lv}</small></button>`);T.w.forEach(w=>{if(norm(w[0]).includes(q)||String(w[2]).toLowerCase().includes(vl))addW(w,`data-act="topic" data-id="${T.id}"`,`${T.lv} · ${T.vi}`)})});
+ const words=[...WM.values()].sort((a,b)=>a.ex-b.ex).map(o=>`<button class="sr" ${o.act}><span><b>${esc(o.w[0])}</b> <span class="ipa">${esc(o.w[1])}</span><br><small>${esc(o.w[2])}</small></span><small>${esc(o.src)}${o.n?` <i style="font-style:normal;opacity:.75">+${o.n} bài khác</i>`:""}</small></button>`);
+ const units=out.splice(0);
+ out.push(...words.filter((_,i)=>i<6),...units,...words.slice(6));
+ IDIOMS.forEach((g,gi)=>g.i.forEach(x=>{if(norm(x[0]).includes(q)||x[1].toLowerCase().includes(vl))out.push(`<button class="sr" data-act="idg" data-g="${gi}"><span><b>${esc(x[0])}</b><br><small>${esc(x[1])}</small></span><small>Thành ngữ</small></button>`)}));
  r.innerHTML=out.length?out.slice(0,10).join(""):`<div class="sr"><span>Không tìm thấy “${esc(v)}”. Thử từ tiếng Anh hoặc nghĩa tiếng Việt.</span></div>`;
  r.hidden=false;
 }
