@@ -60342,7 +60342,7 @@ function gardenCard(){const g=gS(),st=gStage(g.w),dr=gDrops(),nx=GSTAGE[st+1],cu
  <div class="gbox"><div class="gplant${GPOP?" pop":""}" data-act="gscene" role="button" tabindex="0" aria-label="Xem toàn cảnh cây điều ước"><span class="gzoom">⤢ Xem toàn cảnh</span>${GPOP?`<span class="gdrop">💧</span>`:""}${typeof WishTreeEmbed!=="undefined"?`<div class="wtr wtthumb" data-g="${typeof wtG==="function"?wtG(g.w):Math.min(1,g.w/100)}"></div>`:(st===GMAX&&typeof GTREEIMG!=="undefined"?gImgAnim():`<div class="gsway">${gSvg(st,g.f,1)}</div>`)}</div>
  <div class="ginfo"><b>${cur[1]}</b><p>${cur[2]}</p><div class="pbar" title="${total}/100 lần tưới"><i style="width:${total}%"></i></div><small>${nx?`Đã tưới ${total}/100 · còn ${toNext} lần → “${nx[1]}”`:"Đã tưới đủ 100/100 lần"}</small>
  <small class="gtip">${dr?`💧 ${dr} giọt · ${GPER} XP = 1 giọt`:`Học thêm <b>${xpLeft} XP</b> để có giọt mới`}</small></div></div>
- ${W.length?`<div class="gwl">${W.map(w=>`<span>${w.t==="m"?"💌":"🎋"} ${esc(w.s)}</span>`).join("")}</div>`:""}
+ ${g.wl.length?`<div class="gwl"><span>🎋 Đã treo ${g.wl.length} điều ước trên cây · bấm vào thẻ trên cây để xem</span></div>`:""}
  ${g.f?`<div class="gshelf">${Array.from({length:Math.min(g.f,12)},(_,i)=>gSvg(6,i,0)).join("")}${g.f>12?`<small>+${g.f-12}</small>`:""}</div>`:""}${btn}</div>`}
 function gWaterN(n){const g=gS();n=Math.min(n,gDrops(),100-g.w);if(n<=0){toast(gDrops()?"Cây đã đủ nước rồi":"Hết nước rồi, học thêm để có giọt mới nhé",lastXY[0],lastXY[1]-10);return}
  const before=gStage(g.w);g.u+=n;g.w+=n;const after=gStage(g.w);GPOP=1;save();try{sGood()}catch(_){}
