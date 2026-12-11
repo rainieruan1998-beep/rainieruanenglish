@@ -242,13 +242,13 @@ export function Tree({ g, night, wishes, narrow, onTag, fairy, onFairy, thumb })
             </g></g>
             {/* cành nhỏ ló ra giữa các cụm lá */}
             <g style={{ opacity: ramp(g, 0.5, 0.64) }} className="sway-leaf2">
-              {[["M262 300 C248 292 236 286 222 284 M246 291 l-6 -10", 0], ["M540 298 C554 290 566 286 580 284 M556 290 l6 -10", 1], ["M344 262 C334 250 326 244 316 238 M330 248 l-10 2", 2], ["M458 262 C468 250 476 244 486 238 M472 248 l10 2", 3], ["M396 220 C394 206 390 198 384 190 M392 206 l8 -6", 4], ["M300 330 C290 334 282 340 274 348", 5], ["M500 330 C510 334 518 340 526 348", 6], ["M228 248 C220 240 214 236 206 234", 7], ["M572 248 C580 240 586 236 594 234", 8]].map(([d, i]) => (
+              {[["M262 300 C248 292 236 286 222 284 M246 291 l-6 -10", 0], ["M540 298 C554 290 566 286 580 284 M556 290 l6 -10", 1], ["M300 330 C290 334 282 340 274 348", 5], ["M500 330 C510 334 518 340 526 348", 6], ["M228 248 C220 240 214 236 206 234", 7], ["M572 248 C580 240 586 236 594 234", 8]].map(([d, i]) => (
                 <g key={i}>
                   <path d={d} stroke="#5a3418" strokeWidth="3.2" strokeLinecap="round" fill="none" />
                   <path d={d} stroke="#8a5528" strokeWidth="1.6" strokeLinecap="round" fill="none" />
                 </g>
               ))}
-              {[[222, 284], [580, 284], [316, 238], [486, 238], [384, 190], [274, 348], [526, 348], [206, 234], [594, 234]].map(([x, y], i) => (
+              {[[222, 284], [580, 284], [274, 348], [526, 348], [206, 234], [594, 234]].map(([x, y], i) => (
                 <g key={"l" + i}>
                   <ellipse cx={x - 4} cy={y - 2} rx="6" ry="3.4" fill="#4a9c46" transform={`rotate(-30 ${x - 4} ${y - 2})`} />
                   <ellipse cx={x + 3} cy={y - 4} rx="5.5" ry="3" fill="#7bc752" transform={`rotate(25 ${x + 3} ${y - 4})`} />
@@ -268,12 +268,6 @@ export function Tree({ g, night, wishes, narrow, onTag, fairy, onFairy, thumb })
                 {[0.1, 0.3, 0.5, 0.7, 0.9].map((t, j) => { const [x, y] = qpt(P0, P1, P2, t); return (<g key={j}><circle cx={x} cy={y + 2} r="6.5" fill="url(#glow)" opacity={glowOp} className="twinkle" style={{ animationDelay: ((j + k) * 0.45) % 3 + "s", animationDuration: "2.4s" }} /><circle cx={x} cy={y + 2} r="1.8" fill="#fde68a" stroke="#b45309" strokeWidth=".4" /></g>); })}
               </g>); })}
             <g transform="translate(400 250) scale(1.18) translate(-400 -250)">
-            {/* cành trần vươn ra hai bên dưới tán */}
-            <g style={{ opacity: ramp(g, 0.55, 0.7) }} className="sway-leaf2">
-              {[["M384 344 C330 334 260 330 176 318", 9], ["M300 333 C270 340 238 350 206 364", 5], ["M416 344 C470 334 540 330 624 316", 9], ["M500 333 C530 340 562 350 594 364", 5], ["M240 324 C226 316 214 306 204 296", 4], ["M560 324 C574 316 586 306 596 296", 4]].map(([d, w], i) => (
-                <g key={i}><path d={d} stroke="#3b2210" strokeWidth={w + 2.5} strokeLinecap="round" fill="none" /><path d={d} stroke="url(#bark)" strokeWidth={w} strokeLinecap="round" fill="none" /></g>
-              ))}
-            </g>
             {/* trang trí */}
             {dec > 0 && (
               <g>
