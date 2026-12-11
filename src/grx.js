@@ -95,56 +95,13 @@ q:[["What kind of room did Lan book?",["A car-park view room","A sea-view room",
 ["Together they studied radioactivity and discovered two new elements, polonium and radium.","Họ cùng nghiên cứu hiện tượng phóng xạ và phát hiện hai nguyên tố mới là poloni và radi."],
 ["Marie Curie was the first woman to win a Nobel Prize, and the first person to win Nobel Prizes in two different sciences: physics in 1903 and chemistry in 1911.","Marie Curie là người phụ nữ đầu tiên đoạt giải Nobel, và là người đầu tiên đoạt giải Nobel ở hai ngành khoa học khác nhau: vật lý năm 1903 và hóa học năm 1911."]],
 g:{radioactivity:["/ˌreɪdiəʊækˈtɪvəti/","hiện tượng phóng xạ"],elements:["/ˈelɪmənts/","nguyên tố"],discovered:["/dɪˈskʌvəd/","phát hiện"],physics:["/ˈfɪzɪks/","vật lý"]},
-q:[["Why did Marie Curie move to Paris?",["To find a job","Women in Poland could not study at university","To meet Pierre"],1,"Đoạn đầu."],["What did the Curies discover?",["Two new elements","A new planet","A vaccine"],0,"“polonium and radium”."],["In which two sciences did she win Nobel Prizes?",["Biology and chemistry","Physics and chemistry","Physics and medicine"],1,"“physics in 1903 and chemistry in 1911”."]]},
-/* ===== TRUYỆN TRANH ===== */
-{id:"cm-1",lv:"A1",k:"Truyện tranh",t:"Where Is My Phone?",vi:"Điện thoại tôi đâu rồi?",panels:[
-{bg:"#fde68a",sc:"🏠 Phòng khách",ch:["👩","👦"],say:[[0,"Bin, have you seen my phone?","Bin, con có thấy điện thoại của mẹ không?"],[1,"No, Mum. Is it on the sofa?","Không ạ. Nó có trên ghế sofa không mẹ?"]]},
-{bg:"#bfdbfe",sc:"🛋️ Ghế sofa",ch:["👩"],say:[[0,"It isn't here. Maybe it's in the kitchen.","Không có ở đây. Chắc ở trong bếp."]]},
-{bg:"#bbf7d0",sc:"🍳 Nhà bếp",ch:["👦","👩"],say:[[0,"Call it, Mum! I can hear it.","Mẹ gọi thử đi! Con nghe thấy nó."],[1,"Ring ring… It's in the fridge?!","Reng reng… Nó ở trong tủ lạnh á?!"]]},
-{bg:"#fbcfe8",sc:"😂",ch:["👩","👦"],say:[[0,"I put the milk away… and my phone too!","Mẹ cất sữa… cất luôn cả điện thoại!"],[1,"Now your phone is very cool!","Giờ điện thoại của mẹ mát lạnh luôn!"]]}],
-g:{fridge:["/frɪdʒ/","tủ lạnh"],sofa:["/ˈsəʊfə/","ghế sofa"],kitchen:["/ˈkɪtʃɪn/","nhà bếp"]},
-q:[["What is Mum looking for?",["Her keys","Her phone","The milk"],1,"“have you seen my phone?”"],["Where is the phone?",["On the sofa","In the fridge","In the bag"],1,"Khung 3."],["Why was it there?",["Bin hid it","Mum put it away with the milk","The cat took it"],1,"Khung 4."]]},
-{id:"cm-2",lv:"A1",k:"Truyện tranh",t:"One Bánh Mì, Please!",vi:"Cho một ổ bánh mì!",panels:[
-{bg:"#fed7aa",sc:"🥖 Xe bánh mì",ch:["🧑‍🦱","👵"],say:[[0,"Hello! One bánh mì, please.","Chào cô! Cho con một ổ bánh mì."],[1,"With pâté and egg?","Có pa-tê với trứng không con?"]]},
-{bg:"#fef08a",sc:"🥖",ch:["🧑‍🦱","👵"],say:[[0,"Yes, please. No chilli, thank you.","Dạ có. Không ớt nha cô."],[1,"OK! Anything to drink?","Được rồi! Uống gì không con?"]]},
-{bg:"#bae6fd",sc:"🥤",ch:["🧑‍🦱","👵"],say:[[0,"An iced tea, please. How much is it?","Cho con ly trà đá. Bao nhiêu tiền vậy cô?"],[1,"Twenty-five thousand.","Hai mươi lăm nghìn."]]},
-{bg:"#d9f99d",sc:"😋",ch:["🧑‍🦱"],say:[[0,"Here you are. Mmm… it's delicious!","Con gửi cô. Ừm… ngon quá!"]]}],
-g:{chilli:["/ˈtʃɪli/","ớt"],"iced tea":["/ˌaɪst ˈtiː/","trà đá"],delicious:["/dɪˈlɪʃəs/","ngon"]},
-q:[["What does the customer NOT want?",["Egg","Chilli","Pâté"],1,"“No chilli”."],["What drink does he order?",["Coffee","Iced tea","Water"],1,"“An iced tea, please.”"],["How much is it?",["15,000","25,000","50,000"],1,"“Twenty-five thousand.”"]]},
-{id:"cm-3",lv:"A2",k:"Truyện tranh",t:"Rainy Day Plans",vi:"Kế hoạch ngày mưa",panels:[
-{bg:"#bae6fd",sc:"🌧️ Cửa sổ",ch:["👧","🧒"],say:[[0,"Oh no! It's raining. We can't go to the park.","Ôi không! Trời mưa rồi. Mình không đi công viên được."],[1,"What can we do at home?","Ở nhà mình làm gì đây?"]]},
-{bg:"#e9d5ff",sc:"🎨",ch:["👧"],say:[[0,"Let's make a big picture of the park!","Mình vẽ một bức tranh thật to về công viên đi!"]]},
-{bg:"#fde68a",sc:"🖍️",ch:["🧒","👧"],say:[[0,"I'm drawing the swings and the ice cream shop.","Tớ đang vẽ xích đu và tiệm kem."],[1,"And I'm drawing a rainbow!","Còn tớ vẽ cầu vồng!"]]},
-{bg:"#bbf7d0",sc:"🌈 Cửa sổ",ch:["👧","🧒"],say:[[0,"Look! A real rainbow outside!","Nhìn kìa! Cầu vồng thật ngoài kia!"],[1,"The rain has stopped. Let's go!","Hết mưa rồi. Đi thôi!"]]}],
-g:{swings:["/swɪŋz/","xích đu"],rainbow:["/ˈreɪnbəʊ/","cầu vồng"],outside:["/ˌaʊtˈsaɪd/","bên ngoài"]},
-q:[["Why can't they go to the park at first?",["It's too hot","It's raining","The park is closed"],1,"Khung 1."],["What do they do at home?",["Watch TV","Draw a picture","Cook"],1,"“Let's make a big picture”."],["What do they see at the end?",["A real rainbow","Their friend","A cat"],0,"Khung 4."]]},
-{id:"cm-4",lv:"A2",k:"Truyện tranh",t:"Lost at the Airport",vi:"Lạc ở sân bay",panels:[
-{bg:"#e2e8f0",sc:"✈️ Sân bay",ch:["🧳","🧑"],say:[[1,"Excuse me, where is Gate 12?","Xin lỗi, cổng 12 ở đâu ạ?"]]},
-{bg:"#bfdbfe",sc:"ℹ️ Quầy thông tin",ch:["👩‍✈️","🧑"],say:[[0,"Go straight, then turn left after the coffee shop.","Đi thẳng, rồi rẽ trái sau quán cà phê."],[1,"Thank you! Is it far?","Cảm ơn chị! Có xa không ạ?"]]},
-{bg:"#fde68a",sc:"⏰",ch:["👩‍✈️","🧑"],say:[[0,"About ten minutes. But hurry, your flight is boarding now!","Khoảng mười phút. Nhưng nhanh lên, chuyến bay đang lên máy bay rồi!"]]},
-{bg:"#bbf7d0",sc:"🛫 Cổng 12",ch:["🧑"],say:[[0,"Phew! Just in time!","Phù! Vừa kịp!"]]}],
-g:{gate:["/ɡeɪt/","cổng (sân bay)"],boarding:["/ˈbɔːdɪŋ/","đang cho lên máy bay"],hurry:["/ˈhʌri/","nhanh lên"],"just in time":["/ˌdʒʌst ɪn ˈtaɪm/","vừa kịp lúc"]},
-q:[["Which gate is the man looking for?",["Gate 2","Gate 12","Gate 20"],1,"“where is Gate 12?”"],["Where should he turn left?",["After the coffee shop","Before the toilets","At the exit"],0,"Khung 2."],["Did he miss the flight?",["Yes","No, he was just in time","We don't know"],1,"“Just in time!”"]]},
-{id:"cm-5",lv:"B1",k:"Truyện tranh",t:"The Job Interview",vi:"Buổi phỏng vấn xin việc",panels:[
-{bg:"#e0e7ff",sc:"🏢 Phòng phỏng vấn",ch:["👨‍💼","👩"],say:[[0,"Tell me a little about yourself.","Hãy giới thiệu một chút về bản thân bạn."],[1,"I've worked in customer service for three years.","Tôi đã làm chăm sóc khách hàng được ba năm."]]},
-{bg:"#fef3c7",sc:"🤔",ch:["👨‍💼","👩"],say:[[0,"What is your biggest weakness?","Điểm yếu lớn nhất của bạn là gì?"],[1,"I sometimes work too hard and forget to take breaks.","Đôi khi tôi làm việc quá chăm và quên nghỉ ngơi."]]},
-{bg:"#dcfce7",sc:"💡",ch:["👨‍💼","👩"],say:[[0,"Why do you want to join our company?","Vì sao bạn muốn làm cho công ty chúng tôi?"],[1,"Because you value teamwork, and I enjoy solving problems with others.","Vì công ty coi trọng làm việc nhóm, và tôi thích cùng mọi người giải quyết vấn đề."]]},
-{bg:"#fbcfe8",sc:"🤝",ch:["👨‍💼","👩"],say:[[0,"Great. We'll let you know by Friday.","Tốt lắm. Chúng tôi sẽ báo kết quả trước thứ Sáu."],[1,"Thank you for your time!","Cảm ơn anh đã dành thời gian!"]]}],
-g:{weakness:["/ˈwiːknəs/","điểm yếu"],value:["/ˈvæljuː/","coi trọng"],teamwork:["/ˈtiːmwɜːk/","làm việc nhóm"],"customer service":["/ˌkʌstəmə ˈsɜːvɪs/","chăm sóc khách hàng"]},
-q:[["How long has she worked in customer service?",["One year","Three years","Five years"],1,"Khung 1."],["What is her weakness?",["She is often late","She forgets to take breaks","She is shy"],1,"Khung 2."],["When will the company reply?",["Today","By Friday","Next month"],1,"“We'll let you know by Friday.”"]]},
-{id:"cm-6",lv:"B1",k:"Truyện tranh",t:"The Robot Teacher",vi:"Thầy giáo người máy",panels:[
-{bg:"#cffafe",sc:"🏫 Lớp học năm 2045",ch:["🤖","👧","👦"],say:[[0,"Good morning, class. Today we will learn about the past.","Chào cả lớp. Hôm nay chúng ta học về quá khứ."]]},
-{bg:"#fde68a",sc:"📱",ch:["👦","🤖"],say:[[0,"What did students use before tablets?","Trước khi có máy tính bảng, học sinh dùng gì ạ?"],[1,"They used paper books and pens.","Họ dùng sách giấy và bút."]]},
-{bg:"#fecaca",sc:"😮",ch:["👧"],say:[[0,"Paper? Didn't the books need charging?","Giấy ư? Sách không cần sạc pin à?"]]},
-{bg:"#bbf7d0",sc:"🔋",ch:["🤖","👧","👦"],say:[[0,"No. Paper never runs out of battery.","Không. Giấy chẳng bao giờ hết pin."],[1,"Wow, paper sounds amazing!","Ồ, giấy nghe tuyệt thật!"]]}],
-g:{tablets:["/ˈtæbləts/","máy tính bảng"],charging:["/ˈtʃɑːdʒɪŋ/","sạc pin"],"runs out":["/rʌnz aʊt/","hết, cạn"],battery:["/ˈbætri/","pin"]},
-q:[["When does the story happen?",["In 1945","In 2045","Today"],1,"“Lớp học năm 2045”."],["What did students use before tablets?",["Phones","Paper books and pens","Robots"],1,"Khung 2."],["Why is the girl surprised?",["Paper doesn't need charging","Books are expensive","The robot is funny"],0,"Khung 3–4."]]}
+q:[["Why did Marie Curie move to Paris?",["To find a job","Women in Poland could not study at university","To meet Pierre"],1,"Đoạn đầu."],["What did the Curies discover?",["Two new elements","A new planet","A vaccine"],0,"“polonium and radium”."],["In which two sciences did she win Nobel Prizes?",["Biology and chemistry","Physics and chemistry","Physics and medicine"],1,"“physics in 1903 and chemistry in 1911”."]]}
 );
 /* truyện tranh cũng có đoạn văn (để nghe cả bài, tra từ) */
 GR.forEach(x=>{if(x.panels&&!x.p)x.p=x.panels.flatMap(pn=>pn.say.map(s=>[s[1],s[2]]))});
 
 /* ---------- Nâng cấp giao diện Đọc song ngữ: lọc theo thể loại, chú thích từ mới ngay trên chữ, thêm câu hỏi, truyện tranh ---------- */
-const GRK2={"Báo":["📰 Báo","news"],"Hội thoại":["💬 Hội thoại","talk"],"Truyện":["📖 Truyện","story"],"Ngụ ngôn":["🦊 Ngụ ngôn","fable"],"Cổ tích":["🏯 Cổ tích","folk"],"Truyện cười":["😂 Truyện cười","joke"],"Thư & Nhật ký":["✉️ Thư & Nhật ký","letter"],"Tiểu sử":["🧑‍🔬 Tiểu sử","bio"],"Truyện tranh":["🖼️ Truyện tranh","comic"]};
+const GRK2={"Báo":["📰 Báo","news"],"Hội thoại":["💬 Hội thoại","talk"],"Truyện":["📖 Truyện","story"],"Ngụ ngôn":["🦊 Ngụ ngôn","fable"],"Cổ tích":["🏯 Cổ tích","folk"],"Truyện cười":["😂 Truyện cười","joke"],"Thư & Nhật ký":["✉️ Thư & Nhật ký","letter"],"Tiểu sử":["🧑‍🔬 Tiểu sử","bio"],"Truyện dài":["📚 Truyện dài","long"],"Truyện tranh":["🖼️ Truyện tranh","comic"]};
 let GRF="all";if(typeof GRS!=="undefined"&&GRS.ann==null)GRS.ann=true;
 function grAug(x){if(x._aug)return;x._aug=1;const GL=[];GR.forEach(y=>Object.entries(y.g||{}).forEach(([w,v])=>{if(/^[a-z][a-z -]{3,}$/.test(w)&&v&&v[1]&&!/tên riêng|viết tắt|mã |thương hiệu/i.test(v[1]))GL.push([w,v[1]])}));
  const own=Object.entries(x.g||{}).filter(([w])=>!/\s/.test(w));let h=0;for(const ch of x.id)h=(h*31+ch.charCodeAt(0))%9973;
@@ -159,7 +116,7 @@ let GRLV=null;function grLv(){if(GRLV)return GRLV;GRLV={};const O=["A0","A1","A2
   b.querySelectorAll(".grc[data-id]").forEach(el=>{const x=GR.find(y=>y.id===el.dataset.id);const k=GRK2[x&&x.k];if(!k)return;const t=el.querySelector(".grk");if(t){t.textContent=k[0];t.className="grk "+k[1]}if(GRF!=="all"&&x.k!==GRF)el.hidden=true});
   b.querySelectorAll("h3.sec").forEach(h=>{const g=h.nextElementSibling;if(g&&g.classList.contains("grg")){const n=[...g.children].filter(c=>!c.hidden).length;h.hidden=g.hidden=!n;const sm=h.querySelector("small");if(sm)sm.textContent=n+" bài"}});
   const intro=b.querySelector(".intro");const kinds=Object.keys(GRK2).filter(k=>GR.some(x=>x.k===k));
-  if(intro){intro.querySelector("p").innerHTML=`<b>${GR.length} bài đọc</b> từ A0 đến C1, nhiều thể loại: báo, truyện, hội thoại, ngụ ngôn, cổ tích, truyện cười, thư & nhật ký, tiểu sử và <b>truyện tranh</b>. Từ mới được <b>tô sáng</b>; bấm vào bất kỳ từ nào để xem nghĩa, IPA và lưu vào sổ từ. Mỗi bài có 4–6 câu hỏi, câu đúng được 1 giọt 💧.`;
+  if(intro){intro.querySelector("p").innerHTML=`<b>${GR.length} bài đọc</b> từ A0 đến C1, nhiều thể loại: báo, truyện, hội thoại, ngụ ngôn, cổ tích, truyện cười, thư & nhật ký, tiểu sử và <b>truyện dài</b>. Từ mới được <b>tô sáng</b>; bấm vào bất kỳ từ nào để xem nghĩa, IPA và lưu vào sổ từ. Mỗi bài có 4–6 câu hỏi, câu đúng được 1 giọt 💧.`;
    intro.insertAdjacentHTML("afterend",`<div class="grfl">${[["all","Tất cả"]].concat(kinds.map(k=>[k,GRK2[k][0]])).map(([k,l])=>`<button class="cchip${GRF===k?" on":""}" data-act="grfk" data-k="${esc(k)}">${l} <small>${k==="all"?GR.length:GR.filter(x=>x.k===k).length}</small></button>`).join("")}</div>`)}
   return}
  const x=GR.find(y=>y.id===GRS.id);if(!x)return;
@@ -180,7 +137,7 @@ document.addEventListener("click",ev=>{const t=ev.target.closest("[data-act]");i
  if(a==="grann"){ev.stopPropagation();GRS.ann=t.checked;grView();return}},true);
 (function(){if(typeof document==="undefined")return;const st=document.createElement("style");st.textContent=`
 .grfl{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 6px}
-.grk.fable{background:#fde68a}.grk.folk{background:#fecaca}.grk.joke{background:#fbcfe8}.grk.letter{background:#e0e7ff}.grk.bio{background:#ccfbf1}.grk.comic{background:#fed7aa}
+.grk.fable{background:#fde68a}.grk.folk{background:#fecaca}.grk.joke{background:#fbcfe8}.grk.letter{background:#e0e7ff}.grk.bio{background:#ccfbf1}.grk.comic{background:#fed7aa}.grk.long{background:#ddd6fe}
 .grnew ruby{ruby-position:over}.grnew rt{font-size:.62em;color:#c2410c;font-weight:700;letter-spacing:0;line-height:1.1}.grnew{background:color-mix(in srgb,#fde68a 45%,transparent);border-radius:4px}
 .cmx{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:6px 0 18px}@media(max-width:640px){.cmx{grid-template-columns:1fr}}
 .cmp{position:relative;border:3px solid #1e293b;border-radius:14px;padding:34px 14px 14px;box-shadow:4px 4px 0 #1e293b;color:#1e293b}
