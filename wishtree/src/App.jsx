@@ -67,6 +67,39 @@ const BRANCHES = [
   ["M306 296 C296 284 288 276 276 266", 5], ["M494 296 C504 284 512 276 524 266", 5],
   ["M352 286 C344 278 336 272 324 270", 4], ["M448 286 C456 278 464 272 476 270", 4],
 ];
+/* Gương mặt dễ thương trên thân cây: chớp mắt, đảo mắt, cười */
+function TreeFace() {
+  const eye = (x) => (
+    <g transform={`translate(${x} 400)`}>
+      <g>
+        <animateTransform attributeName="transform" type="scale" values="1 1;1 1;1 .08;1 1;1 1;1 .08;1 1" keyTimes="0;.86;.89;.92;.95;.97;1" dur="5s" repeatCount="indefinite" />
+        <ellipse cx="0" cy="0" rx="7.5" ry="9.5" fill="#fff" stroke="#3b2210" strokeWidth="1.4" />
+        <g>
+          <animateTransform attributeName="transform" type="translate" values="0 0;0 0;2.2 .4;2.2 .4;-2.2 .4;-2.2 .4;0 0" keyTimes="0;.3;.38;.55;.63;.85;1" dur="7s" repeatCount="indefinite" />
+          <circle cx="0" cy="1.2" r="5.2" fill="#1f7a3a" />
+          <circle cx="0" cy="1.2" r="3" fill="#0b2a15" />
+          <circle cx="1.8" cy="-1.4" r="1.7" fill="#fff" />
+          <circle cx="-1.6" cy="3" r=".8" fill="#fff" opacity=".8" />
+        </g>
+      </g>
+    </g>
+  );
+  return (
+    <g style={{ pointerEvents: "none" }}>
+      <path d="M379 386 q8 -5 15 -1 M406 385 q7 -4 15 1" stroke="#3b2210" strokeWidth="1.8" fill="none" strokeLinecap="round" />
+      {eye(387)}{eye(413)}
+      <ellipse cx="378" cy="414" rx="5" ry="3" fill="#f59e9e" opacity=".55" />
+      <ellipse cx="422" cy="414" rx="5" ry="3" fill="#f59e9e" opacity=".55" />
+      <g transform="translate(400 415)">
+        <g>
+          <animateTransform attributeName="transform" type="scale" values="1 1;1.06 1.22;1 1;1 1" keyTimes="0;.15;.3;1" dur="3.2s" repeatCount="indefinite" />
+          <path d="M-9 -2 Q0 12 9 -2 Q0 2 -9 -2 Z" fill="#5b1a12" stroke="#3b2210" strokeWidth="1.3" strokeLinejoin="round" />
+          <path d="M-4.5 4.6 Q0 1.6 4.5 4.6 Q0 8 -4.5 4.6 Z" fill="#f47a7a" />
+        </g>
+      </g>
+    </g>
+  );
+}
 function Clump({ c: [cx, cy, rx, ry], i, base }) {
   return (<g>
     <path d={leafBlob(cx, cy + 4, rx, ry, 20, i)} fill="#3f7d2d" stroke="#2a5620" strokeWidth="1.2" strokeOpacity=".55" strokeLinejoin="round" />
@@ -238,8 +271,6 @@ export function Tree({ g, night, wishes, narrow, onTag, fairy, onFairy, thumb })
             {[["M372 492 C382 460 376 430 380 400 C384 380 392 366 394 346"], ["M398 496 C402 466 396 436 402 410 C406 390 400 370 404 348"], ["M424 492 C418 462 426 432 420 404 C416 384 414 364 410 346"], ["M386 470 C392 455 388 440 392 428"], ["M414 468 C410 452 416 438 412 424"]].map(([d], i) => (
               <path key={i} d={d} stroke="#4a2a12" strokeWidth={i < 3 ? 1.8 : 1.2} fill="none" opacity=".75" strokeLinecap="round" />
             ))}
-            <ellipse cx="410" cy="430" rx="7" ry="10" fill="#5a3418" stroke="#3b2210" strokeWidth="1.5" />
-            <ellipse cx="410" cy="431" rx="4" ry="6.5" fill="#2b1608" />
 
             <g transform="translate(400 250) scale(1.18) translate(-400 -250)">
             {/* lớp lá nền tối (phía sau cành) */}
@@ -256,8 +287,7 @@ export function Tree({ g, night, wishes, narrow, onTag, fairy, onFairy, thumb })
               <g transform="translate(400 250) scale(0.84746) translate(-400 -250)">
                 <path d="M346 502 C366 470 372 440 366 410 C360 382 380 362 384 336 L416 336 C420 360 440 380 432 410 C426 440 432 470 454 502 Z" fill="url(#bark)" stroke="#3b2210" strokeWidth="2" />
                 {["M372 492 C382 460 376 430 380 400 C384 380 392 366 394 346", "M398 496 C402 466 396 436 402 410 C406 390 400 370 404 348", "M424 492 C418 462 426 432 420 404 C416 384 414 364 410 346", "M386 470 C392 455 388 440 392 428", "M414 468 C410 452 416 438 412 424"].map((d, i) => <path key={i} d={d} stroke="#4a2a12" strokeWidth={i < 3 ? 1.8 : 1.2} fill="none" opacity=".75" strokeLinecap="round" />)}
-                <ellipse cx="410" cy="430" rx="7" ry="10" fill="#5a3418" stroke="#3b2210" strokeWidth="1.5" />
-                <ellipse cx="410" cy="431" rx="4" ry="6.5" fill="#2b1608" />
+                <TreeFace />
               </g>
               {BRANCHES.map(([d, w], i) => <path key={"f" + i} d={d} stroke="url(#bark)" strokeWidth={w} strokeLinecap="round" fill="none" />)}
               {BRANCHES.map(([d, w], i) => w > 8 && <path key={"h" + i} d={d} stroke="#c08a52" strokeWidth={w * 0.22} strokeLinecap="round" fill="none" opacity=".45" transform="translate(-1.5 -1.5)" />)}
@@ -273,7 +303,7 @@ export function Tree({ g, night, wishes, narrow, onTag, fairy, onFairy, thumb })
 
             </g>
             {/* đèn quấn thân */}
-            {dec > 0 && [["M360 474 Q400 494 446 466", 0], ["M364 438 Q400 456 438 430", 1], ["M368 402 Q400 418 432 396", 2], ["M372 368 Q400 382 428 362", 3]].map(([d, k]) => { const nums = d.match(/[\d.]+/g).map(Number), P0 = [nums[0], nums[1]], P1 = [nums[2], nums[3]], P2 = [nums[4], nums[5]]; return (
+            {dec > 0 && [["M360 474 Q400 494 446 466", 0], ["M364 438 Q400 456 438 430", 1], ["M372 368 Q400 382 428 362", 3]].map(([d, k]) => { const nums = d.match(/[\d.]+/g).map(Number), P0 = [nums[0], nums[1]], P1 = [nums[2], nums[3]], P2 = [nums[4], nums[5]]; return (
               <g key={k} style={{ opacity: ramp(dec, 0.1 + k * 0.08, 0.35 + k * 0.08) }}>
                 <path d={d} stroke="#b45309" strokeWidth=".8" fill="none" />
                 {[0.1, 0.3, 0.5, 0.7, 0.9].map((t, j) => { const [x, y] = qpt(P0, P1, P2, t); return (<g key={j}><circle cx={x} cy={y + 2} r="6.5" fill="url(#glow)" opacity={glowOp} className="twinkle" style={{ animationDelay: ((j + k) * 0.45) % 3 + "s", animationDuration: "2.4s" }} /><circle cx={x} cy={y + 2} r="1.8" fill="#fde68a" stroke="#b45309" strokeWidth=".4" /></g>); })}
