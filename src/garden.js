@@ -4,7 +4,7 @@ const GCOL=[["#F472B6","#FBCFE8"],["#FB923C","#FED7AA"],["#A78BFA","#DDD6FE"],["
 const GPER=2,GFREE=20,GMAX=GSTAGE.length-1;let GPOP=0,GWISH=false;
 function gS(){S.garden=S.garden||{w:0,u:0,f:0};S.garden.wl=S.garden.wl||[];if(!S.garden.v2){S.garden.v2=1;S.garden.qa=0;S.garden.u=0}return S.garden}
 /* 💧 Giọt nước chỉ có khi làm bài tập: mỗi câu trả lời ĐÚNG = 1 giọt */
-let GANS_E=null;const GEXC=new Set(["gpick","gwishopen","gmsg","gwater","gwater10","gwback","gscene","vault","star","wins","shstart","rec","recgo","tvimp","tvexp","tvclr","reset","resetok"]);
+let GANS_E=null;const GEXC=new Set(["gpick","gwishopen","gmsg","gwater","gwater10","gwback","gscene","vault","star","wins","shstart","rec","recgo","tvimp","tvexp","tvclr","reset","resetok","grsave","grann","grfk"]);
 function gAnsHit(){const e=typeof window!=="undefined"?window.event:null;if(!e||!e.isTrusted||GANS_E===e)return;GANS_E=e;
  const t=e.target&&e.target.closest?e.target.closest("[data-act]"):null,a=t?t.dataset.act:(e.type==="keydown"?"key":"");if(!a||GEXC.has(a))return;
  const g=gS();g.qa=(g.qa||0)+1;try{save()}catch(_){}}
