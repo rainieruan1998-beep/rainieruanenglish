@@ -56,10 +56,27 @@ function leafBlob(cx, cy, rx, ry, n = 14, seed = 1) {
 }
 
 const CANOPY = {
-  dark: [[400, 248, 215, 112], [228, 272, 96, 68], [572, 272, 96, 68], [400, 300, 165, 60], [312, 220, 120, 80], [488, 220, 120, 80]],
-  mid: [[300, 205, 112, 74], [500, 205, 112, 74], [400, 178, 124, 78], [238, 254, 84, 58], [562, 254, 84, 58], [400, 262, 124, 56], [318, 296, 96, 48], [482, 296, 96, 48], [400, 318, 92, 40]],
-  light: [[400, 120, 96, 54], [400, 94, 92, 42], [336, 114, 70, 40], [464, 114, 70, 40], [318, 146, 80, 48], [482, 146, 80, 48], [258, 188, 58, 38], [542, 188, 58, 38]],
+  dark: [[400, 210, 176, 112], [236, 262, 96, 82], [564, 262, 96, 82], [400, 300, 150, 58], [208, 300, 62, 50], [592, 300, 62, 50]],
+  mid: [[214, 268, 62, 50], [586, 268, 62, 50], [246, 318, 60, 40], [554, 318, 60, 40], [262, 206, 74, 54], [538, 206, 74, 54], [326, 146, 78, 54], [474, 146, 78, 54], [204, 226, 48, 40], [596, 226, 48, 40]],
+  light: [[400, 84, 76, 46], [338, 104, 66, 46], [462, 104, 66, 46], [400, 140, 88, 54], [310, 200, 74, 54], [490, 200, 74, 54], [290, 262, 58, 44], [510, 262, 58, 44], [400, 204, 92, 56]],
 };
+const BRANCHES = [
+  ["M386 348 C360 320 318 300 252 292", 12], ["M414 348 C440 320 482 300 548 292", 12],
+  ["M392 342 C382 302 360 272 330 246", 10], ["M408 342 C418 302 440 272 470 246", 10],
+  ["M400 344 C397 306 403 280 398 250", 9],
+  ["M306 296 C296 284 288 276 276 266", 5], ["M494 296 C504 284 512 276 524 266", 5],
+  ["M352 286 C344 278 336 272 324 270", 4], ["M448 286 C456 278 464 272 476 270", 4],
+];
+function Clump({ c: [cx, cy, rx, ry], i, base }) {
+  return (<g>
+    <path d={leafBlob(cx, cy + 4, rx, ry, 20, i)} fill="#3f7d2d" stroke="#2a5620" strokeWidth="1.2" strokeOpacity=".55" strokeLinejoin="round" />
+    <path d={leafBlob(cx - 1, cy - 1, rx * 0.95, ry * 0.92, 20, i)} fill={base} />
+    <path d={leafBlob(cx - rx * 0.12, cy - ry * 0.2, rx * 0.62, ry * 0.55, 16, i + 5)} fill="#a6d95a" opacity=".85" />
+    <path d={leafBlob(cx - rx * 0.2, cy - ry * 0.34, rx * 0.3, ry * 0.26, 10, i + 9)} fill="#cdec85" opacity=".75" />
+    {[[-0.45, 0.1], [0.3, 0.25], [-0.1, 0.45], [0.5, -0.1]].map(([a, b], k) => <path key={k} d={`M${cx + rx * a} ${cy + ry * b} q3 6 7 1`} stroke="#3f7d2d" strokeWidth="1.4" fill="none" strokeLinecap="round" opacity=".55" />)}
+    <circle cx={cx - rx * 0.4} cy={cy - ry * 0.05} r="1.6" fill="#eaf8c6" opacity=".8" /><circle cx={cx - rx * 0.32} cy={cy + ry * 0.05} r="1.1" fill="#eaf8c6" opacity=".7" />
+  </g>);
+}
 
 /* Điểm dọc theo đường cong Bezier bậc 2 */
 const qpt = (p0, p1, p2, t) => [
@@ -225,24 +242,26 @@ export function Tree({ g, night, wishes, narrow, onTag, fairy, onFairy, thumb })
             <ellipse cx="410" cy="431" rx="4" ry="6.5" fill="#2b1608" />
 
             <g transform="translate(400 250) scale(1.18) translate(-400 -250)">
-            {/* lớp lá nền */}
+            {/* lớp lá nền tối (phía sau cành) */}
             <g style={{ opacity: lDark, transform: `scale(${0.7 + 0.3 * lDark})`, transformOrigin: "400px 300px" }}><g className="sway-leaf" style={{ transformOrigin: "400px 500px" }}>
-              {CANOPY.dark.map(([cx, cy, rx, ry], i) => <path key={i} d={leafBlob(cx, cy, rx, ry, 16, i)} fill="#4f9a3a" stroke="#2f5e22" strokeWidth="1.6" strokeOpacity=".85" strokeLinejoin="round" />)}
+              {CANOPY.dark.map(([cx, cy, rx, ry], i) => <path key={i} d={leafBlob(cx, cy, rx, ry, 22, i)} fill="#3d7a2c" stroke="#24501b" strokeWidth="1.4" strokeOpacity=".7" strokeLinejoin="round" />)}
+              {CANOPY.dark.map(([cx, cy, rx, ry], i) => <path key={"s" + i} d={leafBlob(cx, cy - ry * 0.12, rx * 0.8, ry * 0.7, 18, i + 3)} fill="#4a8a34" opacity=".7" />)}
             </g></g>
-            {/* cành chính (vẽ trên lớp nền, dưới lớp giữa) */}
-            {[["M394 340 C376 300 344 262 300 214", 12], ["M406 340 C424 300 456 262 500 214", 12], ["M400 340 C400 300 402 250 400 188", 11]].map(([d, w], i) => (
-              <g key={i} style={{ opacity: ramp(g, 0.32 + i * 0.03, 0.5 + i * 0.03) }}>
+            {/* cành: tỏa từ thân lên, ngọn giấu trong tán */}
+            {BRANCHES.map(([d, w], i) => (
+              <g key={i} style={{ opacity: ramp(g, 0.32 + (i % 5) * 0.03, 0.5 + (i % 5) * 0.03) }}>
                 <path d={d} stroke="#3b2210" strokeWidth={w + 3} strokeLinecap="round" fill="none" />
                 <path d={d} stroke="url(#bark)" strokeWidth={w} strokeLinecap="round" fill="none" />
+                {w > 8 && <path d={d} stroke="#c08a52" strokeWidth={w * 0.22} strokeLinecap="round" fill="none" opacity=".55" transform="translate(-1.5 -1.5)" />}
               </g>
             ))}
+            {/* cụm lá xù (giữa) */}
             <g style={{ opacity: lMid, transform: `scale(${0.7 + 0.3 * lMid})`, transformOrigin: "400px 260px" }}><g className="sway-leaf2" style={{ transformOrigin: "400px 500px" }}>
-              {CANOPY.mid.map(([cx, cy, rx, ry], i) => <path key={i} d={leafBlob(cx, cy, rx, ry, 14, i + 7)} fill="#8fd14f" stroke="#4f9a3a" strokeWidth="1.3" strokeOpacity=".6" strokeLinejoin="round" />)}
-              {CANOPY.mid.filter((_, i) => i % 3 === 0).map(([cx, cy, rx, ry], i) => <path key={"t" + i} opacity=".45" d={`M${cx - rx * 0.4} ${cy - ry * 0.1} q6 -8 12 0 M${cx + rx * 0.15} ${cy + ry * 0.2} q6 -8 12 0`} stroke="#4f9a3a" strokeWidth="1.6" fill="none" strokeLinecap="round" />)}
+              {CANOPY.mid.map((c, i) => <Clump key={i} c={c} i={i + 7} base="#6fb43c" />)}
             </g></g>
+            {/* cụm lá xù (ngọn + phía trước) */}
             <g style={{ opacity: lLight, transform: `scale(${0.7 + 0.3 * lLight})`, transformOrigin: "400px 160px" }}><g className="sway-leaf3" style={{ transformOrigin: "400px 500px" }}>
-              {CANOPY.light.map(([cx, cy, rx, ry], i) => <path key={i} d={leafBlob(cx, cy, rx, ry, 12, i + 13)} fill="#b8e66d" stroke="#8fd14f" strokeWidth="1.2" strokeOpacity=".7" strokeLinejoin="round" />)}
-              {CANOPY.light.filter((_, i) => i % 2 === 0).map(([cx, cy, rx, ry], i) => <path key={"h" + i} opacity=".55" d={`M${cx - rx * 0.35} ${cy - ry * 0.25} q8 -10 16 0`} stroke="#e3f7b5" strokeWidth="2" fill="none" strokeLinecap="round" />)}
+              {CANOPY.light.map((c, i) => <Clump key={i} c={c} i={i + 13} base="#82c447" />)}
             </g></g>
 
             </g>
