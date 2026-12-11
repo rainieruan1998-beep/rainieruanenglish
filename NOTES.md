@@ -28,6 +28,8 @@ Mỗi lần chạy: kiểm tra IPA/nghĩa/ví dụ, bỏ từ trùng với kho, 
 
 ## Tiến độ (cập nhật cuối mỗi lần chạy)
 - LX 5 phần: B1 xong 83/83. B2 xong Unit 49–56 (48 bài, file lx8–lx11). Tiếp theo: B2 Unit 57 → Unit 60, rồi C1 Unit 61–72.
+- Chặng C2 "Thành thạo & Tinh tế" (file `src/c2a.js`, thêm `c2b.js`, `c2c.js`… vào build.py sau file trước): mỗi bài là `LX("C2","Tên bài",{v,g,f,e,l})` + `C2X["Tên bài"]=[…6 từ mở rộng [từ, IPA, nghĩa, ví dụ]]`, rồi thêm Unit vào mảng `C2PLAN` (ở file mới: `C2PLAN.push(["Unit 75 · … – …",["Bài 1","Bài 2","Bài 3"]])`). Bài chỉ hiện khi đã có dữ liệu LX. Xong: Unit 73–74 (6 bài).
+  Kế hoạch còn lại (3 bài/Unit): 75 Art & Aesthetics – tính từ ghép phức · 76 Law, Justice & Rights – giả định nâng cao (Were it not for, Be it…) · 77 Global Economy & Inequality – nhượng bộ (Much as, Be that as it may, However + adj) · 78 Science Frontiers – hedging học thuật nâng cao · 79 Literature & Narrative – tường thuật văn chương · 80 Diplomacy & Negotiation – nói giảm, ngôn ngữ ngoại giao · 81 Technology & Society – tương lai trong quá khứ (was to have, was on the verge of) · 82 Humour, Irony & Idiom – thành ngữ C2, mỉa mai · 83 Rhetoric & Public Speaking – song hành, tu từ · 84 Tổng ôn C2 – biến đổi câu.
 - Chủ đề từ vựng còn mỏng: T01 Bản thân & Gia đình (43), T05 Thời trang (40), T15 Truyền thông (50), T20 Vấn đề toàn cầu (40).
 
 ## Cây Điều Ước (React)
