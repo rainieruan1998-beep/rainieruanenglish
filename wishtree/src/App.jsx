@@ -285,7 +285,7 @@ export function Tree({ g, night, wishes, narrow, onTag, fairy, onFairy, thumb })
               
               {/* vẽ lại thân (toạ độ gốc) để thân liền với cành, không lộ lớp lá phía sau */}
               <g transform="translate(400 250) scale(0.84746) translate(-400 -250)">
-                <path d="M346 502 C366 470 372 440 366 410 C360 382 380 362 384 336 L416 336 C420 360 440 380 432 410 C426 440 432 470 454 502 Z" fill="url(#bark)" stroke="#3b2210" strokeWidth="2" />
+                <path d="M346 502 C366 470 372 440 366 410 C360 384 370 362 356 340 C372 342 384 334 392 322 L408 322 C416 334 428 342 444 340 C430 362 440 384 432 410 C426 440 432 470 454 502 Z" fill="url(#bark)" stroke="#3b2210" strokeWidth="2" strokeLinejoin="round" />
                 {["M372 492 C382 460 376 430 380 400 C384 380 392 366 394 346", "M398 496 C402 466 396 436 402 410 C406 390 400 370 404 348", "M424 492 C418 462 426 432 420 404 C416 384 414 364 410 346", "M386 470 C392 455 388 440 392 428", "M414 468 C410 452 416 438 412 424"].map((d, i) => <path key={i} d={d} stroke="#4a2a12" strokeWidth={i < 3 ? 1.8 : 1.2} fill="none" opacity=".75" strokeLinecap="round" />)}
                 <TreeFace />
               </g>
