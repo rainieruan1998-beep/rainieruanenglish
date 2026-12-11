@@ -166,7 +166,9 @@ let GRLV=null;function grLv(){if(GRLV)return GRLV;GRLV={};const O=["A0","A1","A2
  const k=GRK2[x.k];if(k){const lp=$("lprog");if(lp)lp.innerHTML=`<span class="lst">${lvBadge(x.lv)} ${k[0]}</span>`}
  const bar=b.querySelector(".grbar");if(bar&&!bar.querySelector('[data-act="grann"]'))bar.insertAdjacentHTML("afterbegin",`<label class="grsw"><input type="checkbox" data-act="grann" ${GRS.ann?"checked":""}><span></span>Tô sáng từ mới</label>`);
  const tok=s=>esc(s).replace(/([A-Za-zÀ-ÿ][A-Za-zÀ-ÿ'’-]*)/g,m=>`<span class="grw" data-act="grw" data-w="${m}">${m}</span>`);
- if(x.panels){const art=b.querySelector("article.grtext");let n=0;
+ if(x.panels&&typeof CMIMG!=="undefined"&&CMIMG[x.id]){const art=b.querySelector("article.grtext");let n=0;
+  if(art)art.outerHTML=`<figure class="cmimg"><img src="${CMIMG[x.id]}" alt="${esc(x.t)} – truyện tranh 4 khung" loading="lazy"></figure><h3 class="sec" style="margin-top:6px"><span style="background:var(--yel)">${ic("book")}</span>Lời thoại <small>bấm vào từ để tra nghĩa</small></h3><div class="cmtr">${x.panels.map((pn,pi)=>pn.say.map(sy=>{const id=n++;return `<div class="cmb${GRS.pi===id?" now":""}" id="grp-${id}"><b class="cmk">${pi+1}</b><div><p class="gre">${tok(sy[1])}</p>${GRS.vi?`<p class="grv">${esc(sy[2])}</p>`:""}</div></div>`}).join("")).join("")}</div>`}
+ else if(x.panels){const art=b.querySelector("article.grtext");let n=0;
   if(art)art.outerHTML=`<div class="cmx">${x.panels.map((pn,pi)=>`<div class="cmp" style="background:${pn.bg}"><span class="cmn">${pi+1}</span><span class="cms">${esc(pn.sc||"")}</span><div class="cmc">${pn.ch.map(c=>`<span>${c}</span>`).join("")}</div>${pn.say.map(sy=>{const id=n++;return `<div class="cmb${GRS.pi===id?" now":""}" id="grp-${id}"><i>${pn.ch[sy[0]]||""}</i><div><p class="gre">${tok(sy[1])}</p>${GRS.vi?`<p class="grv">${esc(sy[2])}</p>`:""}</div></div>`}).join("")}</div>`).join("")}</div>`}
  if(GRS.ann){const G=x.g||{},L2=grLv(),O=["A0","A1","A2","B1","B2","C1","C2"],li=O.indexOf(x.lv),seen=new Set();let c=0;
   b.querySelectorAll(".gre .grw").forEach(el=>{const raw=el.dataset.w,w=raw.toLowerCase().replace(/’/g,"'").replace(/'s$/,"");if(seen.has(w)||c>=14)return;
@@ -188,4 +190,6 @@ document.addEventListener("click",ev=>{const t=ev.target.closest("[data-act]");i
 .cmb{display:flex;gap:8px;align-items:flex-start;background:#fff;border:2px solid #1e293b;border-radius:16px;padding:8px 12px;margin-top:8px;position:relative}
 .cmb i{font-style:normal;font-size:22px;line-height:1.6}.cmb .gre{margin:0}.cmb .grv{margin:2px 0 0;font-size:14px;color:#475569}
 .cmb.now{outline:3px solid #f59e0b}
+.cmimg{margin:6px 0 14px}.cmimg img{width:100%;height:auto;border-radius:14px;border:3px solid #1e293b;box-shadow:4px 4px 0 #1e293b;display:block}
+.cmtr{display:grid;gap:8px;margin-bottom:18px}.cmk{flex:none;width:24px;height:24px;border-radius:999px;background:#1e293b;color:#fff;display:grid;place-items:center;font-size:12px;margin-top:4px}
 `;document.head.appendChild(st)})();

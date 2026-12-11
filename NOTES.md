@@ -31,7 +31,7 @@ Mỗi lần chạy: kiểm tra IPA/nghĩa/ví dụ, bỏ từ trùng với kho, 
 
 ## Đọc song ngữ (GR)
 - Bài: `greads.js` (gốc), `gr2–gr4.js`, `grx.js` (đợt 11/12: ngụ ngôn, cổ tích, truyện cười, thư & nhật ký, tiểu sử, truyện tranh). Thể loại hợp lệ (k): Báo, Hội thoại, Truyện, Ngụ ngôn, Cổ tích, Truyện cười, Thư & Nhật ký, Tiểu sử, Truyện tranh.
-- Mẫu bài thường: {id,lv,k,t,vi,p:[[en,vi]…],g:{từ:[IPA,nghĩa]},q:[[câu hỏi,[3 lựa chọn],đáp án,giải thích]×3]}. Truyện tranh: thêm `panels:[{bg,sc,ch:[emoji…],say:[[chỉ số nhân vật,en,vi]…]}]` (không cần p). grx.js tự thêm 2 câu hỏi từ vựng + 1 câu điền từ, tự chú thích từ mới trên chữ. Bài mới: file `src/gr5.js`, `gr6.js`… (GR.push) đặt trong build.py sau grx.js? KHÔNG – đặt TRƯỚC grx.js để được nâng cấp.
+- Mẫu bài thường: {id,lv,k,t,vi,p:[[en,vi]…],g:{từ:[IPA,nghĩa]},q:[[câu hỏi,[3 lựa chọn],đáp án,giải thích]×3]}. Truyện tranh: nếu có ảnh vẽ sẵn (Rainie gửi) thì thêm vào `src/cmimg.js` (CMIMG[id]=data:image/webp;base64…, nén WEBP ~q78) – web hiện ảnh + lời thoại tra từ được; nếu không có ảnh thì vẽ bằng khung CSS. Thêm `panels:[{bg,sc,ch:[emoji…],say:[[chỉ số nhân vật,en,vi]…]}]` (không cần p). grx.js tự thêm 2 câu hỏi từ vựng + 1 câu điền từ, tự chú thích từ mới trên chữ. Bài mới: file `src/gr5.js`, `gr6.js`… (GR.push) đặt trong build.py sau grx.js? KHÔNG – đặt TRƯỚC grx.js để được nâng cấp.
 
 ## Đọc không giới hạn
 - `src/rdpool.js`: tab Đọc của mỗi chủ đề lấy 2 bài/lần từ kho chung (TOPICS.rd + READ (IELTS) + GR (Đọc song ngữ) + đoạn nghe/đọc của mọi bài LX), nhớ bài đã gặp trong S.rdSeen. Kho tự lớn lên khi thêm bài LX / GR mới (hiện ~247 bài).
