@@ -124,6 +124,12 @@ const STRINGS = [
   [[330, 300], [362, 346], [400, 366], [438, 346], [470, 300]],
 ];
 const SAG = 16;
+STRINGS.push([[288, 108], [330, 96], [372, 90], [428, 90], [470, 96], [512, 108]], [[196, 300], [226, 322], [262, 332]], [[538, 332], [574, 322], [604, 300]]);
+const BOWS = [[300, 124], [492, 122], [232, 244], [356, 254], [470, 212], [570, 268], [290, 318], [500, 318], [404, 140], [214, 206], [590, 206]];
+const PAPERL = [[232, 166], [570, 166], [206, 316], [598, 316], [336, 348], [520, 350]];
+const CHARMS = [[266, 168, 0], [522, 194, 1], [440, 278, 0], [566, 296, 1], [238, 290, 1]];
+const FLOWERS = [[332, 188], [466, 252], [254, 284], [540, 236], [386, 304], [602, 262], [440, 156], [306, 234]];
+const SPARKS = [[272, 136], [520, 158], [382, 238], [588, 228], [226, 298], [452, 292], [330, 278], [500, 108], [410, 70], [250, 210]];
 const BASE_WISHES = ["Nói tiếng Anh thật tự tin", "Đạt IELTS 7.0", "Mỗi ngày học 20 từ mới", "Xem phim không cần phụ đề", "Du lịch nước ngoài tự giao tiếp", "Viết email tiếng Anh chuyên nghiệp", "Phỏng vấn tiếng Anh thành công", "Đọc hết một cuốn sách tiếng Anh", "Kết bạn với người nước ngoài", "Kiên trì học mỗi ngày", "Hát trọn bài hát tiếng Anh yêu thích", "Thuyết trình bằng tiếng Anh", "Hiểu podcast tiếng Anh", "Đi du học", "Dạy tiếng Anh cho con", "Đạt B2 trong năm nay", "Nghe hiểu người bản xứ", "Phát âm chuẩn như MC", "Có bạn bè khắp thế giới", "Đọc báo tiếng Anh mỗi sáng", "Tự tin gọi điện bằng tiếng Anh", "Viết nhật ký tiếng Anh", "Hiểu lời bài hát yêu thích", "Đi làm ở công ty quốc tế", "Ngày nào cũng vui khi học", "Thi đậu kỳ thi sắp tới", "Giỏi ngữ pháp", "Nói chuyện với khách nước ngoài", "Học thêm 1000 từ vựng", "Gia đình luôn khỏe mạnh", "Hạnh phúc và bình an"];
 const TAG_COLORS = [["#f472b6", "#fbcfe8"], ["#facc15", "#fef9c3"], ["#38bdf8", "#e0f2fe"], ["#4ade80", "#dcfce7"], ["#a78bfa", "#ede9fe"], ["#fb923c", "#ffedd5"], ["#2dd4bf", "#ccfbf1"], ["#f87171", "#fee2e2"]];
 const BASE_TAGS = [[262, 210], [338, 196], [452, 190], [528, 212], [296, 262], [404, 244], [506, 266], [236, 304], [356, 300], [572, 300], [300, 160], [500, 160], [400, 176], [200, 250], [600, 250], [460, 318], [270, 182], [530, 184], [428, 272], [372, 272], [320, 214], [480, 214], [228, 276], [572, 276], [340, 116], [400, 98], [460, 116], [296, 134], [504, 134], [370, 78], [430, 78]];
@@ -208,6 +214,7 @@ export function Tree({ g, night, wishes, narrow, onTag, fairy, onFairy, thumb })
   return (
     <svg viewBox={thumb ? "30 -70 740 640" : narrow ? "50 -60 700 660" : "0 -70 800 670"} className={thumb ? "w-full h-full" : narrow ? "absolute left-0 right-0 w-full" : "absolute inset-0 w-full h-full"} style={!thumb && narrow ? { top: 120, height: "calc(100% - 300px)" } : undefined} preserveAspectRatio="xMidYMax meet" role="img" aria-label={`Cây điều ước – giai đoạn ${STAGES[st].name}`}>
       <defs>
+        <radialGradient id="plg" cx="40%" cy="35%" r="70%"><stop offset="0" stopColor="#fff1a8" /><stop offset=".45" stopColor="#fbbf24" /><stop offset="1" stopColor="#f97316" /></radialGradient>
         <linearGradient id="mound" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#7bc752" /><stop offset="1" stopColor="#2e6f3e" /></linearGradient>
         <linearGradient id="bark" x1="0" x2="1"><stop offset="0" stopColor="#5a3418" /><stop offset=".45" stopColor="#9a6233" /><stop offset=".7" stopColor="#8a5528" /><stop offset="1" stopColor="#4a2a12" /></linearGradient>
         <radialGradient id="glow"><stop offset="0" stopColor="#ffe9a8" stopOpacity=".95" /><stop offset=".4" stopColor="#ffd36e" stopOpacity=".45" /><stop offset="1" stopColor="#ffd36e" stopOpacity="0" /></radialGradient>
@@ -281,16 +288,16 @@ export function Tree({ g, night, wishes, narrow, onTag, fairy, onFairy, thumb })
             {/* cành: tỏa từ thân lên, ngọn giấu trong tán */}
             <g style={{ opacity: ramp(g, 0.32, 0.5) }}>
               {BRANCHES.map(([d, w], i) => <path key={"o" + i} d={d} stroke="#3b2210" strokeWidth={w + 3} strokeLinecap="round" fill="none" />)}
+              {BRANCHES.map(([d, w], i) => <path key={"f" + i} d={d} stroke="url(#bark)" strokeWidth={w} strokeLinecap="round" fill="none" />)}
+              {BRANCHES.map(([d, w], i) => w > 8 && <path key={"h" + i} d={d} stroke="#c08a52" strokeWidth={w * 0.22} strokeLinecap="round" fill="none" opacity=".45" transform="translate(-1.5 -1.5)" />)}
               {/* chạc cây: nối liền thân với các cành, không lộ đường viền */}
               
               {/* vẽ lại thân (toạ độ gốc) để thân liền với cành, không lộ lớp lá phía sau */}
               <g transform="translate(400 250) scale(0.84746) translate(-400 -250)">
-                <path d="M346 502 C366 470 372 440 366 410 C360 384 370 362 356 340 C372 342 384 334 392 322 L408 322 C416 334 428 342 444 340 C430 362 440 384 432 410 C426 440 432 470 454 502 Z" fill="url(#bark)" stroke="#3b2210" strokeWidth="2" strokeLinejoin="round" />
+                <path d="M346 502 C366 470 372 440 366 410 C360 384 370 362 356 340 C376 338 388 326 400 320 C412 326 424 338 444 340 C430 362 440 384 432 410 C426 440 432 470 454 502 Z" fill="url(#bark)" stroke="#3b2210" strokeWidth="2" strokeLinejoin="round" />
                 {["M372 492 C382 460 376 430 380 400 C384 380 392 366 394 346", "M398 496 C402 466 396 436 402 410 C406 390 400 370 404 348", "M424 492 C418 462 426 432 420 404 C416 384 414 364 410 346", "M386 470 C392 455 388 440 392 428", "M414 468 C410 452 416 438 412 424"].map((d, i) => <path key={i} d={d} stroke="#4a2a12" strokeWidth={i < 3 ? 1.8 : 1.2} fill="none" opacity=".75" strokeLinecap="round" />)}
                 <TreeFace />
               </g>
-              {BRANCHES.map(([d, w], i) => <path key={"f" + i} d={d} stroke="url(#bark)" strokeWidth={w} strokeLinecap="round" fill="none" />)}
-              {BRANCHES.map(([d, w], i) => w > 8 && <path key={"h" + i} d={d} stroke="#c08a52" strokeWidth={w * 0.22} strokeLinecap="round" fill="none" opacity=".45" transform="translate(-1.5 -1.5)" />)}
             </g>
             {/* cụm lá xù (giữa) */}
             <g style={{ opacity: lMid, transform: `scale(${0.7 + 0.3 * lMid})`, transformOrigin: "400px 260px" }}><g className="sway-leaf2" style={{ transformOrigin: "400px 500px" }}>
@@ -313,7 +320,7 @@ export function Tree({ g, night, wishes, narrow, onTag, fairy, onFairy, thumb })
             {dec > 0 && (
               <g>
                 {/* dây đèn */}
-                {night && STRINGS.map((pts, si) => (
+                {STRINGS.map((pts, si) => (
                   <g key={si} className="sway-leaf2" style={{ transformOrigin: "400px 500px", opacity: ramp(dec, si * 0.12, 0.3 + si * 0.12) }}>
                     <path d={pts.slice(1).reduce((d, p, k) => { const q = pts[k]; return d + ` Q${(q[0] + p[0]) / 2} ${(q[1] + p[1]) / 2 + (k % 2 ? -SAG : SAG)} ${p[0]} ${p[1]}`; }, `M${pts[0][0]} ${pts[0][1]}`)} stroke="#b45309" strokeWidth=".8" fill="none" />
                     {pts.slice(1).flatMap((p, k) => { const q = pts[k], m = [(q[0] + p[0]) / 2, (q[1] + p[1]) / 2 + (k % 2 ? -SAG : SAG)]; return [0.25, 0.75].map((t, j) => { const [x, y] = qpt(q, m, p, t); return (
@@ -332,6 +339,41 @@ export function Tree({ g, night, wishes, narrow, onTag, fairy, onFairy, thumb })
                         <path d={`M${x} ${y} C${x + d * 14} ${y + L * 0.25} ${x - d * 10} ${y + L * 0.5} ${x + d * 6} ${y + L * 0.72} S${x + d * 2} ${y + L * 0.95} ${x + d * 12} ${y + L}`} stroke={d > 0 ? "#dc2626" : "#ef4444"} strokeWidth="3.8" fill="none" strokeLinecap="round" />
                       </g>); })}
                     <path d={`M${x} ${y} c-6 -6 -10 0 -6 3 Z M${x} ${y} c6 -6 10 0 6 3 Z`} fill="#b91c1c" /><circle cx={x} cy={y} r="2.4" fill="#991b1b" />
+                  </g>
+                ))}
+                {/* nơ đỏ */}
+                {BOWS.map(([x, y], i) => (
+                  <g key={"b" + i} className="tag-swing" style={{ transformOrigin: `${x}px ${y}px`, animationDelay: -(i * 0.6) + "s", animationDuration: "4s", opacity: ramp(dec, 0.25, 0.5), pointerEvents: "none" }}>
+                    <path d={`M${x} ${y} l-3.5 9 l2.6 -1 l1.4 2.6 Z M${x} ${y} l3.5 9 l-2.6 -1 l-1.4 2.6 Z`} fill="#b91c1c" />
+                    <path d={`M${x} ${y} C${x - 10} ${y - 9} ${x - 13} ${y + 3} ${x - 9} ${y + 5} C${x - 6} ${y + 6} ${x - 3} ${y + 3} ${x} ${y} Z M${x} ${y} C${x + 10} ${y - 9} ${x + 13} ${y + 3} ${x + 9} ${y + 5} C${x + 6} ${y + 6} ${x + 3} ${y + 3} ${x} ${y} Z`} fill="#dc2626" stroke="#7f1d1d" strokeWidth=".7" />
+                    <circle cx={x} cy={y + .5} r="2.3" fill="#991b1b" />
+                  </g>
+                ))}
+                {/* hoa nhỏ */}
+                {FLOWERS.map(([x, y], i) => (
+                  <g key={"fl" + i} style={{ opacity: ramp(dec, 0.3, 0.55), pointerEvents: "none" }}>
+                    {[0, 72, 144, 216, 288].map((a) => <circle key={a} cx={x + 2.6 * Math.cos(a * Math.PI / 180)} cy={y + 2.6 * Math.sin(a * Math.PI / 180)} r="1.9" fill={i % 2 ? "#fde68a" : "#fbcfe8"} />)}
+                    <circle cx={x} cy={y} r="1.3" fill="#f59e0b" />
+                  </g>
+                ))}
+                {/* đèn lồng giấy tròn */}
+                {PAPERL.map(([x, y], i) => (
+                  <g key={"pl" + i} className="tag-swing" style={{ transformOrigin: `${x}px ${y - 12}px`, animationDelay: -(i * 0.7) + "s", animationDuration: "3.6s", opacity: ramp(dec, 0.35, 0.6), pointerEvents: "none" }}>
+                    <line x1={x} y1={y - 12} x2={x} y2={y - 2} stroke="#7c2d12" strokeWidth=".9" />
+                    <circle cx={x} cy={y + 8} r="20" fill="url(#glow)" opacity={glowOp} className="pulse" style={{ animationDelay: i * 0.4 + "s" }} />
+                    <rect x={x - 3.5} y={y - 3} width="7" height="3" rx="1" fill="#7c2d12" />
+                    <ellipse cx={x} cy={y + 8} rx="7.5" ry="9.5" fill="url(#plg)" stroke="#c2410c" strokeWidth=".8" />
+                    <path d={`M${x - 3.5} ${y - 0.5} Q${x - 6} ${y + 8} ${x - 3.5} ${y + 16.5} M${x + 3.5} ${y - 0.5} Q${x + 6} ${y + 8} ${x + 3.5} ${y + 16.5} M${x} ${y - 1} V${y + 17}`} stroke="#c2410c" strokeWidth=".6" fill="none" opacity=".7" />
+                    <rect x={x - 3.5} y={y + 16.5} width="7" height="2.6" rx="1" fill="#7c2d12" />
+                    <path d={`M${x} ${y + 19} v9 M${x - 1.5} ${y + 21} v7 M${x + 1.5} ${y + 21} v7`} stroke="#dc2626" strokeWidth="1" strokeLinecap="round" />
+                  </g>
+                ))}
+                {/* chuông & bùa may mắn */}
+                {CHARMS.map(([x, y, k], i) => (
+                  <g key={"ch" + i} className="tag-swing" style={{ transformOrigin: `${x}px ${y - 10}px`, animationDelay: -(i * 0.9) + "s", animationDuration: "3s", opacity: ramp(dec, 0.4, 0.65), pointerEvents: "none" }}>
+                    <path d={`M${x} ${y - 10} V${y - 2}`} stroke="#b91c1c" strokeWidth=".9" />
+                    {k ? (<g><path d={`M${x - 4} ${y + 7} Q${x - 4} ${y - 2} ${x} ${y - 2} Q${x + 4} ${y - 2} ${x + 4} ${y + 7} Z`} fill="#facc15" stroke="#a16207" strokeWidth=".7" /><circle cx={x} cy={y + 8} r="1.3" fill="#a16207" /></g>)
+                      : (<g><rect x={x - 4} y={y - 2} width="8" height="11" rx="1.5" fill="#fb7185" stroke="#be123c" strokeWidth=".6" /><circle cx={x} cy={y + 3} r="2" fill="#fde68a" /><path d={`M${x - 1} ${y + 9} v4 M${x + 1} ${y + 9} v4`} stroke="#be123c" strokeWidth=".8" /></g>)}
                   </g>
                 ))}
                 {/* thẻ điều ước */}
@@ -356,6 +398,10 @@ export function Tree({ g, night, wishes, narrow, onTag, fairy, onFairy, thumb })
                     <path d={`M${x} ${y + 18} v18 M${x - 8} ${y + 27} h16`} stroke="#1f2937" strokeWidth="1" />
                     <path d={`M${x - 10} ${y + 36} L${x + 10} ${y + 36} L${x + 6} ${y + 40} L${x - 6} ${y + 40} Z`} fill="#1f2937" />
                   </g>
+                ))}
+                {/* lấp lánh */}
+                {SPARKS.map(([x, y], i) => (
+                  <path key={"sp" + i} d={`M${x} ${y - 6} L${x + 1.4} ${y - 1.4} L${x + 6} ${y} L${x + 1.4} ${y + 1.4} L${x} ${y + 6} L${x - 1.4} ${y + 1.4} L${x - 6} ${y} L${x - 1.4} ${y - 1.4} Z`} fill="#fff7c2" className="twinkle" style={{ animationDelay: (i * 0.37) % 2.6 + "s", animationDuration: 1.8 + (i % 3) * 0.5 + "s", opacity: ramp(dec, 0.5, 0.8), pointerEvents: "none", filter: "drop-shadow(0 0 3px #fde047)" }} />
                 ))}
               </g>
             )}
