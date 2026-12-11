@@ -29,7 +29,7 @@ function lxListen(D){const L2=D.l,A=LXS.a,base=100;const lines=L2[1].split("\n")
  <div class="card gtcard mkcard">${L2[2].map((q,k)=>{const i=base+k,d=A[i]!=null;return `<div class="gtq"><p><b>${k+1}.</b> ${esc(q[0])}</p><div class="gto">${q[1].map((o,j)=>`<button class="gtopt${d?(j===q[2]?" ok":LXS.t[i]===j?" no":""):""}" ${d?"disabled":""} data-act="lxl" data-i="${i}" data-k="${k}" data-j="${j}">${esc(o)}</button>`).join("")}</div>${d&&q[3]?`<div class="fb ${A[i]===true?"ok":"no"}">${esc(q[3])}</div>`:""}</div>`}).join("")}</div>`}
 const _lesson0=lesson;lesson=function(){_lesson0();try{const D=LXD[lxKey()];if(!D)return;const k=lxKey();if(LXS.k!==k)LXS={k,a:{},t:{},sh:{},fi:0,ff:false};const b=$("lbody"),un=U();
  if(cur.tab==="vocab")b.innerHTML=lxVocab(D,un)+`<div class="row"><button class="btn pri" data-act="tab" data-t="gram">Tiếp: Ngữ pháp →</button></div>`;
- else if(cur.tab==="gram")b.innerHTML=lxGram(D)+`<div class="row"><button class="btn pri" data-act="tab" data-t="card">Tiếp: Thẻ nhớ →</button></div>`;
+ else if(cur.tab==="gram")b.innerHTML=lxGram(D)+`<div class="row"><button class="btn" data-act="tab" data-t="card">Ôn Thẻ nhớ trước →</button></div>`;
  else if(cur.tab==="card")b.innerHTML=lxCard(D)+`<div class="row"><button class="btn pri" data-act="tab" data-t="quiz">Tiếp: Bài tập →</button></div>`;
  else if(cur.tab==="listen")b.innerHTML=lxListen(D);
  else b.innerHTML=lxEx(D)}catch(e){console.error(e)}};
