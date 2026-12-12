@@ -6,9 +6,9 @@ và GitHub Pages: https://rainieruan1998-beep.github.io/rainieruanenglish/ (ph�
 
 ## Build & kiểm tra
 ```
-cd src && python3 build.py && cp index.html ../index.html     # build.py ghép các file .js vào template3.html (/*DATA*/) → src/index.html
-npm i jsdom && node tools/qa.js index.html                     # phải in "errors []"
-pip install playwright --break-system-packages; python3 tools/qa2.py index.html   # bấm thử toàn bộ web; cần "errors": [] và "overflow": []
+cd src && python3 build.py && python3 ../tools/pack.py   # build.py ghép .js vào template3.html → src/index.html (bản ĐẦY ĐỦ để kiểm tra); pack.py rút gọn + nén gzip → index.html ở gốc (bản ĐĂNG, ~2,3 MB thay vì 5 MB). KHÔNG cp src/index.html ra gốc nữa.
+npm i jsdom && node tools/qa.js src/index.html                     # phải in "errors []"
+pip install playwright --break-system-packages; python3 tools/qa2.py src/index.html   # bấm thử toàn bộ web; cần "errors": [] và "overflow": []
 ```
 Mọi file .js dùng chung một phạm vi script → tránh trùng tên `const`. Hàm có thể bọc lại kiểu `const _x=f; f=function(){_x(); …}`.
 Thêm file mới: thêm tên vào danh sách trong `src/build.py` (bài LX thêm sau file lx số lớn nhất).
@@ -40,7 +40,7 @@ Mỗi lần chạy: kiểm tra IPA/nghĩa/ví dụ, bỏ từ trùng với kho, 
 - `src/dedupe.js` chạy sau khi dựng lộ trình: (1) mỗi từ vựng chỉ thuộc bài đầu tiên dạy nó, bài sau bỏ từ trùng (giữ 8 từ trọng tâm LX, tối thiểu 16 từ/bài); ô tìm kiếm gom từ trùng thành một dòng. (2) Mỗi điểm ngữ pháp chỉ dạy chính thức một lần trên A0 → C2; bài tự sinh trùng sẽ tự đổi sang điểm ngữ pháp chưa dùng. Bài LX (5 phần) KHÔNG được tự đổi, nên khi viết bài LX mới phải chọn ngữ pháp CHƯA có ở bài LX nào khác (tìm `g:["` trong các file lx*.js, c2*.js trước khi viết).
 
 ## Kiểm tra trùng lặp & đáp án (bắt buộc trước khi commit)
-- Chạy `python3 tools/audit.py index.html`. Yêu cầu: mcBad = 0, lxGramDup = 0, kbGramDup = 0, gxDup = 0, vtxDup = 0. titleCollide chỉ được còn 3 mục có chủ đích (A2 Công việc & phỏng vấn, Đi làm: Ngày đầu đi làm / Xin nghỉ & xin phép).
+- Chạy `python3 tools/audit.py src/index.html`. Yêu cầu: mcBad = 0, lxGramDup = 0, kbGramDup = 0, gxDup = 0, vtxDup = 0. titleCollide chỉ được còn 3 mục có chủ đích (A2 Công việc & phỏng vấn, Đi làm: Ngày đầu đi làm / Xin nghỉ & xin phép).
 - lxVocabDup: các bài LX CŨ có từ lặp được tự gắn nhãn "🔁 Ôn lại" (src/lxrev.js). Bài LX MỚI không được dùng từ đã có trong v của bài LX khác: kiểm tra trong /tmp/audit.json (lxVocabDup) rằng không có mục nào chứa tên bài mới.
 - Tên bài LX phải khác tên mọi bài ở mọi chặng (LXD["*|tên"] dùng chung theo tên).
 
