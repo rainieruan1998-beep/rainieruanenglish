@@ -24,9 +24,11 @@
 .peeking .side{opacity:.25;transition:opacity .45s}
 .bgnt .treepeek{background:rgba(30,28,70,.75);color:#fff8e7;border-color:rgba(255,255,255,.25)}
 `;document.head.appendChild(st)}
-const treePeekSync=()=>{const on=typeof VIEW!=="undefined"&&VIEW==="home";document.documentElement.classList.toggle("onhome",on);if(!on)document.documentElement.classList.remove("peeking");
+const treePeekSync=()=>{const hv=document.getElementById("v-home");const on=typeof VIEW!=="undefined"&&VIEW==="home"&&(!hv||!hv.hidden);document.documentElement.classList.toggle("onhome",on);if(!on)document.documentElement.classList.remove("peeking");
  let b=document.querySelector(".treepeek");if(!b){b=document.createElement("button");b.className="treepeek";b.type="button";b.onclick=()=>{const p=document.documentElement.classList.toggle("peeking");b.innerHTML=p?"📚 Quay lại học":"🌳 Ngắm cây";b.setAttribute("aria-pressed",p)};document.body.appendChild(b)}
  const p=document.documentElement.classList.contains("peeking");b.innerHTML=p?"📚 Quay lại học":"🌳 Ngắm cây"};
+{const _osT=openSheet;openSheet=function(){const r=_osT.apply(this,arguments);try{treePeekSync()}catch(e){}return r};const _csT=closeSheet;closeSheet=function(){const r=_csT.apply(this,arguments);try{treePeekSync()}catch(e){}return r}}
+{const _showT=show;show=function(){const r=_showT.apply(this,arguments);try{treePeekSync()}catch(e){}return r}}
 {const _homeT=home;home=function(){const r=_homeT.apply(this,arguments);try{treePeekSync()}catch(e){}return r}}
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&document.documentElement.classList.contains("peeking")){document.documentElement.classList.remove("peeking");treePeekSync()}});
 setTimeout(()=>{try{treePeekSync()}catch(e){}},300);
