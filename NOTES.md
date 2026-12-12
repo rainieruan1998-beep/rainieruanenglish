@@ -30,7 +30,7 @@ Mỗi lần chạy: kiểm tra IPA/nghĩa/ví dụ, bỏ từ trùng với kho, 
 - `src/c2gram.js`: tầng C2 của trang chuyên đề (5 chuyên đề, cấu trúc ở `C2KL.g`, mỗi cấu trúc có cat "C2 · …" khớp regex của chuyên đề). Thêm cấu trúc C2 mới: thêm object vào mảng `g` với cat đúng chuyên đề. Thêm chuyên đề mới: `CD38.push([4,"Tên","\\[C2 · Tên nhóm\\]","",0])`.
 
 ## Đọc song ngữ (GR)
-- Bài: `greads.js` (gốc), `gr2–gr4.js`, `grx.js` (đợt 11/12: ngụ ngôn, cổ tích, truyện cười, thư & nhật ký, tiểu sử), `grx2.js` (truyện dài ld-1…4), `grx3.js` (ld-5 The Rain Garden), `grx4.js` (ld-6 The Translator, tc-4, bn-1); `grx5.js` (ld-7 The Lost Umbrella, fb-5, th-4); `grx6.js` (ld-8 The Piano at the Station, bn-2 Light Pollution, ct-3 Sự tích trầu cau, tc-5 Don't Go There Again; tc-4 trong grx4.js đã thay bằng 'Very Big Hands' vì trùng tc-1). Tổng 106 bài. id tiếp theo ld-9, tc-6, bn-3, fb-6, th-5, ct-4, ts-2. File tiếp: grx7.js (thêm vào build.py sau grx6.js). Thể loại hợp lệ (k): Báo, Hội thoại, Truyện, Ngụ ngôn, Cổ tích, Truyện cười, Thư & Nhật ký, Tiểu sử, Truyện dài.
+- Bài: `greads.js` (gốc), `gr2–gr4.js`, `grx.js` (đợt 11/12: ngụ ngôn, cổ tích, truyện cười, thư & nhật ký, tiểu sử), `grx2.js` (truyện dài ld-1…4), `grx3.js` (ld-5 The Rain Garden), `grx4.js` (ld-6 The Translator, tc-4, bn-1); `grx5.js` (ld-7 The Lost Umbrella, fb-5, th-4); `grx6.js` (ld-8 The Piano at the Station, bn-2 Light Pollution, ct-3 Sự tích trầu cau, tc-5 Don't Go There Again; tc-4 trong grx4.js đã thay bằng 'Very Big Hands' vì trùng tc-1). Tổng 114 bài (grx7.js +8, xem mục Báo kinh tế). id tiếp theo ld-9, tc-6, bn-9, fb-6, th-5, ct-4, ts-2. File tiếp: grx8.js (thêm vào build.py sau grx7.js). Thể loại hợp lệ (k): Báo, Hội thoại, Truyện, Ngụ ngôn, Cổ tích, Truyện cười, Thư & Nhật ký, Tiểu sử, Truyện dài.
 - Mẫu bài thường: {id,lv,k,t,vi,p:[[en,vi]…],g:{từ:[IPA,nghĩa]},q:[[câu hỏi,[3 lựa chọn],đáp án,giải thích]×3]}. KHÔNG làm truyện tranh nữa (Rainie đã bỏ). Truyện dài (k:"Truyện dài", 8–10 đoạn, 5 câu hỏi) ở grx2.js. grx.js tự thêm 2 câu hỏi từ vựng + 1 câu điền từ, tự chú thích từ mới trên chữ. Bài mới: file `src/gr5.js`, `gr6.js`… (GR.push) đặt trong build.py sau grx.js? KHÔNG – đặt TRƯỚC grx.js để được nâng cấp.
 
 ## Đọc không giới hạn
@@ -54,6 +54,12 @@ Mỗi lần chạy: kiểm tra IPA/nghĩa/ví dụ, bỏ từ trùng với kho, 
 - QA: cần `npm i jsdom @napi-rs/canvas --no-save` thì qa.js mới ra "errors []".
 
 - Bài nghe IELTS (LIS): lis2.js (12 bài) + `src/lis3.js` (3 bài: điền phiếu hội viên A2, nói chuyện định hướng B1, bài giảng thụ phấn C1). Tổng 22 bài. File tiếp: lis4.js (thêm sau lis3.js trong build.py).
+
+## Gốc từ · Họ từ · Nâng cấp từ · Báo kinh tế (cập nhật MỖI NGÀY)
+- Gốc từ: `src/roots.js` (mảng RT: tiền tố "pre" / gốc "root"; SFX0: hậu tố). Thêm trực tiếp vào cuối mảng (trước `];`), kiểm tra từ không trùng từ đã có trong roots.js. Hiện: 28 tiền tố · 37 gốc · 20 hậu tố · 367 từ (12/12). Hậu tố chỉ dùng loại n/adj/v (thẻ không hiển thị adv).
+- Họ từ (word family): `src/wfam.js` (WFAM: [cấp, [[n|v|adj|adv, từ, IPA, nghĩa]…], [[câu có đúng 1 chỗ ___, đáp án]…]]), tab "Họ từ" trong trang Gốc từ + luyện 10 câu. Đáp án phải là MỘT dạng trong họ và câu chỉ cho phép đúng một dạng. Hiện 44 họ. Họ mới: thêm vào cuối mảng WFAM, không trùng từ chính.
+- Nâng cấp từ: `src/upg.js` (UPG2.push trước dòng "upgrader UI"; dòng "basic|level|B1|B2|C1|nghĩa|adj/verb/noun/link|câu có [basic]|đáp án C1 nằm trong cột C1 và hợp ngữ pháp câu"). Hiện 206 cặp. (upg2.js là file cũ KHÔNG được build, đừng sửa.) Kiểm tra basic không trùng.
+- Báo kinh tế: GR k:"Báo" trong file grx mới (grx7.js: bn-3…bn-8 lạm phát, gig economy, BNPL, lãi suất, tuần làm 4 ngày, thị trường đồ cũ; ts-2 Muhammad Yunus; tr-ec1 truyện kinh tế). Mỗi bài: glossary ghi rõ "(thuật ngữ kinh tế)" hoặc "(từ học thuật)", 5 câu hỏi chọn đáp án, đáp án xoay vị trí 0/1/2. Không bịa số liệu gắn với nơi chốn thật. id tiếp theo: bn-9, ts-3, tr-ec2. File tiếp: grx8.js.
 
 ## Cây Điều Ước (React)
 - Mã nguồn: `wishtree/src` (React + Tailwind + SVG + lucide-react). Trang riêng: `wishtree/index.html` (`bash build.sh`).
